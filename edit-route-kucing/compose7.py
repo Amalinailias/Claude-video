@@ -58,6 +58,23 @@ def rrect(x0, y0, x1, y1, r):
     return cv2.GaussianBlur(m, (3, 3), 0).astype(np.float32)[..., None] / 255
 
 
+def text_behind(base, t, n, beh):
+    """full-frame shot, zoomed up from the bottom so her head reaches the text; text (behind pass) sits under her cut-out"""
+    a = min(1.0, max(0.0, (t - FE['t0']) / FE['d'])); c1, c3 = 1.70158, 2.70158
+    eb = 1 + c3 * (a - 1) ** 3 + c1 * (a - 1) ** 2
+    z = FE['from'] + (FE['zoom'] - FE['from']) * eb
+    ax, ay = FE['anchor']
+    M = np.float32([[z, 0, ax - z * ax], [0, z, ay - z * ay]])
+    out = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    pm = person_mask((np.clip(base, 0, 1) * 255).astype(np.uint8), n)
+    pm = cv2.warpAffine(pm, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+    content = out.copy()
+    if beh is not None and beh.ndim == 3 and beh.shape[2] == 4 and beh[:, :, 3].any():
+        af = beh[:, :, 3:4].astype(np.float32) / 255
+        out = sdr2hlg(np.ascontiguousarray(beh[:, :, :3])) * af + out * (1 - af)
+    return content * pm + out * (1 - pm)
+
+
 def frame_escape(base, t, n, beh):
     """blurred dark background -> video in a rounded white-bordered frame -> text (behind pass) -> her cut-out escaping the frame"""
     x0, y0, x1, y1 = FE['rect']; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -179,7 +196,7 @@ for n in range(N0, N):
         frame = black.copy()
     o, mk, beh = pending.pop(n).result()
     if FE and FE['t0'] - 1e-6 <= t < FE['t1'] and item is not None:
-        frame = frame_escape(base, t, n, beh)
+        frame = frame_escape(base, t, n, beh) if FE.get('frame', True) else text_behind(base, t, n, beh)
     if n + 12 < N:
         pending[n + 12] = pool.submit(load, n + 12)
     if mk is not None and mk.ndim == 3 and mk.shape[2] == 4 and mk[:, :, 3].any():

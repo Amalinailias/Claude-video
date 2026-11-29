@@ -66,9 +66,9 @@
 
   // ---------------------------------------------------------------- HOOK timing
   const H2 = W(5) - 0.08, H3 = W(11) - 0.06, H4 = W(13) - 0.04;
-  br(0, H2, 'IMG_5081', 5.25, 0.85);              // selfie ✌️ — FRAME ESCAPE + text behind her (compose7: T.fe)
+  br(0, H2, 'IMG_5081', 5.25, 0.85);              // selfie ✌️ — text behind her (compose7: T.fe)
   br(H2, H3, 'IMG_5081', 0.2);                     // running under the neon flyover
-  T.fe = { t0: 0, t1: H2, rect: [130, 820, 950, 1700], r: 46, ty: -235, from: 1.18, d: 0.42 };
+  T.fe = { t0: 0, t1: H2, frame: false, zoom: 1.22, anchor: [540, 1920], from: 1.34, d: 0.42 };   // full-frame: text behind her, no frame escape
   T.hk = HK_END; T.h3 = H3; T.h4 = H4;
 
   // H1 / H2 kinetic words

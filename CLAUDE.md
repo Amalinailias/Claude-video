@@ -49,8 +49,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - **Typography: "elegant but fun"**: moderate sizes (not giant), Instrument Serif italic mixed with bold Plus Jakarta Sans,
   thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.
 - **Opening line**: don't pop a question word by word. Make it **one eye-catching statement that reads as a question**
-  (e.g. "korang RUNNER BARU KAT JB?"), with a strong effect such as **frame escape + text behind the subject**
-  (`edit-route-kucing/compose7.py` `T.fe`: video in a white-bordered frame, her cut-out escaping it, text in the `behind` pass).
+  (e.g. "korang RUNNER BARU KAT JB?"), with **text behind the subject** on the full-frame shot (her cut-out in front of the
+  text; `edit-route-kucing/compose7.py` `T.fe` with `frame: false`, text in the `behind` pass). She liked the text but
+  **rejected the frame-escape (white frame) version**, so don't use the frame.
 - Voiceover videos: when she says "ambik voice shj", use only the audio of her recording over B-roll / animated graphics.
 
 ## Platform safety (IG/TikTok)

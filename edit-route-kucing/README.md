@@ -2,8 +2,8 @@
 
 Voiceover sahaja (suara dari rakaman "Voice") atas B-roll lari malam + peta laluan animasi.
 
-- **Hook**: "korang RUNNER BARU KAT JB?" sebagai satu kenyataan-soalan dengan efek **frame escape**: selfie dalam bingkai
-  putih, kepala/bahu keluar dari bingkai, teks di belakang subjek (pass `behind` + matte MediaPipe dalam `compose7.py`).
+- **Hook**: "korang RUNNER BARU KAT JB?" sebagai satu kenyataan-soalan, **teks di belakang subjek** (tanpa bingkai; frame escape ditolak): selfie skrin penuh,
+  kepala di depan teks (pass `behind` + matte MediaPipe dalam `compose7.py`, `T.fe.frame = false`).
   Lepas tu "I spill route paling FAMOUS 🔥", peta malam dengan laluan dilukis + 🐱 berlari, dan Route Kucing VS Route Kucing Mengandung (kucing COROS, perut 🤰).
 - **Peta**: laluan dikesan dari screenshot peta (`tools/trace_route.py`), peta asas dark-mode (© OpenStreetMap contributors),
   pin Dataran JB / HSA / Zoo Johor / Pejabat Istana / Hutan Bandar / KPJ, 3 bukit, turun ±2 km lepas KPJ.
