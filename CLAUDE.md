@@ -46,6 +46,12 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - Pacing: if a video feels slow, speed everything after the hook to ~1.2x (`SPEED_AFTER_HOOK` in `edl.py`; voice via
   rubberband, pitch preserved).
 - Kinetic text: write English words in English (e.g. **"ACCIDENT!"**, not "AKSIDEN"), including in the captions.
+- **Typography: "elegant but fun"**: moderate sizes (not giant), Instrument Serif italic mixed with bold Plus Jakarta Sans,
+  thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.
+- **Opening line**: don't pop a question word by word. Make it **one eye-catching statement that reads as a question**
+  (e.g. "korang RUNNER BARU KAT JB?"), with a strong effect such as **frame escape + text behind the subject**
+  (`edit-route-kucing/compose7.py` `T.fe`: video in a white-bordered frame, her cut-out escaping it, text in the `behind` pass).
+- Voiceover videos: when she says "ambik voice shj", use only the audio of her recording over B-roll / animated graphics.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
