@@ -46,13 +46,15 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - Pacing: if a video feels slow, speed everything after the hook to ~1.2x (`SPEED_AFTER_HOOK` in `edl.py`; voice via
   rubberband, pitch preserved).
 - Kinetic text: write English words in English (e.g. **"ACCIDENT!"**, not "AKSIDEN"), including in the captions.
-- **Typography: "elegant but fun"**: moderate sizes (not giant), Instrument Serif italic mixed with bold Plus Jakarta Sans,
+- **Typography: "elegant but fun"**: moderate sizes, never "besar gedabak" (hook titles ~110–156 px at 1080 wide, not 200+), Instrument Serif italic mixed with bold Plus Jakarta Sans,
   thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.
 - **Opening line**: don't pop a question word by word. Make it **one eye-catching statement that reads as a question**
   (e.g. "korang RUNNER BARU KAT JB?"), with **text behind the subject** on the full-frame shot (her cut-out in front of the
   text; `edit-route-kucing/compose7.py` `T.fe` with `frame: false`, text in the `behind` pass). She liked the text but
   **rejected the frame-escape (white frame) version**, so don't use the frame.
 - Voiceover videos: when she says "ambik voice shj", use only the audio of her recording over B-roll / animated graphics.
+- B-roll must match what is said: only show a clip for a place if it really is that place (ask which clip is which when
+  unsure). If no footage exists for a segment, use graphics only (e.g. the animated map) rather than a look-alike clip.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

@@ -19,14 +19,14 @@
   // H1 / H2 kinetic words
   // H1: one statement-question, rendered in the 'behind' pass so it sits between the frame and her cut-out
   add(`<div id="hk1" class="behindonly">
-    ${center(`<span class="ke" style="position:relative;font-size:76px" id="w_run">korang</span>`, 250, 'w_run_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:146px;color:#fff" id="w_baru">RUNNER BARU</span>`, 335, 'w_baru_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:210px" id="w_jb">KAT JB<span id="qm7" style="display:inline-block;color:#FFD23A">?</span></span>`, 480, 'w_jb_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:60px" id="w_run">korang</span>`, 330, 'w_run_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:112px;color:#fff" id="w_baru">RUNNER BARU</span>`, 400, 'w_baru_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:156px" id="w_jb">KAT JB<span id="qm7" style="display:inline-block;color:#FFD23A">?</span></span>`, 515, 'w_jb_w')}
   </div>`);
   add(`<div id="hk2">
     ${center(`<span class="st7 pink sm" style="position:relative" id="w_spill">I spill <span class="emo">🤫</span></span>`, 250, 'w_spill_w')}
-    ${center(`<span class="ke" style="position:relative;font-size:96px" id="w_route">route paling</span>`, 345, 'w_route_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:104px" id="w_fam">FAMOUS <span class="emo" style="-webkit-text-stroke:0">🔥</span></span>`, 450, 'w_fam_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:76px" id="w_route">route paling</span>`, 340, 'w_route_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:84px" id="w_fam">FAMOUS <span class="emo" style="-webkit-text-stroke:0">🔥</span></span>`, 425, 'w_fam_w')}
   </div>`);
 
   // H3: night map, the route draws itself with a running cat
@@ -47,7 +47,7 @@
     <div class="dot7" id="rdot"><span class="emo">🐱</span></div>
     <div class="osm">© OpenStreetMap contributors</div>
   </div>`);
-  add(`<div id="hk3">${center(`<span style="position:relative;display:inline-flex;align-items:baseline;gap:18px" id="w_rk"><span class="ke" style="position:relative;font-size:96px">Route</span><span class="kb" style="position:relative;font-size:92px">KUCING</span><span class="emo" style="font-size:80px">🐱</span></span>`, 190, 'w_rk_w')}</div>`);
+  add(`<div id="hk3">${center(`<span style="position:relative;display:inline-flex;align-items:baseline;gap:18px" id="w_rk"><span class="ke" style="position:relative;font-size:78px">Route</span><span class="kb" style="position:relative;font-size:74px">KUCING</span><span class="emo" style="font-size:64px">🐱</span></span>`, 190, 'w_rk_w')}</div>`);
   const rp = $('rpath'), rg = $('rglow'), RLEN = rp.getTotalLength();
   [rp, rg].forEach(p => { p.style.strokeDasharray = RLEN; });
   function mapCam(sc, cx, cy) {   // scale + map point that should sit at screen centre
@@ -135,7 +135,7 @@
     S7d = W(148) - 0.06, S8 = W(155) - 0.06, S9 = W(173) - 0.06, S10 = W(195) - 0.06, S11 = W(207) - 0.06, SEND = D.total + 1;
   // B-roll (clip, source second) per scene; map / title scenes have no footage under them
   br(S1, W(36) - 0.1, 'IMG_5090', 0.0);           // runners on the road
-  br(W(36) - 0.1, S2, 'IMG_5099', 4.0);            // night road, city behind
+  br(W(36) - 0.1, S2, 'IMG_5086', 0.2);            // uphill with palm trees ('jalan berbukit')
   br(S3, S4, 'IMG_5074', 0.3);                     // the group gathering at the start
   br(S5h, S5h2, 'IMG_5086', 4.6);                  // hill 1: uphill, palm trees
   br(S5h2, S5h3, 'IMG_5110', 2.6);                 // hill 2: lit trees at the gate
@@ -143,7 +143,8 @@
   br(W(102) - 0.06, S6, 'IMG_5096', 2.0);          // hill 3 towards KPJ
   br(S6, S7, 'IMG_5089', 12.2);                    // trauma selfie 😵‍💫
   // Route Kucing descent: no footage exists -> map only (S7 .. S8)
-  br(S8, S9, 'IMG_5088', 0.3, 0.55);               // Route Kucing Mengandung: the downhill (her footage), sharp part in slow-mo
+  br(S8, W(165) - 0.1, 'IMG_5099', 4.2);           // Route Kucing Mengandung descent (her footage)
+  br(W(165) - 0.1, S9, 'IMG_5100', 0.3);           // ... down and back towards the start
   br(S9, W(178) - 0.1, 'IMG_5074', 5.5);           // vests & blinkers
   br(W(178) - 0.1, W(182) - 0.1, 'IMG_5091', 1.0); // traffic from the overpass
   br(W(182) - 0.1, W(186) - 0.1, 'IMG_5083', 6.0); // road with bollards
