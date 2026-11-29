@@ -42,6 +42,7 @@
       </svg>
     </div>
     <div class="vig"></div>
+    <div id="mdark" style="position:absolute;inset:0;opacity:0"></div>
     <div id="pins"></div>
     <div class="dot7" id="rdot"><span class="emo">🐱</span></div>
     <div class="osm">© OpenStreetMap contributors</div>
@@ -141,10 +142,8 @@
   br(S5h3, W(102) - 0.06, 'IMG_5095', 2.0);        // hill 3: long slope
   br(W(102) - 0.06, S6, 'IMG_5096', 2.0);          // hill 3 towards KPJ
   br(S6, S7, 'IMG_5089', 12.2);                    // trauma selfie 😵‍💫
-  br(S7b, S7c, 'IMG_5088', 1.0);                   // the dark descent
-  br(S7c, S7d, 'IMG_5099', 6.0);                   // running at night
-  br(S7d, S8, 'IMG_5100', 0.0);                    // runners on the road (blinkers)
-  br(S8, S9, 'IMG_5087', 8.0);                     // city skyline
+  // Route Kucing descent: no footage exists -> map only (S7 .. S8)
+  br(S8, S9, 'IMG_5088', 0.3, 0.55);               // Route Kucing Mengandung: the downhill (her footage), sharp part in slow-mo
   br(S9, W(178) - 0.1, 'IMG_5074', 5.5);           // vests & blinkers
   br(W(178) - 0.1, W(182) - 0.1, 'IMG_5091', 1.0); // traffic from the overpass
   br(W(182) - 0.1, W(186) - 0.1, 'IMG_5083', 6.0); // road with bollards
@@ -174,7 +173,7 @@
   }
   function dotAt(cam, pt, t) {
     const [sx, sy] = cam(pt.x, pt.y), dt = $('rdot');
-    dt.style.display = ''; dt.style.left = sx.toFixed(1) + 'px'; dt.style.top = sy.toFixed(1) + 'px';
+    dt.style.display = ''; dt.style.boxShadow = ''; dt.style.left = sx.toFixed(1) + 'px'; dt.style.top = sy.toFixed(1) + 'px';
     dt.style.transform = `scale(${(1 + 0.12 * Math.sin(t * 30)).toFixed(3)})`;
   }
   const hidePins = () => { $('pins').querySelectorAll('.pin7,.mtn').forEach(e => { e.style.display = 'none'; }); };
@@ -183,9 +182,9 @@
   // ---- the map scenes (hook reveal, HSA -> Zoo, the 3 hills, the descent)
   function renderMap(t) {
     const mS = $('mapS');
-    const scene = (t >= H3 - 0.02 && t < H4 + 0.25) ? 1 : (t >= S4 - 0.02 && t < S5h + 0.2) ? 2 : (t >= S7 - 0.02 && t < S7b + 0.2) ? 4 : 0;
+    const scene = (t >= H3 - 0.02 && t < H4 + 0.25) ? 1 : (t >= S4 - 0.02 && t < S5h + 0.2) ? 2 : (t >= S7 - 0.02 && t < S8 + 0.2) ? 4 : 0;
     if (!scene) { mS.style.display = 'none'; return; }
-    mS.style.display = ''; hidePins();
+    mS.style.display = ''; hidePins(); $('mdark').style.opacity = '0';
     rhi.style.strokeDashoffset = RHL; $('rpath').style.opacity = '1';
     if (scene === 1) {                                         // hook: reveal
       const a = E.outCubic(P(t, H3, 0.9));
@@ -218,18 +217,28 @@
       });
       return;
     }
-    // scene 4: Route Kucing descent — ~2 km after KPJ, highlighted pink
-    mS.style.opacity = (E.outCubic(P(t, S7 - 0.02, 0.3)) * (1 - E.inCubic(P(t, S7b - 0.12, 0.25)))).toFixed(3);
-    const z = E.inOut(P(t, S7, 0.8));
-    const cam = mapCam(lerp(1.02, 1.75, z), lerp(640, 330, z), lerp(690, 860, z));
-    drawRoute(1); $('rpath').style.opacity = '0.45';
+    // scene 4: Route Kucing descent (no footage exists): ~2 km after KPJ in pink, then 'laluan gelap' —
+    // lights go out and a flashlight follows the cat down the dark stretch; blinkers flash on the cat
+    mS.style.opacity = (E.outCubic(P(t, S7 - 0.02, 0.3)) * (1 - E.inCubic(P(t, S8 - 0.12, 0.25)))).toFixed(3);
+    const z = E.inOut(P(t, S7, 0.8)), z2 = E.inOut(P(t, S7b - 0.25, 0.9));
     const hp = E.inOut(P(t, W(122) - 0.1, W(127) - W(122) + 0.4));
+    const hp2 = E.inOut(P(t, S7b, S8 - S7b - 0.4));
+    const hpt = rhi.getPointAtLength(RHL * (t < S7b ? hp : hp2));
+    const cam = mapCam(lerp(lerp(1.02, 1.75, z), 2.5, z2), lerp(lerp(640, 330, z), hpt.x, z2), lerp(lerp(690, 860, z), hpt.y, z2));
+    drawRoute(1); $('rpath').style.opacity = '0.45';
     rhi.style.strokeDashoffset = (RHL * (1 - hp)).toFixed(1);
-    const hpt = rhi.getPointAtLength(RHL * hp); dotAt(cam, hpt, t);
-    pinAt('pinF', cam, LM.F[0], t, S7 + 0.25, 1e9);
-    pinAt('pinA', cam, LM.A[0], t, S7 + 0.45, 1e9);
+    dotAt(cam, hpt, t);
+    pinAt('pinF', cam, LM.F[0], t, S7 + 0.25, S7b - 0.1);
+    pinAt('pinA', cam, LM.A[0], t, S7 + 0.45, S7b - 0.1);
     const lab = $('pin2k'), [mx, my] = ptKm(10.0), [sx, sy] = cam(mx, my);
-    if (pop(lab, t, W(126) - 0.1, { from: 0.3, d: 0.4 })) { lab.style.left = (sx + 40).toFixed(1) + 'px'; lab.style.top = (sy - 40).toFixed(1) + 'px'; }
+    if (pop(lab, t, W(126) - 0.1, { from: 0.3, d: 0.4, tout: S7b - 0.1, dout: 0.15 })) { lab.style.left = (sx + 40).toFixed(1) + 'px'; lab.style.top = (sy - 40).toFixed(1) + 'px'; }
+    const dk = clamp(P(t, S7b - 0.05, 0.5)), [fx, fy] = cam(hpt.x, hpt.y), md = $('mdark');
+    md.style.opacity = dk.toFixed(3);
+    md.style.background = `radial-gradient(circle at ${fx.toFixed(0)}px ${(fy - 30).toFixed(0)}px, rgba(255,236,190,.16) 0, rgba(255,236,190,.05) 120px, rgba(3,5,12,.9) 330px)`;
+    if (t > W(150) - 0.1) {
+      const on = Math.floor(t * 4) % 2;
+      $('rdot').style.boxShadow = on ? '0 0 0 10px rgba(255,40,60,.75), 0 0 46px rgba(255,40,60,.95)' : '0 0 0 8px rgba(200,255,61,.45), 0 0 30px rgba(200,255,61,.9)';
+    }
   }
 
   // ---- overlays for the B-roll / title scenes
@@ -281,12 +290,12 @@
     <div class="chip7" id="c_sor" style="left:60px;top:230px"><span class="emo">🙅‍♀️</span>Jangan lari <b>sorang-sorang</b></div>
     <div class="chip7" id="c_bli" style="left:60px;top:230px"><span class="emo" id="blk">🔴</span>Tak pakai <b>blinkers</b> = bahaya</div>
 
-    <div id="s8" style="position:absolute;left:0;right:0;top:0;height:1200px;background:linear-gradient(180deg,rgba(11,16,32,.92) 0%,rgba(11,16,32,.75) 70%,rgba(11,16,32,0) 100%)">
-      ${center(`<span style="position:relative;display:inline-flex;align-items:baseline;gap:14px" id="s8t"><span class="ke" style="position:relative;font-size:64px">Route</span><span class="kb" style="position:relative;font-size:56px;color:#FF4FA3">KUCING MENGANDUNG</span><span class="emo" style="font-size:52px">🤰</span></span>`, 190, 's8t_w')}
-      <img id="s8img" src="assets/coros_pink.png" style="position:absolute;left:${(540 - CO.w * 0.42 / 2).toFixed(0)}px;top:330px;width:${(CO.w * 0.42).toFixed(0)}px;height:${(CO.h * 0.42).toFixed(0)}px;filter:drop-shadow(0 0 12px rgba(255,79,163,.9))">
-      <div class="chip7" id="s8a" style="left:60px;top:740px"><span class="emo">✅</span>Lebih <b>selamat</b></div>
-      <div class="chip7" id="s8b" style="left:60px;top:840px"><span class="emo">⬇️</span>Turun bukit <b>±1 km</b></div>
-      <div class="chip7" id="s8c" style="left:60px;top:940px"><span class="emo">↩️</span>Terus balik ke <b>start</b></div>
+    <div id="s8" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(11,16,32,.9) 0%,rgba(11,16,32,.7) 62%,rgba(11,16,32,0) 100%)">
+      ${center(`<span style="position:relative;display:inline-flex;align-items:baseline;gap:14px" id="s8t"><span class="ke" style="position:relative;font-size:64px">Route</span><span class="kb" style="position:relative;font-size:56px;color:#FF4FA3">KUCING MENGANDUNG</span><span class="emo" style="font-size:52px">🤰</span></span>`, 170, 's8t_w')}
+      <img id="s8img" src="assets/coros_pink.png" style="position:absolute;left:60px;top:275px;width:${(CO.w * 0.32).toFixed(0)}px;height:${(CO.h * 0.32).toFixed(0)}px;filter:drop-shadow(0 0 12px rgba(255,79,163,.9))">
+      <div class="chip7" id="s8a" style="left:380px;top:290px"><span class="emo">✅</span>Lebih <b>selamat</b></div>
+      <div class="chip7" id="s8b" style="left:380px;top:385px"><span class="emo">⬇️</span>Turun bukit <b>±1 km</b></div>
+      <div class="chip7" id="s8c" style="left:380px;top:480px"><span class="emo">↩️</span>Terus balik ke <b>start</b></div>
     </div>
 
     <div class="wc dk" id="ckl" style="top:170px;padding:26px 30px 28px">
@@ -363,7 +372,7 @@
     [['sw7a', W(110)], ['sw7b', W(111)]].forEach(([id, t0]) => { const e = $(id); if (pop(e, t, t0, { from: 0.4, d: 0.3, tout: S7 - 0.12, dout: 0.12 })) e.style.transform += ` translateY(${(60 * P(t, t0 + 0.2, 1.0)).toFixed(1)}px)`; });
     // S7: Route Kucing descent (map) → dark road → alone → blinkers
     pop($('c_rk'), t, S7 + 0.15, { from: 0.5, tout: S7b - 0.12, dout: 0.12 });
-    $('dark7').style.opacity = (t >= S7b && t < S7c ? 0.85 * clamp(P(t, S7b, 0.4)) * (1 - E.inCubic(P(t, S7c - 0.15, 0.15))) : 0).toFixed(3);
+    $('dark7').style.opacity = '0';
     pop($('c_gel'), t, W(133) - 0.08, { from: 0.5, tout: S7c - 0.12, dout: 0.12 });
     pop($('c_sor'), t, W(141) - 0.1, { from: 0.5, tout: S7d - 0.12, dout: 0.12 });
     const cb = $('c_bli');
