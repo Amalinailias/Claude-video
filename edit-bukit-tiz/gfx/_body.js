@@ -21,17 +21,17 @@
   // ---------------------------------------------------------------- B-roll (only clips of the place she is talking about)
   // everything plays at normal speed (no slow motion); *_60 / 5664f = 60 fps proxies (trim offsets: 5672 @28.0 s, 5666 @3.0 s)
   // rate 0 = a still frame (used only where the clip is shorter than the sentence)
-  const HF = 1.55, HC1 = 3.60, HC2 = W(17) - 0.06, HC3 = W(22) - 0.12;
-  br(0, HF, 'IMG_5664f', 0.9, 1.0);                // HOOK: her natural selfie in the hut (close-up smile) — text behind her
-  br(HF, HC1, 'IMG_5668', 0.15, 1.0);               // trail running
+  const HA = 0.62, HF = 2.90, HC2 = W(17) - 0.06, HC3 = W(22) - 0.12;
+  br(0, HA, 'IMG_5667f', 0.17, 1.0);               // HOOK: her trail selfie (4K crop, tighter) — facing the camera (src 16.47)
+  br(HA, HF, 'IMG_5667f', 2.45, 1.0);              //   jump cut past the waving to the smiling 3/4 look (src 18.75) — text behind her               // HOOK: her natural selfie in the hut (close-up smile) — text behind her
   const HT = W(15) - 0.04;
-  br(HC1, HT, 'IMG_5675', 19.9, 1.0);              // runners on the rocky trail ('tapi baru nak try')
+  br(HF, HT, 'IMG_5668', 0.15, 1.0);               // trail running ('running tapi baru nak try')
   br(HT, HC2, 'IMG_5660', 1.0, 1.0);               // trail ahead ('trail run.')
   br(HC2, HC3, 'IMG_5666', 5.95, 1.0);             // rocky trail, runner ahead ('Meh I spill route hiking')
   br(HC3, S1, 'IMG_5661', 0.0, 1.0);               // REVEAL on the steep climb: 'Route ABANG SADO!'
   brFit(S3, S4, 'REC_parking', 0.3, 9.6);          // 'jalan terus sampai nampak parking area ... go left' (her 'masuk Bukit Tiz' video)
   br(S4, S5, 'IMG_5675', 10.0, 1.0);               // 'daki lah' — runners going up the trail
-  br(S5, S6, 'IMG_5666', 3.5, 1.0);                // the big boulder (penanda aras)
+  br(S5, S6, 'IMG_5666', 0.4, 1.0);                // the big boulder (penanda aras): starts and ends on the boulder
   br(S7, S8, 'IMG_5672', 18.7, 1.0);               // arriving at the top (Puncak Lunchu)
   brFit(S8, S9, 'IMG_5672', 28.45, 34.35);         // the blue lake from the top (~1.0x)
   const D1 = S10 + 1.15, D2 = D1 + 2.72;
@@ -46,7 +46,10 @@
   br(P2, P3, 'IMG_5668', 2.4, 1.0);                // trail run
   br(P3, P4, 'IMG_5675', 4.4, 1.0);                // uphill trail, runner ahead
   br(P4, S14, 'IMG_5660', 3.8, 1.0);               // her shoes on the trail ('don't wear running shoes')
-  // CTA: map recap to the end (graphics)
+  // CTA: map recap, then her hut selfie on 'Kitorang nak dengar ni!' (normal speed, last frame held as the end card)
+  const CE = WL(3) - 0.06;
+  br(CE, CE + 1.55, 'IMG_5664f', 0.9, 1.0);
+  br(CE + 1.55, END, 'IMG_5664f', 2.43, 0);
 
   // =====================================================================
   // HOOK
@@ -55,9 +58,9 @@
   add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(8,24,15,.62) 0%,rgba(8,24,15,.42) 45%,rgba(8,24,15,0) 100%)"></div>`);
   add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(8,24,15,.6) 0%,rgba(8,24,15,.38) 48%,rgba(8,24,15,0) 100%);opacity:0"></div>`);
   add(`<div id="hk1" class="behindonly">
-    ${center(`<span class="ke" style="position:relative;font-size:60px" id="h_kor">korang</span>`, 168, 'h_kor_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:100px" id="h_baru">BARU NAK TRY</span>`, 230, 'h_baru_w')}
-    ${center(`<span class="kb l" style="position:relative;font-size:140px" id="h_trail">TRAIL RUN<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 330, 'h_trail_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:60px" id="h_kor">korang</span>`, 420, 'h_kor_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:100px" id="h_baru">BARU NAK TRY</span>`, 482, 'h_baru_w')}
+    ${center(`<span class="kb l" style="position:relative;font-size:140px" id="h_trail">TRAIL RUN<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 582, 'h_trail_w')}
   </div>`);
   // emotion stickers (front layer, left of her)
   add(`<div id="hk2">
@@ -169,7 +172,7 @@
   const M = {};                                     // map scene state for the cue sheet
   function renderMap(t) {
     const m = $('m3');
-    const scene = (t >= S1 - 0.02 && t < S3 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02) ? 3 : 0;
+    const scene = (t >= S1 - 0.02 && t < S3 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02 && t < CE + 0.25) ? 3 : 0;
     if (!scene) { m.style.display = 'none'; return; }
     m.style.display = '';
     const dot = $('mdot'), fS = $('fStart');
@@ -193,7 +196,7 @@
     }
     // overview (S9 'remember this' + CTA recap): whole route, slow orbit
     show(fS, 0); show(sRing, 0); show(dot, 0);
-    const t0 = scene === 2 ? S9 : S14, t1 = scene === 2 ? S10 : END + 1;
+    const t0 = scene === 2 ? S9 : S14, t1 = scene === 2 ? S10 : CE;
     m.style.opacity = (E.outCubic(P(t, t0 - 0.02, 0.25)) * (1 - E.inCubic(P(t, t1 - 0.12, 0.2)))).toFixed(3);
     const o = P(t, t0, t1 - t0);
     const bb = cam3(lerp(46, 52, o), lerp(-16, 4, o), lerp(0.94, 1.04, o), 520, 430, 540, scene === 2 ? 1150 : 1120);
