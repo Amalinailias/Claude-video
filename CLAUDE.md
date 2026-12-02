@@ -55,6 +55,14 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - Voiceover videos: when she says "ambik voice shj", use only the audio of her recording over B-roll / animated graphics.
 - B-roll must match what is said: only show a clip for a place if it really is that place (ask which clip is which when
   unsure). If no footage exists for a segment, use graphics only (e.g. the animated map) rather than a look-alike clip.
+- **No slow motion** ("kenapa slow mo?"). Play footage at normal speed; if a clip is shorter than the sentence, cut to
+  another matching clip or hold a still frame with animated graphics (`rate 0` in `edit-bukit-tiz/compose8.py`).
+- **Her face**: pick natural moments (looking at the camera, eyes open) and skip "gedik" posing (waving, hand at mouth);
+  a tighter crop from the 4K original gives a better angle. **Never use shots of her from behind** ("avoid nampak bontot").
+- **Maps must be her real data**: the start point from her Google Maps screenshots (with a "Google Maps" credit), the route
+  from her COROS route screenshot (START = the red flag "1"), never a different recorded route that "tak sama".
+- Accent colour is her call and may change per video: Video 8 ended on **neon red with a black-blue outline** (after
+  green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
