@@ -172,14 +172,14 @@
   const M = {};                                     // map scene state for the cue sheet
   function renderMap(t) {
     const m = $('m3');
-    const scene = (t >= S1 - 0.02 && t < S3 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02 && t < CE + 0.25) ? 3 : 0;
+    const scene = (t >= S1 - 0.02 && t < S2 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02 && t < CE + 0.25) ? 3 : 0;
     if (!scene) { m.style.display = 'none'; return; }
     m.style.display = '';
     const dot = $('mdot'), fS = $('fStart');
     if (scene === 1) {
-      m.style.opacity = (E.outCubic(P(t, S1 - 0.02, 0.25)) * (1 - E.inCubic(P(t, S3 - 0.12, 0.14)))).toFixed(3);
-      // fly-in over the whole route, then glide down to the start (S2)
-      const a = E.inOut(P(t, S1, 2.6)), b = E.inOut(P(t, S2 - 0.1, 1.3));
+      m.style.opacity = (E.outCubic(P(t, S1 - 0.02, 0.25)) * (1 - E.inCubic(P(t, S2 - 0.2, 0.22)))).toFixed(3);
+      // fly-in over the whole route (the start point itself is shown on Google Maps in S2)
+      const a = E.inOut(P(t, S1, 2.6)), b = 0;
       const tilt = lerp(lerp(18, 50, a), 56, b), rz = lerp(lerp(-28, -10, a), -4, b), s = lerp(lerp(2.4, 0.98, a), 2.05, b);
       const cx = lerp(lerp(150, 520, a), RT.pts[0][0] + 120, b), cy = lerp(lerp(250, 430, a), RT.pts[0][1] + 40, b);
       const bb = cam3(tilt, rz, s, cx, cy, 540, lerp(1000, 1080, b));
@@ -188,10 +188,7 @@
       kmBadges(bb, t, prog);
       show(dot, t < S2 + 0.1 ? 1 : 0); dot.style.left = pt.x.toFixed(1) + 'px'; dot.style.top = pt.y.toFixed(1) + 'px';
       dot.style.transform = `${bb} scale(${(1 + 0.12 * Math.sin(t * 20)).toFixed(3)})`;
-      if (pop(fS, t, W(35) - 0.08, { from: 0.2, d: 0.4 })) fS.style.transform = `${bb} ${fS.style.transform}`;
-      if (show(sRing, t > W(42) - 0.1 ? E.outCubic(P(t, W(42) - 0.1, 0.4)) : 0)) {
-        sRing.style.transform = `scale(${(lerp(0.3, 1, E.outBack(P(t, W(42) - 0.1, 0.5))) * (1 + 0.06 * Math.sin(t * 6))).toFixed(4)}) rotate(${(t * 30).toFixed(1)}deg)`;
-      }
+      show(fS, 0); show(sRing, 0);
       return;
     }
     // overview (S9 'remember this' + CTA recap): whole route, slow orbit
@@ -214,11 +211,24 @@
     <div class="stk white" id="loc_c" style="left:60px;top:470px;font-size:36px"><span class="emo" style="font-size:40px">📍</span>Seri Alam, Johor</div>
     <div class="abs" id="km_c" style="right:60px;top:470px;display:flex;align-items:baseline;gap:8px">
       <span class="kb l" style="font-size:92px" id="km_v">0.0</span><span class="ke" style="font-size:58px">km</span></div>
+    <!-- S2: start point on her Google Maps screenshots (wide -> close-up) -->
+    <div id="gm" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#1A2A55 0%,#0A1230 70%)">
+      <div id="gmCard" style="position:absolute;left:40px;top:450px;width:1000px;height:1036px;border-radius:34px;overflow:hidden;border:6px solid #0A1230;box-shadow:0 0 0 3px rgba(255,122,0,.85),0 24px 60px rgba(0,0,0,.5);background:#E2F5E8">
+        <img id="gmW" src="assets/gmap_wide.png" style="position:absolute;left:0;top:0;width:1206px;height:1250px;transform-origin:0 0">
+        <img id="gmC" src="assets/gmap_close.png" style="position:absolute;left:0;top:0;width:1206px;height:790px;transform-origin:0 0;opacity:0">
+        <div id="gmRing" style="position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid #FF7A00;box-shadow:0 0 0 4px #0A1230"></div>
+        <div id="gmArea" style="position:absolute;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;border:6px dashed #FF7A00;background:rgba(255,122,0,.14)"></div>
+        <div id="gmFlag" style="position:absolute;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 22px 12px 16px;border-radius:999px;background:#FF7A00;color:#fff;border:4px solid #0A1230;font:800 40px/1 'PJS'"><span class="emo" style="font-size:42px">🚩</span>START</div>
+          <div style="width:6px;height:70px;background:#0A1230;border-radius:3px"></div></div>
+        <div style="position:absolute;right:16px;bottom:12px;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.85);font:600 20px/1 'PJS';color:#5F6368">Google Maps</div>
+      </div>
+    </div>
     <!-- S2: start -->
     <div class="abs" style="left:60px;top:170px" id="st_k"><span class="kick"><span class="emo">🚩</span>START</span></div>
     <div class="abs" style="left:60px;top:250px" id="st_s"><span class="ke" style="font-size:66px">berdekatan</span></div>
     <div class="abs" style="left:60px;top:322px" id="st_b"><span class="kb" style="font-size:84px">Bukit Tiz Checkpoint</span></div>
-    <div class="stk lime" id="st_any" style="left:60px;top:450px;font-size:36px"><i style="font-size:42px">mana-mana area situ pun boleh</i><span class="emo" style="font-size:42px">👌</span></div>
+    <div class="stk lime" id="st_any" style="left:70px;top:478px;font-size:36px"><i style="font-size:42px">mana-mana area situ pun boleh</i><span class="emo" style="font-size:42px">👌</span></div>
     <!-- S3: directions card over her 'masuk Bukit Tiz' video -->
     <div class="gl" id="dir" style="top:170px;padding:26px 32px 22px">
       <div style="display:flex;align-items:baseline;gap:14px"><span class="ke" style="font-size:60px">cara</span><span class="kb l" style="font-size:58px;-webkit-text-stroke:0">MASUK</span><span class="emo" style="font-size:46px">🥾</span></div>
@@ -344,7 +354,30 @@
       $('km_v').textContent = v.toFixed(1);
       kc.style.transform += ` scale(${(1 + 0.18 * bell(P(t, W(32) + 0.3, 0.35))).toFixed(3)})`;
     }
-    // S2 start
+    // S2 start point on Google Maps: wide view, then the close-up of the checkpoint roundabout
+    const gm = $('gm');
+    if (show(gm, t >= S2 - 0.2 && t < S3 + 0.05 ? E.outCubic(P(t, S2 - 0.2, 0.25)) * (1 - E.inCubic(P(t, S3 - 0.15, 0.18))) : 0)) {
+      const CW = 1000, CH = 1036, xf = E.inOut(P(t, W(39) - 0.15, 0.5));
+      const camImg = (el, iw, ih, s, fx, fy) => {               // cover-fit * s, focus point kept on screen, image always covers the card
+        const k = Math.max(CW / iw, CH / ih) * s;
+        const tx = Math.min(0, Math.max(CW - iw * k, CW / 2 - fx * k)), ty = Math.min(0, Math.max(CH - ih * k, CH * 0.55 - fy * k));
+        el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${k.toFixed(4)})`;
+        return [tx, ty, k];
+      };
+      const [wx, wy, wk] = camImg($('gmW'), 1206, 1250, lerp(1.0, 1.18, E.inOut(P(t, S2, W(39) - S2 + 0.3))), 483, 1191);
+      const [cx, cy, ck] = camImg($('gmC'), 1206, 790, lerp(1.0, 1.12, E.inOut(P(t, W(39), S3 - W(39)))), 603, 501);
+      $('gmC').style.opacity = xf.toFixed(3); $('gmW').style.opacity = (1 - xf).toFixed(3);
+      const px = lerp(wx + 483 * wk, cx + 603 * ck, xf), py = lerp(wy + 1191 * wk, cy + 501 * ck, xf);     // pin tip on screen
+      const rg = $('gmRing'); rg.style.left = px.toFixed(1) + 'px'; rg.style.top = (py - 40).toFixed(1) + 'px';
+      const ph = ((t - S2) * 1.6) % 1; rg.style.opacity = (1 - ph).toFixed(3); rg.style.transform = `scale(${(0.5 + 1.1 * ph).toFixed(3)})`;
+      const fg = $('gmFlag');
+      if (pop(fg, t, W(35) - 0.08, { from: 0.2, d: 0.4, rot: -10 })) { fg.style.left = (px - fg.offsetWidth / 2).toFixed(1) + 'px'; fg.style.top = (py - 110 - fg.offsetHeight).toFixed(1) + 'px'; }
+      const ar = $('gmArea');
+      if (show(ar, t > W(42) - 0.1 ? E.outCubic(P(t, W(42) - 0.1, 0.35)) : 0)) {
+        ar.style.left = px.toFixed(1) + 'px'; ar.style.top = (py - 40).toFixed(1) + 'px';
+        ar.style.transform = `scale(${(lerp(0.3, 1, E.outBack(P(t, W(42) - 0.1, 0.5))) * (1 + 0.04 * Math.sin(t * 6))).toFixed(4)}) rotate(${(t * 25).toFixed(1)}deg)`;
+      }
+    }
     const o2 = S3 - 0.12;
     ee($('st_k'), t, S2 + 0.1, o2, { dy: 16, dout: 0.12 });
     ee($('st_s'), t, W(38) - 0.08, o2, { dy: 16, blur: 8, dout: 0.12 });

@@ -54,7 +54,8 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
-    cap.classList.toggle('low', t < S1);                                          // hook: under the emotion stickers
+    cap.classList.toggle('low', t < S1);
+    cap.classList.toggle('gm', t >= S2 - 0.05 && t < S3 - 0.05);                  // start point: under the Google Maps card                                          // hook: under the emotion stickers
     if ((t >= W(22) - 0.08 && t < S1) || (t >= S6 - 0.05 && t < W(99) - 0.1)) cap.style.display = 'none';   // the big titles say it
   };
   window.READY = document.fonts.ready.then(() => true);
