@@ -39,7 +39,7 @@ def _voice(n):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-af', f"highpass=f=80,arnndn=m={os.environ['DENOISE_MODEL']}", d], check=True)
         v = d
     return load(v)
-src = {1: _voice(1)}
+src = {n: _voice(n) for n in sorted({e[0] for e in __import__('edl').EDL})}
 
 
 def stretch(x, sp):

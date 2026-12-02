@@ -6,6 +6,9 @@ from timeline import build, HOOK  # noqa
 tr = json.load(open(sys.argv[1])); out_js = sys.argv[2]
 segs, speech_end = build()
 raw = {1: [w for s in tr['a1.wav'] for w in s['words']]}
+if len(sys.argv) > 3:                                   # clip 2 = re-recorded hook, words aligned to its envelope
+    raw[2] = [w for s in json.load(open(sys.argv[3]))['a1.wav'] for w in s['words']]
+    for k, w in enumerate(raw[2]): w['i'] = -1 - k
 FX = {'8km.': '8 km.', 'Tis': 'Tiz', 'Luncu,': 'Lunchu,', 'Luncu.': 'Lunchu.', 'though': 'tau'}
 FXI = {73: 'daki', 74: 'lah', 111: 'landmark', 112: 'Bukit Tiz,', 183: 'tahi', 184: 'lembu', 268: 'Kitorang'}   # whisper slips, checked by ear-prompted re-runs
 DROP_I = {269}

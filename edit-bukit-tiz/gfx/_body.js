@@ -21,7 +21,7 @@
   // ---------------------------------------------------------------- B-roll (only clips of the place she is talking about)
   // everything plays at normal speed (no slow motion); *_60 / 5664f = 60 fps proxies (trim offsets: 5672 @28.0 s, 5666 @3.0 s)
   // rate 0 = a still frame (used only where the clip is shorter than the sentence)
-  const HA = 0.62, HF = 2.90, HC2 = W(17) - 0.06, HC3 = W(22) - 0.12;
+  const HA = 0.62, HF = W(6) - 0.06, HC2 = W(17) - 0.06, HC3 = W(22) - 0.12;
   br(0, HA, 'IMG_5667f', 0.17, 1.0);               // HOOK: her trail selfie (4K crop, tighter) — facing the camera (src 16.47)
   br(HA, HF, 'IMG_5667f', 2.45, 1.0);              //   jump cut past the waving to the smiling 3/4 look (src 18.75) — text behind her               // HOOK: her natural selfie in the hut (close-up smile) — text behind her
   const HT = W(15) - 0.04;
