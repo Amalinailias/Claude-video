@@ -59,8 +59,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   another matching clip or hold a still frame with animated graphics (`rate 0` in `edit-bukit-tiz/compose8.py`).
 - **Her face**: pick natural moments (looking at the camera, eyes open) and skip "gedik" posing (waving, hand at mouth);
   a tighter crop from the 4K original gives a better angle. **Never use shots of her from behind** ("avoid nampak bontot").
-- **Maps must be her real data**: the start point from her Google Maps screenshots (with a "Google Maps" credit), the route
-  from her COROS route screenshot (START = the red flag "1"), never a different recorded route that "tak sama".
+- **Maps must be her real data**: the start point from her Google Maps screenshots (with a "Google Maps" credit); the route
+  from her original COROS recording (its own km markers), with START = the red flag "1" copied from her planned-route
+  screenshot (align the two satellite images by feature matching, `edit-bukit-tiz/tools/sado_route.py` + the affine fit).
 - Accent colour is her call and may change per video: Video 8 ended on **neon red with a black-blue outline** (after
   green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
 
