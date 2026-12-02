@@ -42,11 +42,11 @@ def _voice(n):
 src = {n: _voice(n) for n in sorted({e[0] for e in __import__('edl').EDL})}
 
 
-def stretch(x, sp):
-    """speed up without changing pitch (ffmpeg rubberband, speech-friendly settings)"""
+def stretch(x, sp, pitch=1.0):
+    """speed up without changing pitch (ffmpeg rubberband, speech-friendly settings); optional pitch shift, formants kept"""
     a_, b_ = os.path.join(work, '_st_in.wav'), os.path.join(work, '_st_out.wav')
     save(a_, x)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', f'rubberband=tempo={sp}:transients=crisp:detector=compound:phase=laminar:window=standard:pitchq=quality:formant=preserved',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', f'rubberband=tempo={sp}:pitch={pitch}:transients=crisp:detector=compound:phase=laminar:window=standard:pitchq=quality:formant=preserved',
                     '-ar', str(SR), '-ac', '1', b_], check=True)
     y = load(b_)
     return y[: int(round(len(x) / sp))] if len(y) > len(x) / sp else y
@@ -59,7 +59,7 @@ for s in segs:
     a, b = int(s['src_in'] * SR), int(s['src_out'] * SR)
     x = src[s['clip']][max(0, a - XF // 2): b + XF // 2].copy()
     if s.get('speed', 1.0) != 1.0:
-        x = stretch(x, s['speed'])
+        x = stretch(x, s['speed'], s.get('pitch', 1.0))
     ramp = np.sin(np.linspace(0, np.pi / 2, XF)) ** 2
     x[:XF] *= ramp
     x[-XF:] *= ramp[::-1]

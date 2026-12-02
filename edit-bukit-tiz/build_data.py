@@ -16,7 +16,7 @@ DROP_I = {269}
 for i, p in {154: ',', 158: '.', 169: '.', 179: '.', 181: ',', 185: '.', 194: '.', 207: '.', 220: '.', 232: '.', 240: '.', 253: '.', 267: '.', 272: '.'}.items():
     FXI[i] = FXI.get(i, FX.get(raw[1][i]['w'].strip(), raw[1][i]['w'].strip())).rstrip(',.') + p                                                                                                     # 'Kita orang' -> 'Kitorang'
 FXI.update(FX_LATE)
-TFIX = {77: (30.07, 30.40), 170: (65.20, 65.45), 252: (95.77, 96.34), 253: (96.42, 96.64), 254: (97.16, 97.48)}   # whisper put these starts inside the silence that the cut removes (envelope says later)
+TFIX = {77: (30.07, 30.40), 170: (65.20, 65.45), 129: (49.66, 49.98), 252: (95.77, 96.34), 253: (96.42, 96.64), 254: (97.16, 97.48)}   # whisper put these starts inside the silence that the cut removes (envelope says later)
 for i, w in enumerate(raw[1]):
     w['i'] = i
     if i in TFIX: w['s'], w['e'] = TFIX[i]
