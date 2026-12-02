@@ -125,51 +125,77 @@
   }
 
   // =====================================================================
-  // 3D satellite map: her COROS 'Abang Sado' route (blue line removed from the satellite base, redrawn in neon orange
-  // with a black-blue casing; it grows outward from START along the route) — used by S1, S9 and the CTA recap
+  // 3D satellite map: her ORIGINAL COROS recording (8.00 km, km markers 1-7 at the COROS positions), redrawn in neon red
+  // with a black-blue casing; it starts at the red flag '1' copied from the Abang Sado route (aligned by satellite
+  // feature matching) — the same point as the checkpoint on her Google Maps. Used by S1, S9 and the CTA recap.
   // =====================================================================
-  const SD = window.SADO, NF = SD.frames;
-  const RCX = (SD.bbox[0] + SD.bbox[2]) / 2, RCY = (SD.bbox[1] + SD.bbox[3]) / 2;
+  const RT = window.ROUTE8;
+  const PD = RT.pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+  const RCX = 540, RCY = 430;
+  const FLAGSVG = `<svg viewBox="0 0 24 24" width="42" height="42"><path d="M6 21V4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4.5h9.5l-2 3.6 2 3.6H6.5z" fill="#fff"/></svg>`;
   add(`<div id="m3">
-    <div id="mp" style="width:${SD.w}px;height:${SD.h}px">
-      <img src="assets/sado_base.jpg" style="width:${SD.w}px;height:${SD.h}px"><div class="edge"></div>
-      ${Array.from({ length: NF + 1 }, (_, i) => `<img class="rf" id="rf${i}" src="assets/rt/r${String(i).padStart(2, '0')}.png" style="width:${SD.w}px;height:${SD.h}px;display:none;border-radius:0;filter:none">`).join('')}
-      <div class="flag" id="fStart" style="left:${SD.start[0]}px;top:${SD.start[1]}px"><div class="fp"><span class="emo">🚩</span>START</div><div class="st"></div><div class="bs"></div></div>
+    <div id="mp" style="width:${RT.w}px;height:${RT.h}px">
+      <img src="assets/sat_full.jpg" style="width:${RT.w}px;height:${RT.h}px"><div class="edge"></div>
+      <svg width="${RT.w}" height="${RT.h}" viewBox="0 0 ${RT.w} ${RT.h}" style="position:absolute;left:0;top:0;overflow:visible">
+        <path id="r8g" class="rline" d="${PD}" stroke="#0A1230" stroke-width="24"/>
+        <path id="r8" class="rline" d="${PD}" stroke="#FF2340" stroke-width="12" style="filter:drop-shadow(0 0 10px rgba(255,35,64,.8))"/>
+      </svg>
+      ${RT.km.map(m => `<div class="km" id="km${m.k}" style="left:${m.x}px;top:${m.y}px;width:58px;height:58px;margin:-29px 0 0 -29px;background:#0A1230;border:5px solid #fff;color:#fff;font:800 30px/48px 'PJS'">${m.k}</div>`).join('')}
+      <div class="dot8" id="mdot"></div>
+      <div class="flag" id="fStart" style="left:${RT.start[0]}px;top:${RT.start[1]}px">
+        <div class="fp" style="padding:10px 20px;font-size:34px;background:#FF2340;color:#fff;border:4px solid #0A1230">START</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          <div style="width:86px;height:86px;border-radius:50%;background:#FF2340;border:6px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.45)">${FLAGSVG}</div>
+          <div style="font:800 62px/1 'PJS';color:#0A1230;-webkit-text-stroke:8px #fff;paint-order:stroke fill">1</div></div>
+      </div>
     </div>
     <div id="fog"></div>
   </div>`);
-  let curRF = -1;
-  function draw8(prog) {                            // show the reveal frame for this progress
-    const k = Math.round(clamp(prog) * NF);
-    if (k !== curRF) { if (curRF >= 0) $('rf' + curRF).style.display = 'none'; $('rf' + k).style.display = ''; curRF = k; }
-  }
+  const r8 = $('r8'), r8g = $('r8g'), RL = r8.getTotalLength();
+  [r8, r8g].forEach(p => { p.style.strokeDasharray = RL; });
   function cam3(tilt, rz, s, cx, cy, sx = 540, sy = 1000) {
     $('mp').style.transform = `translate(${sx}px, ${sy}px) rotateX(${tilt.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(${(-cx).toFixed(1)}px, ${(-cy).toFixed(1)}px)`;
-    return `rotateZ(${(-rz).toFixed(2)}deg) rotateX(${(-tilt).toFixed(2)}deg) scale(${(1 / s).toFixed(4)})`;   // billboard: the flag faces the camera
+    return `rotateZ(${(-rz).toFixed(2)}deg) rotateX(${(-tilt).toFixed(2)}deg) scale(${(1 / s).toFixed(4)})`;   // billboard: flag & km markers face the camera
   }
-  const PROG = t => E.inOut(P(t, S1 + 0.35, W(32) + 0.45 - S1 - 0.35));        // route reveal: done on 'approximately 8 km'
+  function draw8(prog) {
+    const off = (RL * (1 - clamp(prog))).toFixed(1);
+    r8.style.strokeDashoffset = off; r8g.style.strokeDashoffset = off;
+    return r8.getPointAtLength(RL * clamp(prog));
+  }
+  function kmBadges(bb, t, prog, tAll) {
+    RT.km.forEach(m => {
+      const e = $('km' + m.k);
+      if (!show(e, prog >= m.f - 0.002 ? 1 : 0)) return;
+      const a = tAll !== undefined ? E.outBack(P(t, tAll + 0.06 * m.k, 0.3)) : E.outBack(clamp((prog - m.f) * 12));
+      e.style.transform = `${bb} scale(${(0.4 + 0.6 * a).toFixed(3)})`;
+    });
+  }
+  const PROG = t => E.inOut(P(t, S1 + 0.35, W(32) + 0.45 - S1 - 0.35));        // route draws until 'approximately 8 km'
   function renderMap(t) {
     const m = $('m3');
     const scene = (t >= S1 - 0.02 && t < S2 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02 && t < CE + 0.25) ? 3 : 0;
     if (!scene) { m.style.display = 'none'; return; }
     m.style.display = '';
-    const fS = $('fStart');
+    const fS = $('fStart'), dot = $('mdot');
     let bb;
     if (scene === 1) {
       m.style.opacity = (E.outCubic(P(t, S1 - 0.02, 0.25)) * (1 - E.inCubic(P(t, S2 - 0.2, 0.22)))).toFixed(3);
-      // fly-in: from the start point (low and close) out to the whole route while it draws itself
+      // fly-in: close on START (red flag 1), then out to the whole route while it draws itself
       const a = E.inOut(P(t, S1, 2.8));
-      bb = cam3(lerp(22, 50, a), lerp(-24, -8, a), lerp(2.3, 0.95, a), lerp(SD.start[0], RCX, a), lerp(SD.start[1], RCY, a), 540, 960);
-      draw8(PROG(t));
+      bb = cam3(lerp(24, 50, a), lerp(-20, -8, a), lerp(2.2, 0.92, a), lerp(RT.start[0] - 60, RCX, a), lerp(RT.start[1] + 40, RCY, a), 540, 960);
+      const pr = PROG(t), pt = draw8(pr);
+      kmBadges(bb, t, pr);
+      if (show(dot, pr > 0.002 && pr < 0.995 ? 1 : 0)) { dot.style.left = pt.x.toFixed(1) + 'px'; dot.style.top = pt.y.toFixed(1) + 'px'; dot.style.transform = `${bb} scale(${(1 + 0.12 * Math.sin(t * 20)).toFixed(3)})`; }
     } else {
       // overview (S9 'remember this' + CTA recap): whole route, slow orbit
+      show(dot, 0);
       const t0 = scene === 2 ? S9 : S14, t1 = scene === 2 ? S10 : CE;
       m.style.opacity = (E.outCubic(P(t, t0 - 0.02, 0.25)) * (1 - E.inCubic(P(t, t1 - 0.12, 0.2)))).toFixed(3);
       const o = P(t, t0, t1 - t0);
-      bb = cam3(lerp(46, 52, o), lerp(-14, 4, o), lerp(0.88, 0.96, o), RCX, RCY, 540, scene === 2 ? 1150 : 1120);
-      draw8(1);
+      bb = cam3(lerp(46, 52, o), lerp(-14, 4, o), lerp(0.86, 0.94, o), RCX, RCY, 540, scene === 2 ? 1150 : 1120);
+      draw8(1); kmBadges(bb, t, 1, t0);
     }
-    if (pop(fS, t, scene === 1 ? S1 + 0.2 : (scene === 2 ? S9 : S14) + 0.2, { from: 0.2, d: 0.4 })) fS.style.transform = `${bb} ${fS.style.transform}`;
+    if (pop(fS, t, scene === 1 ? S1 + 0.15 : (scene === 2 ? S9 : S14) + 0.2, { from: 0.2, d: 0.4 })) fS.style.transform = `${bb} ${fS.style.transform}`;
   }
 
   // =====================================================================
@@ -182,16 +208,7 @@
     <div class="abs" style="left:60px;top:325px" id="loc_b"><span class="kb l" style="font-size:118px">BUKIT TIZ</span></div>
     <div class="stk white" id="loc_c" style="left:60px;top:470px;font-size:36px"><span class="emo" style="font-size:40px">📍</span>Seri Alam, Johor</div>
     <div class="abs" id="km_c" style="right:60px;top:470px;display:flex;align-items:baseline;gap:8px">
-      <span class="ke" style="font-size:58px">±</span><span class="kb l" style="font-size:92px" id="km_v">0</span><span class="ke" style="font-size:58px">km</span></div>
-    <div class="gl" id="elev" style="top:1480px;padding:18px 26px 16px">
-      <div style="display:flex;align-items:center;gap:16px"><span class="kick" style="background:none;border:none;padding:0"><span class="emo">⛰️</span>ELEVATION</span>
-        <span style="margin-left:auto;font:800 34px/1 'PJS'">↗ <span style="color:#FF2340">${SD.profile.up} m</span></span><span style="font:800 34px/1 'PJS';color:rgba(255,255,255,.75)">↘ ${SD.profile.down} m</span></div>
-      <svg width="908" height="150" style="display:block;margin-top:10px;overflow:visible">
-        <path id="elA" d="${'M0 150 ' + SD.profile.f.map((f, i) => `L${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ') + ' L908 150 Z'}" fill="rgba(255,35,64,.22)"/>
-        <path id="elL2" class="rline" d="${SD.profile.f.map((f, i) => `${i ? 'L' : 'M'}${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ')}" stroke="#0A1230" stroke-width="12"/>
-        <path id="elL" class="rline" d="${SD.profile.f.map((f, i) => `${i ? 'L' : 'M'}${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ')}" stroke="#FF2340" stroke-width="6"/>
-      </svg>
-    </div>
+      <span class="kb l" style="font-size:92px" id="km_v">0.0</span><span class="ke" style="font-size:58px">km</span></div>
     <!-- S2: start point on her Google Maps screenshots (wide -> close-up) -->
     <div id="gm" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#1A2A55 0%,#0A1230 70%)">
       <div id="gmCard" style="position:absolute;left:40px;top:450px;width:1000px;height:1036px;border-radius:34px;overflow:hidden;border:6px solid #0A1230;box-shadow:0 0 0 3px rgba(255,35,64,.85),0 24px 60px rgba(0,0,0,.5);background:#E2F5E8">
@@ -241,7 +258,7 @@
       <div id="phone" style="position:absolute;left:300px;top:640px;width:480px;height:900px;border-radius:64px;background:#0A1230;border:10px solid #1E2A4A;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden">
         <div style="position:absolute;left:50%;top:16px;width:120px;height:30px;margin-left:-60px;border-radius:16px;background:#000"></div>
         <div style="position:absolute;left:28px;right:28px;top:70px;display:flex;align-items:center;gap:12px;font:800 30px/1 'PJS';color:#fff"><span class="emo" style="font-size:34px">🗺️</span>route_abang_sado<span style="color:var(--lime)">.gpx</span></div>
-        <img id="ph_r" src="assets/route_full.png" style="position:absolute;left:4px;top:300px;width:452px;height:${(452 * SD.h / SD.w).toFixed(0)}px">
+        <svg width="452" height="${(452 * RT.h / RT.w).toFixed(0)}" viewBox="0 0 ${RT.w} ${RT.h}" style="position:absolute;left:4px;top:240px;overflow:visible"><path id="ph_r2" class="rline" d="${PD}" stroke="#0A1230" stroke-width="40"/><path id="ph_r" class="rline" d="${PD}" stroke="#FF2340" stroke-width="22" style="filter:drop-shadow(0 0 12px rgba(255,35,64,.8))"/></svg>
         <div style="position:absolute;left:28px;right:28px;top:720px;height:14px;border-radius:8px;background:rgba(255,255,255,.15)"><div id="ph_bar" style="width:0;height:100%;border-radius:8px;background:var(--lime)"></div></div>
         <div id="ph_ok" style="position:absolute;left:0;right:0;top:760px;text-align:center;font:800 34px/1 'PJS';color:var(--lime)">✓ Route loaded</div>
       </div>
@@ -315,8 +332,7 @@
   </div>`);
   document.querySelectorAll('.flag').forEach(f => { f.style.marginLeft = (-f.offsetWidth / 2) + 'px'; f.style.marginTop = (-f.offsetHeight) + 'px'; });
   const fkL = $('fkL'), fkL2 = $('fkL2'), FKL = fkL.getTotalLength(); fkL.style.strokeDasharray = FKL; fkL2.style.strokeDasharray = FKL;
-  const phR = $('ph_r');
-  const ELL = $('elL').getTotalLength(); [$('elL'), $('elL2')].forEach(p => { p.style.strokeDasharray = ELL; });
+  const phR = $('ph_r'), phR2 = $('ph_r2'), PHL = phR.getTotalLength(); [phR, phR2].forEach(p => { p.style.strokeDasharray = PHL; });
 
   function renderBody(t) {
     renderMap(t);
@@ -333,14 +349,8 @@
     const kc = $('km_c');
     if (pop(kc, t, S1 + 0.3, { from: 0.6, d: 0.35, tout: o1, dout: 0.15 })) {
       const v = 8 * PROG(t);
-      $('km_v').textContent = v.toFixed(0);
+      $('km_v').textContent = v.toFixed(1);
       kc.style.transform += ` scale(${(1 + 0.18 * bell(P(t, W(32) + 0.3, 0.35))).toFixed(3)})`;
-    }
-    // S1 elevation profile (draws with the route)
-    if (ee($('elev'), t, S1 + 0.5, S2 - 0.15, { dy: 30, dout: 0.15 })) {
-      const pr = PROG(t), off = (ELL * (1 - pr)).toFixed(1);
-      $('elL').style.strokeDashoffset = off; $('elL2').style.strokeDashoffset = off;
-      $('elA').style.clipPath = `inset(0 ${(100 * (1 - pr)).toFixed(1)}% 0 0)`;
     }
     // S2 start point on Google Maps: wide view, then the close-up of the checkpoint roundabout
     const gm = $('gm');
@@ -408,7 +418,7 @@
         ph.style.transform = `translateY(${((1 - a) * 900).toFixed(1)}px) rotate(${(-6 + 4 * a).toFixed(2)}deg)`;
         const ld = E.inOut(P(t, W(103) - 0.05, W(105) - W(103)));
         $('ph_bar').style.width = (100 * ld).toFixed(1) + '%';
-        phR.style.clipPath = `circle(${(130 * ld).toFixed(1)}% at ${(100 * SD.start[0] / SD.w).toFixed(1)}% ${(100 * SD.start[1] / SD.h).toFixed(1)}%)`;
+        phR.style.strokeDashoffset = phR2.style.strokeDashoffset = (PHL * (1 - ld)).toFixed(1);
         $('ph_ok').style.opacity = clamp(P(t, W(105), 0.2)).toFixed(3);
       }
       const sf = $('gx_safe');
