@@ -48,15 +48,15 @@
   br(P4, S14, 'IMG_5660', 3.8, 1.0);               // her shoes on the trail ('don't wear running shoes')
   // CTA: map recap, then her hut selfie on 'Kitorang nak dengar ni!' (normal speed, last frame held as the end card)
   const CE = WL(3) - 0.06;
-  br(CE, CE + 1.55, 'IMG_5664f', 0.9, 1.0);
-  br(CE + 1.55, END, 'IMG_5664f', 2.43, 0);
+  br(CE, CE + 1.1, 'IMG_5664f', 0.9, 1.0);
+  br(CE + 1.1, END, 'IMG_5664f', 2.0, 0);         // hold on her centred smile
 
   // =====================================================================
   // HOOK
   // =====================================================================
   // H1: one statement that reads as a question, rendered in the 'behind' pass (between the footage and her cut-out)
-  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(8,24,15,.62) 0%,rgba(8,24,15,.42) 45%,rgba(8,24,15,0) 100%)"></div>`);
-  add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(8,24,15,.6) 0%,rgba(8,24,15,.38) 48%,rgba(8,24,15,0) 100%);opacity:0"></div>`);
+  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(6,10,28,.62) 0%,rgba(6,10,28,.42) 45%,rgba(6,10,28,0) 100%)"></div>`);
+  add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(6,10,28,.6) 0%,rgba(6,10,28,.38) 48%,rgba(6,10,28,0) 100%);opacity:0"></div>`);
   add(`<div id="hk1" class="behindonly">
     ${center(`<span class="ke" style="position:relative;font-size:60px" id="h_kor">korang</span>`, 420, 'h_kor_w')}
     ${center(`<span class="kb" style="position:relative;font-size:100px" id="h_baru">BARU NAK TRY</span>`, 482, 'h_baru_w')}
@@ -136,14 +136,14 @@
     <div id="mp">
       <img src="assets/sat.jpg"><div class="edge"></div>
       <svg width="${RT.w}" height="${RT.h}" viewBox="0 0 ${RT.w} ${RT.h}" style="position:absolute;left:0;top:0;overflow:visible">
-        <path class="rline" d="${PD}" stroke="rgba(215,255,58,.22)" stroke-width="9"/>
-        <path id="r8g" class="rline" d="${PD}" stroke="rgba(215,255,58,.45)" stroke-width="26"/>
-        <path id="r8" class="rline" d="${PD}" stroke="#D7FF3A" stroke-width="11"/>
+        <path class="rline" d="${PD}" stroke="rgba(255,122,0,.22)" stroke-width="9"/>
+        <path id="r8g" class="rline" d="${PD}" stroke="#0A1230" stroke-width="22"/>
+        <path id="r8" class="rline" d="${PD}" stroke="#FF7A00" stroke-width="12" style="filter:drop-shadow(0 0 10px rgba(255,122,0,.75))"/>
       </svg>
       ${KM.map(k => { const [x, y] = ptKm(k); return `<div class="km" id="km${k}" style="left:${x}px;top:${y}px">${k}</div>`; }).join('')}
       <div class="dot8" id="mdot"></div>
       <div class="flag" id="fStart" style="left:${RT.pts[0][0]}px;top:${RT.pts[0][1]}px"><div class="fp"><span class="emo">🚩</span>START</div><div class="st"></div><div class="bs"></div></div>
-      <div id="sring" style="position:absolute;left:${RT.pts[0][0]}px;top:${RT.pts[0][1]}px;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:4px dashed rgba(215,255,58,.9);background:rgba(215,255,58,.12)"></div>
+      <div id="sring" style="position:absolute;left:${RT.pts[0][0]}px;top:${RT.pts[0][1]}px;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:4px dashed rgba(255,122,0,.9);background:rgba(255,122,0,.12)"></div>
     </div>
     <div id="fog"></div>
   </div>`);
@@ -236,21 +236,21 @@
       <div class="stamp8" id="nt1s" style="right:-40px;top:-46px">CHECK<b>✓</b>POINT</div>
     </div>
     <!-- S6: many routes -> install GPX -->
-    <div id="gpx" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 45%,#24553C 0%,#0F2A1C 70%)">
+    <div id="gpx" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 45%,#1A2A55 0%,#0A1230 70%)">
       <div class="abs" style="left:60px;top:170px" id="gx_k"><span class="kick"><span class="emo">🏞️</span>KE PUNCAK LUNCHU</span></div>
       <div class="abs" style="left:60px;top:250px;display:flex;align-items:baseline;gap:16px" id="gx_t"><span class="ke" style="font-size:80px">banyak</span><span class="kb" style="font-size:96px">ROUTE</span><span class="emo" style="font-size:76px">🔀</span></div>
       <svg id="fork" width="1080" height="900" style="position:absolute;left:0;top:420px;overflow:visible">
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<path id="fk${i}" class="rline" d="M540 820 C ${540 + d[0] * 0.2} 640, ${540 + d[0]} ${430 + d[1]}, ${540 + d[0] * 0.55} 130" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-dasharray="4 22"/>`).join('')}
-        <path id="fkL" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#D7FF3A" stroke-width="13" style="filter:drop-shadow(0 0 12px rgba(215,255,58,.8))"/>
+        <path id="fkL2" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#0A1230" stroke-width="24"/><path id="fkL" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#FF7A00" stroke-width="13" style="filter:drop-shadow(0 0 12px rgba(255,122,0,.8))"/>
         <circle cx="540" cy="820" r="22" fill="#fff" stroke="#FF8A3D" stroke-width="8"/>
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<text id="fq${i}" x="${540 + d[0] * 0.78}" y="${380 + d[1] * 0.6}" text-anchor="middle" font-family="PJS" font-weight="800" font-size="64" fill="rgba(255,255,255,.85)">?</text>`).join('')}
       </svg>
       <div class="flag" id="fkTop" style="left:540px;top:550px"><div class="fp"><span class="emo">🏞️</span>Puncak Lunchu</div><div class="st"></div><div class="bs"></div></div>
       <!-- phone with the GPX route -->
-      <div id="phone" style="position:absolute;left:300px;top:640px;width:480px;height:900px;border-radius:64px;background:#0B1A12;border:10px solid #1F2B24;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden">
+      <div id="phone" style="position:absolute;left:300px;top:640px;width:480px;height:900px;border-radius:64px;background:#0A1230;border:10px solid #1E2A4A;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden">
         <div style="position:absolute;left:50%;top:16px;width:120px;height:30px;margin-left:-60px;border-radius:16px;background:#000"></div>
         <div style="position:absolute;left:28px;right:28px;top:70px;display:flex;align-items:center;gap:12px;font:800 30px/1 'PJS';color:#fff"><span class="emo" style="font-size:34px">🗺️</span>route_abang_sado<span style="color:var(--lime)">.gpx</span></div>
-        <svg width="460" height="560" viewBox="0 0 1040 950" style="position:absolute;left:0;top:140px"><path id="ph_r" class="rline" d="${PD}" stroke="#D7FF3A" stroke-width="22" style="filter:drop-shadow(0 0 14px rgba(215,255,58,.8))"/></svg>
+        <svg width="460" height="560" viewBox="0 0 1040 950" style="position:absolute;left:0;top:140px"><path id="ph_r" class="rline" d="${PD}" stroke="#FF7A00" stroke-width="22" style="filter:drop-shadow(0 0 14px rgba(255,122,0,.8))"/></svg>
         <div style="position:absolute;left:28px;right:28px;top:720px;height:14px;border-radius:8px;background:rgba(255,255,255,.15)"><div id="ph_bar" style="width:0;height:100%;border-radius:8px;background:var(--lime)"></div></div>
         <div id="ph_ok" style="position:absolute;left:0;right:0;top:760px;text-align:center;font:800 34px/1 'PJS';color:var(--lime)">✓ Route loaded</div>
       </div>
@@ -263,10 +263,10 @@
     <!-- S8: the lake -->
     <div class="abs" style="left:60px;top:200px;display:flex;align-items:baseline;gap:18px" id="lk_t"><span class="ke" style="font-size:86px">tasik</span><span class="kb" style="font-size:118px;color:#7FF0EA">BIRU</span><span class="emo" style="font-size:84px">💙</span></div>
     <div class="stk dark" id="lk_c" style="left:60px;top:360px;font-size:36px"><span class="emo" style="font-size:40px">☀️</span>tengah hari</div>
-    <div class="abs" id="lk_g" style="left:60px;top:460px;width:620px;padding:18px 24px 20px;border-radius:30px;background:rgba(15,42,28,.78);border:1.5px solid rgba(255,255,255,.2)">
+    <div class="abs" id="lk_g" style="left:60px;top:460px;width:620px;padding:18px 24px 20px;border-radius:30px;background:rgba(10,18,48,.78);border:1.5px solid rgba(255,255,255,.2)">
       <div style="display:flex;justify-content:space-between;font:800 32px/1 'PJS'"><span>hijau</span><span style="font:italic 400 38px/1 'ISerif'">ke</span><span>biru</span></div>
       <div style="position:relative;margin-top:16px;height:26px;border-radius:14px;background:linear-gradient(90deg,#3FAE6A,#3FD0C9 55%,#2E8BE0)">
-        <div id="lk_m" style="position:absolute;top:-9px;left:0;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;border:6px solid #0F2A1C;box-shadow:0 4px 12px rgba(0,0,0,.4)"></div></div>
+        <div id="lk_m" style="position:absolute;top:-9px;left:0;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;border:6px solid #0A1230;box-shadow:0 4px 12px rgba(0,0,0,.4)"></div></div>
     </div>
     <!-- S9: remember this — 3 highlight tiles -->
     ${center(`<span class="kick" style="position:relative;font-size:32px;padding:14px 26px" id="rm_k"><span class="emo">📍</span>REMEMBER THIS</span>`, 200, 'rm_k_w')}
@@ -288,7 +288,7 @@
       <svg id="sunR" width="420" height="420" style="position:absolute;left:640px;top:520px;overflow:visible"><g stroke="#FFD166" stroke-width="12" stroke-linecap="round" opacity=".9">
         ${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(210 + Math.cos(a) * 120).toFixed(1)}" y1="${(210 + Math.sin(a) * 120).toFixed(1)}" x2="${(210 + Math.cos(a) * 175).toFixed(1)}" y2="${(210 + Math.sin(a) * 175).toFixed(1)}"/>`; }).join('')}</g></svg>
       <div class="abs emo" id="sun" style="left:770px;top:650px;font-size:160px;line-height:1">☀️</div>
-      <div class="abs" id="therm" style="left:690px;top:1000px;display:flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;background:rgba(15,42,28,.85);border:1.5px solid rgba(255,255,255,.2)">
+      <div class="abs" id="therm" style="left:690px;top:1000px;display:flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;background:rgba(10,18,48,.85);border:1.5px solid rgba(255,255,255,.2)">
         <span class="emo" style="font-size:44px">🌡️</span><div style="width:150px;height:16px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden"><div id="thf" style="height:100%;width:0;background:linear-gradient(90deg,#FFD166,#FF6F3D)"></div></div>
         <b style="font:800 36px/1 'PJS';color:#FFB36B">PANAS</b></div>
     </div>
@@ -313,17 +313,17 @@
         <div class="stk dark" id="op1" style="position:relative;flex:1;justify-content:center"><span class="emo">🙈</span>Belum</div></div>
     </div>
     <div id="cmt" style="position:absolute;left:60px;top:190px;width:860px;display:flex;gap:18px;align-items:flex-start">
-      <div style="width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#D7FF3A,#7BD84A);display:flex;align-items:center;justify-content:center;font-size:44px" class="emo">💬</div>
+      <div style="width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#FF7A00,#FF4D00);display:flex;align-items:center;justify-content:center;font-size:44px" class="emo">💬</div>
       <div style="padding:22px 28px;border-radius:8px 34px 34px 34px;background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.3)">
-        <div style="font:800 26px/1 'PJS';color:#2E5A3A;letter-spacing:.06em">KORANG</div>
-        <div style="font:700 40px/1.2 'PJS';margin-top:10px">share experience korang kat <span style="color:#2E8B57">comment!</span> <span class="emo">⛰️</span></div></div>
+        <div style="font:800 26px/1 'PJS';color:#1B2A5C;letter-spacing:.06em">KORANG</div>
+        <div style="font:700 40px/1.2 'PJS';margin-top:10px">share experience korang kat <span style="color:#FF6A00">comment!</span> <span class="emo">⛰️</span></div></div>
     </div>
-    <div id="nmt" class="abs" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
-      <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#D7FF3A,#7BD84A);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
-      <span style="font:800 40px/1 'PJS';color:#14231A">Amalina Ilias</span></div></div>
+    <div id="nmt" class="abs" style="left:0;right:0;top:1700px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+      <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#FF4D00);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
+      <span style="font:800 40px/1 'PJS';color:#0A1230">Amalina Ilias</span></div></div>
   </div>`);
   document.querySelectorAll('.flag').forEach(f => { f.style.marginLeft = (-f.offsetWidth / 2) + 'px'; f.style.marginTop = (-f.offsetHeight) + 'px'; });
-  const fkL = $('fkL'), FKL = fkL.getTotalLength(); fkL.style.strokeDasharray = FKL;
+  const fkL = $('fkL'), fkL2 = $('fkL2'), FKL = fkL.getTotalLength(); fkL.style.strokeDasharray = FKL; fkL2.style.strokeDasharray = FKL;
   const phR = $('ph_r'), PHL = phR.getTotalLength(); phR.style.strokeDasharray = PHL;
 
   function renderBody(t) {
@@ -378,7 +378,7 @@
         p.style.opacity = (a * fade).toFixed(3); p.style.strokeDashoffset = (-60 * t).toFixed(1);
         const q = $('fq' + i); q.style.opacity = (E.outBack(P(t, W(95) + 0.12 * i, 0.35)) * fade).toFixed(3);
       });
-      fkL.style.strokeDashoffset = (FKL * (1 - E.inOut(P(t, W(96), 0.8)))).toFixed(1); fkL.style.opacity = fade.toFixed(3);
+      fkL.style.strokeDashoffset = fkL2.style.strokeDashoffset = (FKL * (1 - E.inOut(P(t, W(96), 0.8)))).toFixed(1); fkL.style.opacity = fkL2.style.opacity = fade.toFixed(3);
       const ft = $('fkTop');
       pop(ft, t, W(92) - 0.08, { from: 0.3, d: 0.4, tout: W(99) - 0.1, dout: 0.3 });
       const ph = $('phone');
@@ -455,7 +455,7 @@
     if (ee($('poll'), t, S14 + 0.05, S14b - 0.1, { dy: 28, dout: 0.12 })) {
       pop($('op0'), t, W(257) - 0.05, { from: 0.5 }); pop($('op1'), t, W(258) - 0.05, { from: 0.5 });
       const hl = t > W(260) ? Math.floor((t - W(260)) * 5) % 2 : -1;
-      $('op0').style.boxShadow = hl === 0 ? '0 0 0 6px rgba(215,255,58,.9)' : '0 12px 28px rgba(0,0,0,.28)';
+      $('op0').style.boxShadow = hl === 0 ? '0 0 0 6px rgba(255,122,0,.9)' : '0 12px 28px rgba(0,0,0,.28)';
     }
     const cm = $('cmt');
     if (pop(cm, t, W(264) - 0.12, { from: 0.5, d: 0.4, rot: -4 })) cm.style.transform += ` translateY(${(-4 * Math.sin(t * 3)).toFixed(1)}px)`;
