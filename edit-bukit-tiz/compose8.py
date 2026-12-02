@@ -140,13 +140,16 @@ class Reader:
     """sequential HLG frames (float BGR [0,1]) of one B-roll item, at 30 fps output rate (rate = playback speed)"""
     def __init__(self, item):
         t0, t1, clip, src, rate = item
-        dur = (t1 - t0) * rate + 0.3
-        vf = (f'setpts=(PTS-STARTPTS)/{rate},' if rate != 1 else '') + 'fps=30,zscale=matrixin=2020_ncl:rangein=limited:range=full,format=gbrp16le,format=bgr48le'
+        self.still = rate == 0                                  # rate 0: hold one frame (a still, never slow motion)
+        dur = 0.2 if self.still else (t1 - t0) * rate + 0.3
+        vf = (f'setpts=(PTS-STARTPTS)/{rate},' if rate not in (0, 1) else '') + 'fps=30,zscale=matrixin=2020_ncl:rangein=limited:range=full,format=gbrp16le,format=bgr48le'
         self.p = subprocess.Popen(['ffmpeg', '-v', 'quiet', '-ss', f'{src:.3f}', '-i', os.path.join(clips, clip + '.mov'), '-t', f'{dur:.3f}',
                                    '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'bgr48le', '-'], stdout=subprocess.PIPE)
         self.k, self.frame = -1, None
 
     def get(self, k):
+        if self.still:
+            k = 0
         while self.k < k:
             buf = self.p.stdout.read(W * H * 6)
             if len(buf) < W * H * 6:

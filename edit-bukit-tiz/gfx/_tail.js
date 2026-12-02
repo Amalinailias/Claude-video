@@ -26,7 +26,7 @@
   q(S6 - 0.05, 'whoosh', -16); q(W(92) - 0.08, 'pop_lo', -15); q(W(94) - 0.1, 'pop', -13); [0, 1, 2, 3].forEach(i => q(W(95) + 0.12 * i, 'blip', -19));
   q(W(96), 'whoosh_up', -18); q(W(99) - 0.15, 'whoosh', -15); q(W(102) - 0.05, 'notif', -13); q(W(103) - 0.05, 'counter', -18); q(W(105), 'ding', -15);
   q(W(106) - 0.08, 'stamp', -8); q(W(106) - 0.05, 'shimmer', -17);
-  // ---- S7 Puncak Lanchu, S8 lake
+  // ---- S7 Puncak Lunchu, S8 lake
   q(S7 - 0.1, 'whoosh_long', -15); q(W(113) - 0.08, 'pop_lo', -15); q(W(114) - 0.08, 'impact_soft', -13); q(W(114) - 0.05, 'shimmer', -15);
   q(W(120) - 0.08, 'pop', -13); q(W(121) - 0.05, 'shimmer', -18); q(W(127) - 0.08, 'pop_lo', -15); q(W(131) - 0.1, 'swipe', -17); q(W(135), 'ding', -17);
   // ---- S9 remember this: 1-2-3 overview
@@ -54,6 +54,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
+    cap.classList.toggle('low', t < S1);                                          // hook: under the emotion stickers
     if ((t >= W(22) - 0.08 && t < S1) || (t >= S6 - 0.05 && t < W(99) - 0.1)) cap.style.display = 'none';   // the big titles say it
   };
   window.READY = document.fonts.ready.then(() => true);

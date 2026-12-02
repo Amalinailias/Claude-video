@@ -7,7 +7,7 @@ EDL = [
  (1, 0.02, 9.25, 1.0, "Kalau korang baru putus cinta, tercedok ... tapi baru nak try trail run. Meh I spill route hiking. Route Abang Sado!", {}),
  (1, 9.50, 29.80, 1.0, "Terletak di Bukit Tiz, Seri Alam, Johor. 8 km. Normally boleh start ... and you can go left. Dan daki lah daripada situ.", {}),
  (1, 29.98, 34.34, 1.0, "Kalau korang perasan, akan nampak satu batu besar. Yang ini penanda aras korang.", {}),
- (1, 34.62, 41.70, 1.0, "Untuk ke Puncak Lanchu, banyak route korang boleh guna. Jadi penting untuk install GPX route supaya selamat.", {}),
- (1, 41.97, 64.98, 1.0, "Dah sampai pun dekat landmark Bukit Tiz, Puncak Lanchu ... sebab tak ada pokok.", {}),
+ (1, 34.62, 41.70, 1.0, "Untuk ke Puncak Lunchu, banyak route korang boleh guna. Jadi penting untuk install GPX route supaya selamat.", {}),
+ (1, 41.97, 64.98, 1.0, "Dah sampai pun dekat landmark Bukit Tiz, Puncak Lunchu ... sebab tak ada pokok.", {}),
  (1, 65.12, 103.20, 1.0, "Yang kedua ... jom share experience korang. Kitorang nak dengar ni.", {}),
 ]

@@ -74,21 +74,34 @@
   T.sc = { S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, P2, P3, P4, S14, S14b };
 
   // ---------------------------------------------------------------- B-roll (only clips of the place she is talking about)
-  // *_60 = 60 fps proxies (trim offsets: 5667 @15.5 s, 5672 @28.0 s, 5666 @3.0 s, 5664 @0.5 s + face-following crop)
-  br(0, S1, 'IMG_5667_60', 0.75, 0.55);            // HOOK: her smiling selfie on the trail (src 16.25 s ->), text behind her
+  // everything plays at normal speed (no slow motion); *_60 / 5664f = 60 fps proxies (trim offsets: 5672 @28.0 s, 5666 @3.0 s)
+  // rate 0 = a still frame (used only where the clip is shorter than the sentence)
+  const HF = 1.55, HC1 = 3.60, HC2 = W(17) - 0.06, HC3 = W(22) - 0.12;
+  br(0, HF, 'IMG_5664f', 0.9, 1.0);                // HOOK: her natural selfie in the hut (close-up smile) — text behind her
+  br(HF, HC1, 'IMG_5668', 0.15, 1.0);               // trail running
+  const HT = W(15) - 0.04;
+  br(HC1, HT, 'IMG_5675', 19.9, 1.0);              // runners on the rocky trail ('tapi baru nak try')
+  br(HT, HC2, 'IMG_5660', 1.0, 1.0);               // trail ahead ('trail run.')
+  br(HC2, HC3, 'IMG_5666', 5.95, 1.0);             // rocky trail, runner ahead ('Meh I spill route hiking')
+  br(HC3, S1, 'IMG_5661', 0.0, 1.0);               // REVEAL on the steep climb: 'Route ABANG SADO!'
   brFit(S3, S4, 'REC_parking', 0.3, 9.6);          // 'jalan terus sampai nampak parking area ... go left' (her 'masuk Bukit Tiz' video)
-  br(S4, S5, 'IMG_5661', 0.0, 1.0);                // 'daki lah' — runners climbing
-  brFit(S5, S6, 'IMG_5666_60', 0.6, 2.05);         // the big boulder (penanda aras)
-  brFit(S7, S8, 'IMG_5672_60', 4.2, 6.3);          // Puncak Lanchu lookout
-  brFit(S8, S9, 'IMG_5672_60', 1.0, 4.2);          // the blue lake from the top
-  brFit(S10, S11, 'IMG_5676_60', 0.0, 2.72);       // 1: dry brown ground, like a desert
-  brFit(S11, S12, 'IMG_5710_60', 0.0, 4.4);        // 2: oil-palm area
-  brFit(S12, S13, 'IMG_5665_60', 0.0, 3.9);        // 3: small hut for hikers
+  br(S4, S5, 'IMG_5675', 10.0, 1.0);               // 'daki lah' — runners going up the trail
+  br(S5, S6, 'IMG_5666', 3.5, 1.0);                // the big boulder (penanda aras)
+  br(S7, S8, 'IMG_5672', 18.7, 1.0);               // arriving at the top (Puncak Lunchu)
+  brFit(S8, S9, 'IMG_5672', 28.45, 34.35);         // the blue lake from the top (~1.0x)
+  const D1 = S10 + 1.15, D2 = D1 + 2.72;
+  br(S10, D1, 'IMG_5676_60', 0.0, 0);              // 1: dry ground — still while the step card lands
+  br(D1, D2, 'IMG_5676_60', 0.0, 1.0);             //    ... plays at normal speed
+  br(D2, S11, 'IMG_5676_60', 2.7, 0);              //    ... still + 'terik' heat graphic
+  br(S11, S12, 'IMG_5710', 0.0, 1.0);              // 2: oil-palm area (then her watch in the shade)
+  const D3 = S13 - 4.0;
+  br(S12, D3, 'IMG_5665_60', 0.0, 0);              // 3: the hut — still while the card slides to step 3
+  br(D3, S13, 'IMG_5665_60', 0.0, 1.0);            //    ... plays
   br(S13, P2, 'IMG_5663', 0.0, 1.0);               // pesanan: forest trail
-  br(P2, P3, 'IMG_5668', 0.0, 1.0);                // trail run
-  br(P3, P4, 'IMG_5675', 20.3, 1.0);               // rocky trail with gear
-  brFit(P4, S14, 'IMG_5660', 3.8, 6.9);            // her shoes on the trail ('don't wear running shoes')
-  brFit(S14b, END, 'IMG_5664_60', 0.15, 1.95);     // CTA: her face in the hut
+  br(P2, P3, 'IMG_5668', 2.4, 1.0);                // trail run
+  br(P3, P4, 'IMG_5675', 4.4, 1.0);                // uphill trail, runner ahead
+  br(P4, S14, 'IMG_5660', 3.8, 1.0);               // her shoes on the trail ('don't wear running shoes')
+  // CTA: map recap to the end (graphics)
 
   // =====================================================================
   // HOOK
@@ -97,15 +110,15 @@
   add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(8,24,15,.62) 0%,rgba(8,24,15,.42) 45%,rgba(8,24,15,0) 100%)"></div>`);
   add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(8,24,15,.6) 0%,rgba(8,24,15,.38) 48%,rgba(8,24,15,0) 100%);opacity:0"></div>`);
   add(`<div id="hk1" class="behindonly">
-    ${center(`<span class="ke" style="position:relative;font-size:60px" id="h_kor">korang</span>`, 362, 'h_kor_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:104px" id="h_baru">BARU NAK TRY</span>`, 432, 'h_baru_w')}
-    ${center(`<span class="kb l" style="position:relative;font-size:146px" id="h_trail">TRAIL RUN<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 538, 'h_trail_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:60px" id="h_kor">korang</span>`, 168, 'h_kor_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:100px" id="h_baru">BARU NAK TRY</span>`, 230, 'h_baru_w')}
+    ${center(`<span class="kb l" style="position:relative;font-size:140px" id="h_trail">TRAIL RUN<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 330, 'h_trail_w')}
   </div>`);
   // emotion stickers (front layer, left of her)
   add(`<div id="hk2">
-    <div class="stk coral" id="k_putus" style="left:58px;top:780px"><span class="emo">💔</span>putus cinta</div>
-    <div class="stk kraft" id="k_cedok" style="left:92px;top:900px"><span class="emo">😵</span>tercedok</div>
-    <div class="stk lime" id="k_run" style="left:58px;top:1020px"><span class="emo">🏃‍♀️</span>dah lama <i>running</i></div>
+    <div class="stk coral" id="k_putus" style="left:58px;top:1010px"><span class="emo">💔</span>putus cinta</div>
+    <div class="stk kraft" id="k_cedok" style="left:92px;top:1120px"><span class="emo">😵</span>tercedok</div>
+    <div class="stk lime" id="k_run" style="left:58px;top:1230px"><span class="emo">🏃‍♀️</span>dah lama <i>running</i></div>
     ${center(`<span class="stk dark" style="position:relative" id="k_spill">I spill <span class="emo">🤫</span></span>`, 300, 'k_spill_w')}
     ${center(`<span class="ke" style="position:relative;font-size:84px" id="k_rh">route hiking <span class="emo" style="font-size:66px">🥾</span></span>`, 400, 'k_rh_w')}
     <svg id="k_shk" width="1080" height="1920" style="position:absolute;inset:0;opacity:0"><g stroke="#fff" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 0 4px rgba(0,0,0,.6))">
@@ -211,7 +224,7 @@
   const M = {};                                     // map scene state for the cue sheet
   function renderMap(t) {
     const m = $('m3');
-    const scene = (t >= S1 - 0.02 && t < S3 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02 && t < S14b + 0.25) ? 3 : 0;
+    const scene = (t >= S1 - 0.02 && t < S3 + 0.02) ? 1 : (t >= S9 - 0.02 && t < S10 + 0.25) ? 2 : (t >= S14 - 0.02) ? 3 : 0;
     if (!scene) { m.style.display = 'none'; return; }
     m.style.display = '';
     const dot = $('mdot'), fS = $('fStart');
@@ -235,7 +248,7 @@
     }
     // overview (S9 'remember this' + CTA recap): whole route, slow orbit
     show(fS, 0); show(sRing, 0); show(dot, 0);
-    const t0 = scene === 2 ? S9 : S14, t1 = scene === 2 ? S10 : S14b;
+    const t0 = scene === 2 ? S9 : S14, t1 = scene === 2 ? S10 : END + 1;
     m.style.opacity = (E.outCubic(P(t, t0 - 0.02, 0.25)) * (1 - E.inCubic(P(t, t1 - 0.12, 0.2)))).toFixed(3);
     const o = P(t, t0, t1 - t0);
     const bb = cam3(lerp(46, 52, o), lerp(-16, 4, o), lerp(0.94, 1.04, o), 520, 430, 540, scene === 2 ? 1150 : 1120);
@@ -276,7 +289,7 @@
     </div>
     <!-- S6: many routes -> install GPX -->
     <div id="gpx" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 45%,#24553C 0%,#0F2A1C 70%)">
-      <div class="abs" style="left:60px;top:170px" id="gx_k"><span class="kick"><span class="emo">🏞️</span>KE PUNCAK LANCHU</span></div>
+      <div class="abs" style="left:60px;top:170px" id="gx_k"><span class="kick"><span class="emo">🏞️</span>KE PUNCAK LUNCHU</span></div>
       <div class="abs" style="left:60px;top:250px;display:flex;align-items:baseline;gap:16px" id="gx_t"><span class="ke" style="font-size:80px">banyak</span><span class="kb" style="font-size:96px">ROUTE</span><span class="emo" style="font-size:76px">🔀</span></div>
       <svg id="fork" width="1080" height="900" style="position:absolute;left:0;top:420px;overflow:visible">
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<path id="fk${i}" class="rline" d="M540 820 C ${540 + d[0] * 0.2} 640, ${540 + d[0]} ${430 + d[1]}, ${540 + d[0] * 0.55} 130" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-dasharray="4 22"/>`).join('')}
@@ -284,7 +297,7 @@
         <circle cx="540" cy="820" r="22" fill="#fff" stroke="#FF8A3D" stroke-width="8"/>
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<text id="fq${i}" x="${540 + d[0] * 0.78}" y="${380 + d[1] * 0.6}" text-anchor="middle" font-family="PJS" font-weight="800" font-size="64" fill="rgba(255,255,255,.85)">?</text>`).join('')}
       </svg>
-      <div class="flag" id="fkTop" style="left:540px;top:550px"><div class="fp"><span class="emo">🏞️</span>Puncak Lanchu</div><div class="st"></div><div class="bs"></div></div>
+      <div class="flag" id="fkTop" style="left:540px;top:550px"><div class="fp"><span class="emo">🏞️</span>Puncak Lunchu</div><div class="st"></div><div class="bs"></div></div>
       <!-- phone with the GPX route -->
       <div id="phone" style="position:absolute;left:300px;top:640px;width:480px;height:900px;border-radius:64px;background:#0B1A12;border:10px solid #1F2B24;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden">
         <div style="position:absolute;left:50%;top:16px;width:120px;height:30px;margin-left:-60px;border-radius:16px;background:#000"></div>
@@ -295,10 +308,10 @@
       </div>
       <div class="stamp8" id="gx_safe" style="left:700px;top:600px;width:200px;height:200px;font-size:20px;border-width:7px">ROUTE<b style="font-size:46px">SELAMAT</b><span class="emo" style="font-size:40px">🛡️</span></div>
     </div>
-    <!-- S7: Puncak Lanchu -->
+    <!-- S7: Puncak Lunchu -->
     <div class="abs" style="left:60px;top:170px" id="pl_k"><span class="kick"><span class="emo">📍</span>LANDMARK BUKIT TIZ</span></div>
     <div class="abs" style="left:60px;top:250px" id="pl_s"><span class="ke" style="font-size:80px">puncak</span></div>
-    <div class="abs" style="left:60px;top:330px;display:flex;align-items:center;gap:16px" id="pl_b"><span class="kb l" style="font-size:132px">LANCHU</span><span class="emo" style="font-size:96px">🏞️</span></div>
+    <div class="abs" style="left:60px;top:330px;display:flex;align-items:center;gap:16px" id="pl_b"><span class="kb l" style="font-size:132px">LUNCHU</span><span class="emo" style="font-size:96px">🏞️</span></div>
     <!-- S8: the lake -->
     <div class="abs" style="left:60px;top:200px;display:flex;align-items:baseline;gap:18px" id="lk_t"><span class="ke" style="font-size:86px">tasik</span><span class="kb" style="font-size:118px;color:#7FF0EA">BIRU</span><span class="emo" style="font-size:84px">💙</span></div>
     <div class="stk dark" id="lk_c" style="left:60px;top:360px;font-size:36px"><span class="emo" style="font-size:40px">☀️</span>tengah hari</div>
@@ -322,6 +335,14 @@
             `<div class="srow" id="sr${i}" style="height:118px"><span class="n">${i + 1}</span><span class="t">${r[1]}<small>${r[2]}</small></span><span class="emo">${r[0]}</span></div>`).join('')}
         </div>
       </div>
+    </div>
+    <div id="heat" style="position:absolute;inset:0;background:radial-gradient(80% 55% at 80% 30%,rgba(255,170,60,.42) 0%,rgba(255,120,40,.16) 45%,rgba(255,120,40,0) 75%)">
+      <svg id="sunR" width="420" height="420" style="position:absolute;left:640px;top:520px;overflow:visible"><g stroke="#FFD166" stroke-width="12" stroke-linecap="round" opacity=".9">
+        ${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${(210 + Math.cos(a) * 120).toFixed(1)}" y1="${(210 + Math.sin(a) * 120).toFixed(1)}" x2="${(210 + Math.cos(a) * 175).toFixed(1)}" y2="${(210 + Math.sin(a) * 175).toFixed(1)}"/>`; }).join('')}</g></svg>
+      <div class="abs emo" id="sun" style="left:770px;top:650px;font-size:160px;line-height:1">☀️</div>
+      <div class="abs" id="therm" style="left:690px;top:1000px;display:flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;background:rgba(15,42,28,.85);border:1.5px solid rgba(255,255,255,.2)">
+        <span class="emo" style="font-size:44px">🌡️</span><div style="width:150px;height:16px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden"><div id="thf" style="height:100%;width:0;background:linear-gradient(90deg,#FFD166,#FF6F3D)"></div></div>
+        <b style="font:800 36px/1 'PJS';color:#FFB36B">PANAS</b></div>
     </div>
     <div class="chip8" id="c1a" style="left:60px;top:620px"><span class="emo">☀️</span>Tengah hari <b>sangat terik</b></div>
     <div class="chip8" id="c1b" style="left:60px;top:720px"><span class="emo">🌵</span>Tak ada <b>pokok</b></div>
@@ -349,8 +370,7 @@
         <div style="font:800 26px/1 'PJS';color:#2E5A3A;letter-spacing:.06em">KORANG</div>
         <div style="font:700 40px/1.2 'PJS';margin-top:10px">share experience korang kat <span style="color:#2E8B57">comment!</span> <span class="emo">⛰️</span></div></div>
     </div>
-    ${center(`<span class="ke" style="position:relative;font-size:80px" id="dgr">kitorang nak dengar <span class="emo" style="font-size:64px">👂</span></span>`, 1470, 'dgr_w')}
-    <div id="nmt" class="abs" style="left:0;right:0;top:1590px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
+    <div id="nmt" class="abs" style="left:0;right:0;top:1500px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
       <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#D7FF3A,#7BD84A);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
       <span style="font:800 40px/1 'PJS';color:#14231A">Amalina Ilias</span></div></div>
   </div>`);
@@ -425,7 +445,7 @@
       const sf = $('gx_safe');
       if (pop(sf, t, W(106) - 0.08, { from: 2.4, d: 0.3, rot: -40 })) sf.style.transform += ' rotate(10deg)';
     }
-    // S7 Puncak Lanchu
+    // S7 Puncak Lunchu
     const o7 = S8 - 0.12;
     ee($('pl_k'), t, S7 + 0.05, o7, { dy: 16, dout: 0.12 });
     ee($('pl_s'), t, W(113) - 0.08, o7, { dy: 18, blur: 8, dout: 0.12 });
@@ -460,6 +480,13 @@
       });
       stp.style.transform += ` scale(${(1 + 0.025 * (bell(P(t, S11 - 0.05, 0.4)) + bell(P(t, S12 - 0.05, 0.4)))).toFixed(4)})`;
     }
+    const ht = $('heat');
+    if (show(ht, t >= D2 - 0.1 && t < S11 + 0.05 ? E.outCubic(P(t, D2 - 0.1, 0.4)) * (1 - E.inCubic(P(t, S11 - 0.15, 0.2))) : 0)) {
+      $('sunR').style.transformOrigin = '210px 210px'; $('sunR').style.transform = `rotate(${(t * 25).toFixed(1)}deg) scale(${(1 + 0.06 * Math.sin(t * 5)).toFixed(3)})`;
+      const su = $('sun'); su.style.transform = `scale(${(E.outBack(P(t, D2, 0.45)) * (1 + 0.05 * Math.sin(t * 5))).toFixed(3)})`;
+      pop($('therm'), t, W(164) - 0.1, { from: 0.4, d: 0.35 });
+      $('thf').style.width = (100 * E.inOut(P(t, W(164), 0.9))).toFixed(1) + '%';
+    }
     [['c1a', W(164), S11], ['c1b', W(167), S11], ['c2a', W(181), S12], ['c2b', W(183), S12], ['c2c', W(190), S12], ['c3a', W(206), S13]].forEach(([id, ti, to]) =>
       pop($(id), t, ti - 0.1, { from: 0.4, d: 0.35, tout: to - 0.12, dout: 0.12 }));
     // S13 pesanan checklist
@@ -484,12 +511,11 @@
     }
     const cm = $('cmt');
     if (pop(cm, t, W(264) - 0.12, { from: 0.5, d: 0.4, rot: -4 })) cm.style.transform += ` translateY(${(-4 * Math.sin(t * 3)).toFixed(1)}px)`;
-    ee($('dgr'), t, WL(3) - 0.08, 1e9, { dy: 16, blur: 8 });
     pop($('nmt'), t, WL(0) + 0.15, { from: 0.5 });
   }
 
   // compositor hints: soft gaussian zooms on cuts (no hard punch-ins), shakes on the hits
-  T.fe = { t0: 0, t1: S1, frame: false, zoom: 1.2, anchor: [540, 1920], from: 1.32, d: 0.45, behindUntil: W(17) };
+  T.fe = { t0: 0, t1: W(17) - 0.06, frame: false, zoom: 1.0, anchor: [540, 960], from: 1.1, d: 0.4 };
   T.bumps = [[W(3) - 0.05, 0.03, 'g'], [W(5) - 0.05, 0.03, 'g'], [W(10) - 0.05, 0.03, 'g'], [W(15) - 0.05, 0.035, 'g'], [W(22) - 0.06, 0.09], [W(24) - 0.04, 0.05]]
     .concat(BR.slice(1).map(b => [b[0], 0.03, 'g']));
   T.shakes = [[W(22) - 0.06, 14, 0.45], [W(24) - 0.04, 18, 0.5], [W(73) - 0.08, 8, 0.3], [W(243), 6, 0.3], [W(252) - 0.05, 8, 0.35]];
@@ -552,7 +578,7 @@
   q(S6 - 0.05, 'whoosh', -16); q(W(92) - 0.08, 'pop_lo', -15); q(W(94) - 0.1, 'pop', -13); [0, 1, 2, 3].forEach(i => q(W(95) + 0.12 * i, 'blip', -19));
   q(W(96), 'whoosh_up', -18); q(W(99) - 0.15, 'whoosh', -15); q(W(102) - 0.05, 'notif', -13); q(W(103) - 0.05, 'counter', -18); q(W(105), 'ding', -15);
   q(W(106) - 0.08, 'stamp', -8); q(W(106) - 0.05, 'shimmer', -17);
-  // ---- S7 Puncak Lanchu, S8 lake
+  // ---- S7 Puncak Lunchu, S8 lake
   q(S7 - 0.1, 'whoosh_long', -15); q(W(113) - 0.08, 'pop_lo', -15); q(W(114) - 0.08, 'impact_soft', -13); q(W(114) - 0.05, 'shimmer', -15);
   q(W(120) - 0.08, 'pop', -13); q(W(121) - 0.05, 'shimmer', -18); q(W(127) - 0.08, 'pop_lo', -15); q(W(131) - 0.1, 'swipe', -17); q(W(135), 'ding', -17);
   // ---- S9 remember this: 1-2-3 overview
@@ -580,6 +606,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
+    cap.classList.toggle('low', t < S1);                                          // hook: under the emotion stickers
     if ((t >= W(22) - 0.08 && t < S1) || (t >= S6 - 0.05 && t < W(99) - 0.1)) cap.style.display = 'none';   // the big titles say it
   };
   window.READY = document.fonts.ready.then(() => true);

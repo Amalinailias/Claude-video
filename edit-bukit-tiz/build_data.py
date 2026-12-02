@@ -6,7 +6,7 @@ from timeline import build, HOOK  # noqa
 tr = json.load(open(sys.argv[1])); out_js = sys.argv[2]
 segs, speech_end = build()
 raw = {1: [w for s in tr['a1.wav'] for w in s['words']]}
-FX = {'8km.': '8 km.', 'Tis': 'Tiz', 'Luncu,': 'Lanchu,', 'Luncu.': 'Lanchu.', 'though': 'tau'}
+FX = {'8km.': '8 km.', 'Tis': 'Tiz', 'Luncu,': 'Lunchu,', 'Luncu.': 'Lunchu.', 'though': 'tau'}
 FXI = {73: 'daki', 74: 'lah', 111: 'landmark', 112: 'Bukit Tiz,', 183: 'tahi', 184: 'lembu', 268: 'Kitorang'}   # whisper slips, checked by ear-prompted re-runs
 DROP_I = {269}
 for i, p in {154: ',', 158: '.', 169: '.', 179: '.', 181: ',', 185: '.', 194: '.', 207: '.', 220: '.', 232: '.', 240: '.', 253: '.', 267: '.', 272: '.'}.items():
@@ -31,16 +31,23 @@ for sg in segs:
         t = FXI.get(w['i'], FX.get(w['w'].strip(), w['w'].strip()))
         W.append(dict(t=t, s=round(s0, 3), e=round(max(e0, s0 + 0.05), 3), src=w['i']))
 W.sort(key=lambda w: w['s'])
+# words large-v3 skipped (heard on the medium re-run + script): 'approximately 8 km', 'Ha, dah sampai'
+def _out(src_t):
+    sg = next(g for g in segs if g['src_in'] <= src_t <= g['src_out'])
+    return round(sg['out_in'] + (src_t - sg['src_in']) / sg['speed'], 3)
+for w in W:
+    if w['src'] == 32: w['t'], w['s'] = 'approximately 8 km.', _out(11.64)
+    if w['src'] == 107: w['t'] = 'Ha, dah'
 W[-1]['t'] = W[-1]['t'].rstrip('.') + '!'          # 'Kitorang nak dengar ni!'
 if W[-1]['e'] - W[-1]['s'] < 0.3: W[-1]['e'] = W[-1]['s'] + 0.3
-KEEP = {'I', 'Bukit', 'Tiz,', 'Tiz', 'Seri', 'Alam,', 'Johor.', 'Checkpoint.', 'Puncak', 'Lanchu,', 'Lanchu.', 'GPX', 'Route', 'Abang', 'Sado!', 'Bukit Tiz,', 'Okay,', 'Normally', 'Kitorang', '8 km.'}
+KEEP = {'I', 'Bukit', 'Tiz,', 'Tiz', 'Seri', 'Alam,', 'Johor.', 'Checkpoint.', 'Puncak', 'Lunchu,', 'Lunchu.', 'GPX', 'Route', 'Abang', 'Sado!', 'Bukit Tiz,', 'Okay,', 'Normally', 'Kitorang', '8 km.'}
 for i, w in enumerate(W):
     start = i == 0 or W[i - 1]['t'].endswith(('.', '?', '!'))
     if w['t'] in KEEP: continue
     w['t'] = (w['t'][:1].upper() + w['t'][1:]) if start else (w['t'][:1].lower() + w['t'][1:] if not w['t'][:1].isdigit() else w['t'])
 
-GOLD = {'trail', 'run.', 'Abang', 'Sado!', 'Bukit', 'Tiz,', 'Tiz', '8 km.', 'Checkpoint.', 'temple', 'parking', 'left.', 'batu', 'besar.', 'penanda', 'aras', 'Puncak',
-        'Lanchu,', 'Lanchu.', 'GPX', 'selamat.', 'tasik', 'biru', 'cantik.', 'hijau', '-biruan.', 'desert', 'kering', 'coklat', 'sawit', 'monyet,', 'redup', 'pondok', 'kecil',
+GOLD = {'Approximately 8 km.', 'approximately 8 km.', 'trail', 'run.', 'Abang', 'Sado!', 'Bukit', 'Tiz,', 'Tiz', '8 km.', 'Checkpoint.', 'temple', 'parking', 'left.', 'batu', 'besar.', 'penanda', 'aras', 'Puncak',
+        'Lunchu,', 'Lunchu.', 'GPX', 'selamat.', 'tasik', 'biru', 'cantik.', 'hijau', '-biruan.', 'desert', 'kering', 'coklat', 'sawit', 'monyet,', 'redup', 'pondok', 'kecil',
         'adab', 'snack', 'gear', 'safety.', 'desert.', 'sawit.', 'kering,', 'redup', 'share', 'experience', 'landmark', 'daki', 'pertama,', 'kedua,', 'highlighted', 'Bukit Tiz,', 'trail'}
 CORAL = {'putus', 'cinta,', 'tercedok,', 'terik', 'terik.', "don't", 'slippery', 'lapar.', 'tahi', 'lembu'}
 chunks, cur = [], []
