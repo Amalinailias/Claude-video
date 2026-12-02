@@ -30,7 +30,7 @@ def prune(sk, n=14):
 skp = prune(sk, 12)
 skp = skp | (cv2.dilate(skp.astype(np.uint8), np.ones((3, 3))) & sk).astype(bool)   # regrow 1 px where pruning ate real ends
 ys, xs = np.where(skp)
-st = np.array([884, 1092 - Y0]); k = np.argmin((xs - st[0]) ** 2 + (ys - st[1]) ** 2); start = (ys[k], xs[k])
+st = np.array([935, 1096 - Y0]); k = np.argmin((xs - st[0]) ** 2 + (ys - st[1]) ** 2); start = (ys[k], xs[k])   # START = the red flag with '1' (matches the checkpoint on Google Maps)
 dist = np.full((H, W), -1, np.int32); dist[start] = 0; q = collections.deque([start])
 while q:
     y, x = q.popleft()
@@ -49,9 +49,9 @@ def frame(lim):
     glow = cv2.GaussianBlur(c2, (0, 0), 6)
     rgba = np.zeros((H, W, 4), np.uint8)
     a_g = (glow.astype(np.float32) / 255 * 0.55)
-    rgba[..., :3] = (0, 122, 255); rgba[..., 3] = (a_g * 255).astype(np.uint8)          # orange glow (BGR)
+    rgba[..., :3] = (64, 35, 255); rgba[..., 3] = (a_g * 255).astype(np.uint8)           # neon red glow (BGR)
     rgba[c1 > 0] = (48, 18, 10, 255)                                                     # black-blue casing
-    rgba[c2 > 0] = (0, 122, 255, 255)                                                    # neon orange core
+    rgba[c2 > 0] = (64, 35, 255, 255)                                                    # neon red core
     return rgba
 for i in range(N + 1):
     cv2.imwrite(f'{out}/rt/r{i:02d}.png', frame(dmax * i / N))

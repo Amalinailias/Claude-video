@@ -189,7 +189,7 @@
     <div id="mp" style="width:${SD.w}px;height:${SD.h}px">
       <img src="assets/sado_base.jpg" style="width:${SD.w}px;height:${SD.h}px"><div class="edge"></div>
       ${Array.from({ length: NF + 1 }, (_, i) => `<img class="rf" id="rf${i}" src="assets/rt/r${String(i).padStart(2, '0')}.png" style="width:${SD.w}px;height:${SD.h}px;display:none;border-radius:0;filter:none">`).join('')}
-      <div class="flag" id="fStart" style="left:${SD.start[0]}px;top:${SD.start[1]}px"><div class="fp"><span class="emo">🏁</span>START · FINISH</div><div class="st"></div><div class="bs"></div></div>
+      <div class="flag" id="fStart" style="left:${SD.start[0]}px;top:${SD.start[1]}px"><div class="fp"><span class="emo">🚩</span>START</div><div class="st"></div><div class="bs"></div></div>
     </div>
     <div id="fog"></div>
   </div>`);
@@ -240,22 +240,22 @@
       <span class="ke" style="font-size:58px">±</span><span class="kb l" style="font-size:92px" id="km_v">0</span><span class="ke" style="font-size:58px">km</span></div>
     <div class="gl" id="elev" style="top:1480px;padding:18px 26px 16px">
       <div style="display:flex;align-items:center;gap:16px"><span class="kick" style="background:none;border:none;padding:0"><span class="emo">⛰️</span>ELEVATION</span>
-        <span style="margin-left:auto;font:800 34px/1 'PJS'">↗ <span style="color:#FF7A00">${SD.profile.up} m</span></span><span style="font:800 34px/1 'PJS';color:rgba(255,255,255,.75)">↘ ${SD.profile.down} m</span></div>
+        <span style="margin-left:auto;font:800 34px/1 'PJS'">↗ <span style="color:#FF2340">${SD.profile.up} m</span></span><span style="font:800 34px/1 'PJS';color:rgba(255,255,255,.75)">↘ ${SD.profile.down} m</span></div>
       <svg width="908" height="150" style="display:block;margin-top:10px;overflow:visible">
-        <path id="elA" d="${'M0 150 ' + SD.profile.f.map((f, i) => `L${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ') + ' L908 150 Z'}" fill="rgba(255,122,0,.22)"/>
+        <path id="elA" d="${'M0 150 ' + SD.profile.f.map((f, i) => `L${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ') + ' L908 150 Z'}" fill="rgba(255,35,64,.22)"/>
         <path id="elL2" class="rline" d="${SD.profile.f.map((f, i) => `${i ? 'L' : 'M'}${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ')}" stroke="#0A1230" stroke-width="12"/>
-        <path id="elL" class="rline" d="${SD.profile.f.map((f, i) => `${i ? 'L' : 'M'}${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ')}" stroke="#FF7A00" stroke-width="6"/>
+        <path id="elL" class="rline" d="${SD.profile.f.map((f, i) => `${i ? 'L' : 'M'}${(f * 908).toFixed(1)} ${(150 - (SD.profile.e[i] - 40) / 130 * 140).toFixed(1)}`).join(' ')}" stroke="#FF2340" stroke-width="6"/>
       </svg>
     </div>
     <!-- S2: start point on her Google Maps screenshots (wide -> close-up) -->
     <div id="gm" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 55%,#1A2A55 0%,#0A1230 70%)">
-      <div id="gmCard" style="position:absolute;left:40px;top:450px;width:1000px;height:1036px;border-radius:34px;overflow:hidden;border:6px solid #0A1230;box-shadow:0 0 0 3px rgba(255,122,0,.85),0 24px 60px rgba(0,0,0,.5);background:#E2F5E8">
+      <div id="gmCard" style="position:absolute;left:40px;top:450px;width:1000px;height:1036px;border-radius:34px;overflow:hidden;border:6px solid #0A1230;box-shadow:0 0 0 3px rgba(255,35,64,.85),0 24px 60px rgba(0,0,0,.5);background:#E2F5E8">
         <img id="gmW" src="assets/gmap_wide.png" style="position:absolute;left:0;top:0;width:1206px;height:1250px;transform-origin:0 0">
         <img id="gmC" src="assets/gmap_close.png" style="position:absolute;left:0;top:0;width:1206px;height:790px;transform-origin:0 0;opacity:0">
-        <div id="gmRing" style="position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid #FF7A00;box-shadow:0 0 0 4px #0A1230"></div>
-        <div id="gmArea" style="position:absolute;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;border:6px dashed #FF7A00;background:rgba(255,122,0,.14)"></div>
+        <div id="gmRing" style="position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid #FF2340;box-shadow:0 0 0 4px #0A1230"></div>
+        <div id="gmArea" style="position:absolute;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;border:6px dashed #FF2340;background:rgba(255,35,64,.14)"></div>
         <div id="gmFlag" style="position:absolute;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%">
-          <div style="display:flex;align-items:center;gap:10px;padding:12px 22px 12px 16px;border-radius:999px;background:#FF7A00;color:#fff;border:4px solid #0A1230;font:800 40px/1 'PJS'"><span class="emo" style="font-size:42px">🚩</span>START</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 22px 12px 16px;border-radius:999px;background:#FF2340;color:#fff;border:4px solid #0A1230;font:800 40px/1 'PJS'"><span class="emo" style="font-size:42px">🚩</span>START</div>
           <div style="width:6px;height:70px;background:#0A1230;border-radius:3px"></div></div>
         <div style="position:absolute;right:16px;bottom:12px;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.85);font:600 20px/1 'PJS';color:#5F6368">Google Maps</div>
       </div>
@@ -287,7 +287,7 @@
       <div class="abs" style="left:60px;top:250px;display:flex;align-items:baseline;gap:16px" id="gx_t"><span class="ke" style="font-size:80px">banyak</span><span class="kb" style="font-size:96px">ROUTE</span><span class="emo" style="font-size:76px">🔀</span></div>
       <svg id="fork" width="1080" height="900" style="position:absolute;left:0;top:420px;overflow:visible">
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<path id="fk${i}" class="rline" d="M540 820 C ${540 + d[0] * 0.2} 640, ${540 + d[0]} ${430 + d[1]}, ${540 + d[0] * 0.55} 130" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-dasharray="4 22"/>`).join('')}
-        <path id="fkL2" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#0A1230" stroke-width="24"/><path id="fkL" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#FF7A00" stroke-width="13" style="filter:drop-shadow(0 0 12px rgba(255,122,0,.8))"/>
+        <path id="fkL2" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#0A1230" stroke-width="24"/><path id="fkL" class="rline" d="M540 820 C 520 640, 600 420, 540 130" stroke="#FF2340" stroke-width="13" style="filter:drop-shadow(0 0 12px rgba(255,35,64,.8))"/>
         <circle cx="540" cy="820" r="22" fill="#fff" stroke="#FF8A3D" stroke-width="8"/>
         ${[[-330, 80], [-150, -60], [170, -40], [330, 90]].map((d, i) => `<text id="fq${i}" x="${540 + d[0] * 0.78}" y="${380 + d[1] * 0.6}" text-anchor="middle" font-family="PJS" font-weight="800" font-size="64" fill="rgba(255,255,255,.85)">?</text>`).join('')}
       </svg>
@@ -359,13 +359,13 @@
         <div class="stk dark" id="op1" style="position:relative;flex:1;justify-content:center"><span class="emo">🙈</span>Belum</div></div>
     </div>
     <div id="cmt" style="position:absolute;left:60px;top:190px;width:860px;display:flex;gap:18px;align-items:flex-start">
-      <div style="width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#FF7A00,#FF4D00);display:flex;align-items:center;justify-content:center;font-size:44px" class="emo">💬</div>
+      <div style="width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#FF2340,#D90429);display:flex;align-items:center;justify-content:center;font-size:44px" class="emo">💬</div>
       <div style="padding:22px 28px;border-radius:8px 34px 34px 34px;background:#fff;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.3)">
         <div style="font:800 26px/1 'PJS';color:#1B2A5C;letter-spacing:.06em">KORANG</div>
-        <div style="font:700 40px/1.2 'PJS';margin-top:10px">share experience korang kat <span style="color:#FF6A00">comment!</span> <span class="emo">⛰️</span></div></div>
+        <div style="font:700 40px/1.2 'PJS';margin-top:10px">share experience korang kat <span style="color:#FF2340">comment!</span> <span class="emo">⛰️</span></div></div>
     </div>
     <div id="nmt" class="abs" style="left:0;right:0;top:1700px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
-      <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#FF4D00);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
+      <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF2340,#D90429);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
       <span style="font:800 40px/1 'PJS';color:#0A1230">Amalina Ilias</span></div></div>
   </div>`);
   document.querySelectorAll('.flag').forEach(f => { f.style.marginLeft = (-f.offsetWidth / 2) + 'px'; f.style.marginTop = (-f.offsetHeight) + 'px'; });
@@ -531,7 +531,7 @@
     if (ee($('poll'), t, S14 + 0.05, S14b - 0.1, { dy: 28, dout: 0.12 })) {
       pop($('op0'), t, W(257) - 0.05, { from: 0.5 }); pop($('op1'), t, W(258) - 0.05, { from: 0.5 });
       const hl = t > W(260) ? Math.floor((t - W(260)) * 5) % 2 : -1;
-      $('op0').style.boxShadow = hl === 0 ? '0 0 0 6px rgba(255,122,0,.9)' : '0 12px 28px rgba(0,0,0,.28)';
+      $('op0').style.boxShadow = hl === 0 ? '0 0 0 6px rgba(255,35,64,.9)' : '0 12px 28px rgba(0,0,0,.28)';
     }
     const cm = $('cmt');
     if (pop(cm, t, W(264) - 0.12, { from: 0.5, d: 0.4, rot: -4 })) cm.style.transform += ` translateY(${(-4 * Math.sin(t * 3)).toFixed(1)}px)`;
