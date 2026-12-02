@@ -1,0 +1,78 @@
+# Video editing — client preferences (Naja'a / takaful & AIA sharing videos)
+
+These are standing preferences from the owner of this repo. Follow them for every new video edit.
+
+## Non-negotiables
+- **The HOOK is the most important part.** Open strong: kinetic text synced to the spoken words, emotion-matched effects
+  (e.g. panic → shock lines, "!!", sweat drops, siren, ECG spike, glitch, camera shake, punch-in) and punchy SFX
+  ("shocked" stab, bass hit, heartbeat, whoosh). Send a short hook sample (first ~8 s, 1080p) for approval before the full render.
+- **The face must look beautiful.** Bright, clean lighting with bright skin — **never dull/"kusam" lighting** for takaful
+  sharing videos. Approved look: `edit-player-select/grade.py` → `RefGrade` with `grade_ref_lut.npy`
+  (very bright, cool clean whites, soft highlight glow, whiter skin, vivid red, no vignette). Rejected: desaturated
+  "premium neutral" grades and anything that darkens the frame.
+- **Footage the client already graded** (e.g. a DJI Mimo export, `dji_export_*`): **"No grading" = don't change the
+  video's colours at all.** Even a faithful HLG → SDR conversion looked "too bright" to her, so render in **HDR passthrough**:
+  `HDR_SRC=<original .mov> python3 compose.py …` (`edit-gl-decline/compose.py`) keeps the original HLG/BT.2020 code
+  values, converts only the graphics to HLG (SDR white → 75 %), and encodes HEVC Main10 HLG (`hvc1`).
+  Ask or check the filename when unsure whether a clip is pre-graded.
+
+## Workflow
+1. Transcribe (faster-whisper large-v3; use VAD + `condition_on_previous_text=False` if it hallucinates).
+2. Cut to the requested length: remove awkward pauses, retakes and repeated sentences; QA every splice by re-transcribing.
+   **Never cut mid-sentence.** Check what she says right after each cut: if the sentence continues ("…perubatan *ataupun
+   doktor itu tak approve*", "…this post *for your benefit in the future*"), keep it to the real end, and put the cut in the
+   silence after the last word (check the audio envelope, not just Whisper's word times). The last sentence of the video
+   must finish completely, otherwise she says it sounds "tergantung". Only move to the next slide after the sentence ends.
+3. Plan graphics/SFX from the transcript, then **720p preview → wait for approval → final 1080p**.
+   Keep the final **shareable (~100 MB or less)**: she could not share a 283 MB final (foliage-heavy footage at CRF 17 ran to
+   26 Mbps). Deliver a 2-pass ~9 Mbps HEVC Main10 HLG copy (`video8_bukit_tiz_HDR_1080p_share.mp4` recipe).
+   When only the look changes, send a short sample clip instead of a full re-render.
+4. Keep moments the client asks to keep (e.g. pulling the camera closer on "Yang pertama").
+
+## Style
+- Fonts: Plus Jakarta Sans + Instrument Serif (the AIA-rider video look). No pixel/game fonts.
+- Infographics should feel lively: chat mock-ups, picture-in-picture flows, ✕/✓ comparisons, animated timers/counters.
+- Captions: word-by-word, bold, strong dark shadow so they stay readable on bright footage.
+- Audio: clean background noise with RNNoise (`bd.rnnn`). Music and SFX must be original/synthesised so they are safe on
+  IG/TikTok. Never use copyrighted music or the CapCut built-in sounds.
+- Always put a **background song** under the video, and make it **interesting/upbeat, not soft** (she rejected the soft
+  piano song: "genre xbest… xnk lembut"). Default: `edit-gl-decline/music_hype.py` (original 122 BPM pop-house: claps,
+  pumping bass, pluck stabs, catchy lead; muffled under the hook, hard stop on the twist word, drops synced to the edit).
+  Keep it audible, about 12 dB under the voice (`MUSIC_BASE_DB=-13` for the dense track, duck -7 dB).
+- **Hook "shocked" sound must be LOUD**: use `shock_big` (reverse swell → dramatic stab + timpani + sub) on the reveal word,
+  plus `boom` on the impact moment.
+- **Steps ("3 sebab / 3 langkah / first, second, third")**: every time she counts steps, add matching SFX: `count1-3`
+  on the 1-2-3 overview, and a rising `step1/2/3` level-up sound landing exactly on "first / kedua / ketiga".
+- Step sections must feel **smooth**: one persistent card whose content slides between steps (height eases, progress
+  bar 1-2-3, upcoming rows shown faintly then lit up), and gaussian "smooth zoom" over jump cuts instead of hard punch-ins.
+- Pacing: if a video feels slow, speed everything after the hook to ~1.2x (`SPEED_AFTER_HOOK` in `edl.py`; voice via
+  rubberband, pitch preserved). Re-transcribe the **sped-up** voice (medium model too): fast phrases can blur
+  ("satu tasik" → "satas" at 1.18x). Keep such a phrase at 1.0x with a per-segment `{'speed': 1.0}` in the EDL.
+- Kinetic text: write English words in English (e.g. **"ACCIDENT!"**, not "AKSIDEN"), including in the captions.
+- **Typography: "elegant but fun"**: moderate sizes, never "besar gedabak" (hook titles ~110–156 px at 1080 wide, not 200+), Instrument Serif italic mixed with bold Plus Jakarta Sans,
+  thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.
+- **Opening line**: don't pop a question word by word. Make it **one eye-catching statement that reads as a question**
+  (e.g. "korang RUNNER BARU KAT JB?"), with **text behind the subject** on the full-frame shot (her cut-out in front of the
+  text; `edit-route-kucing/compose7.py` `T.fe` with `frame: false`, text in the `behind` pass). She liked the text but
+  **rejected the frame-escape (white frame) version**, so don't use the frame.
+- Voiceover videos: when she says "ambik voice shj", use only the audio of her recording over B-roll / animated graphics.
+- B-roll must match what is said: only show a clip for a place if it really is that place (ask which clip is which when
+  unsure). If no footage exists for a segment, use graphics only (e.g. the animated map) rather than a look-alike clip.
+- **No slow motion** ("kenapa slow mo?"). Play footage at normal speed; if a clip is shorter than the sentence, cut to
+  another matching clip or hold a still frame with animated graphics (`rate 0` in `edit-bukit-tiz/compose8.py`).
+- **Her face**: pick natural moments (looking at the camera, eyes open) and skip "gedik" posing (waving, hand at mouth);
+  a tighter crop from the 4K original gives a better angle. **Never use shots of her from behind** ("avoid nampak bontot").
+- **Maps must be her real data**: the start point from her Google Maps screenshots (with a "Google Maps" credit); the route
+  from her original COROS recording (its own km markers), with START = the red flag "1" copied from her planned-route
+  screenshot (align the two satellite images by feature matching, `edit-bukit-tiz/tools/sado_route.py` + the affine fit).
+- Accent colour is her call and may change per video: Video 8 ended on **neon red with a black-blue outline** (after
+  green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
+
+## Platform safety (IG/TikTok)
+- Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
+- No "dijamin"/guaranteed claims; mark example RM figures with * and a "tertakluk pada terma & syarat" note.
+
+## Name / branding
+- Name tag: just **"Amalina Ilias"** — no "AIA ADVISOR", no company or job title. Videos are shared publicly and the
+  client wants other agents and clients to repost them, so keep branding neutral.
+- Don't put a name on other people until the client confirms their name.
