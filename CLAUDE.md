@@ -44,7 +44,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - Step sections must feel **smooth**: one persistent card whose content slides between steps (height eases, progress
   bar 1-2-3, upcoming rows shown faintly then lit up), and gaussian "smooth zoom" over jump cuts instead of hard punch-ins.
 - Pacing: if a video feels slow, speed everything after the hook to ~1.2x (`SPEED_AFTER_HOOK` in `edl.py`; voice via
-  rubberband, pitch preserved).
+  rubberband, pitch preserved). Re-transcribe the **sped-up** voice (medium model too): fast phrases can blur
+  ("satu tasik" → "satas" at 1.18x). Keep such a phrase at 1.0x with a per-segment `{'speed': 1.0}` in the EDL.
 - Kinetic text: write English words in English (e.g. **"ACCIDENT!"**, not "AKSIDEN"), including in the captions.
 - **Typography: "elegant but fun"**: moderate sizes, never "besar gedabak" (hook titles ~110–156 px at 1080 wide, not 200+), Instrument Serif italic mixed with bold Plus Jakarta Sans,
   thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.
