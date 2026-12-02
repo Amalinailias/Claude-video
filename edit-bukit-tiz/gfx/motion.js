@@ -100,10 +100,10 @@
   br(P2, P3, 'IMG_5668', 2.4, 1.0);                // trail run
   br(P3, P4, 'IMG_5675', 4.4, 1.0);                // uphill trail, runner ahead
   br(P4, S14, 'IMG_5660', 3.8, 1.0);               // her shoes on the trail ('don't wear running shoes')
-  // CTA: map recap, then her hut selfie on 'Kitorang nak dengar ni!' (normal speed, last frame held as the end card)
+  // CTA: map recap, then the forest canopy on 'Kitorang nak dengar ni!' (client: not her face at the end)
   const CE = WL(3) - 0.06;
-  br(CE, CE + 0.85, 'IMG_5664f', 1.15, 1.0);
-  br(CE + 0.85, END, 'IMG_5664f', 2.0, 0);         // hold on her centred smile
+  br(CE, Math.min(END, CE + 2.7), 'IMG_5662', 2.45, 1.0);   // ending: looking up at the forest canopy (no faces)
+  if (CE + 2.7 < END) br(CE + 2.7, END, 'IMG_5662', 5.1, 0);
 
   // =====================================================================
   // HOOK

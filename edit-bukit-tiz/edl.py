@@ -9,5 +9,6 @@ EDL = [
  (1, 29.98, 34.34, 1.0, "Kalau korang perasan, akan nampak satu batu besar. Yang ini penanda aras korang.", {}),
  (1, 34.62, 41.70, 1.0, "Untuk ke Puncak Lunchu, banyak route korang boleh guna. Jadi penting untuk install GPX route supaya selamat.", {}),
  (1, 41.97, 64.98, 1.0, "Dah sampai pun dekat landmark Bukit Tiz, Puncak Lunchu ... sebab tak ada pokok.", {}),
- (1, 65.12, 103.20, 1.0, "Yang kedua ... jom share experience korang. Kitorang nak dengar ni.", {}),
+ (1, 65.12, 96.665, 1.0, "Yang kedua ... because it's slippery do", {'fout': 0.06}),   # 'ye' after 'slippery do' removed (client)
+ (1, 97.12, 103.20, 1.0, "So, siapa yang pernah naik Bukit Tiz ni ... Kitorang nak dengar ni.", {'gap': 0.22}),
 ]

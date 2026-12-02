@@ -63,6 +63,9 @@ for s in segs:
     ramp = np.sin(np.linspace(0, np.pi / 2, XF)) ** 2
     x[:XF] *= ramp
     x[-XF:] *= ramp[::-1]
+    if s.get('fout'):                                  # longer fade where a word was cut off right after (co-articulated)
+        nf = int(s['fout'] * SR / s.get('speed', 1.0))
+        x[-nf:] *= np.cos(np.linspace(0, np.pi / 2, nf)) ** 2
     o = int(s['out_in'] * SR) - XF // 2
     if o < 0:          # first segment starts at t=0: drop the pre-roll half of the crossfade
         x = x[-o:]; o = 0

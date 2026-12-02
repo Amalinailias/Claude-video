@@ -9,12 +9,14 @@ raw = {1: [w for s in tr['a1.wav'] for w in s['words']]}
 if len(sys.argv) > 3:                                   # clip 2 = re-recorded hook, words aligned to its envelope
     raw[2] = [w for s in json.load(open(sys.argv[3]))['a1.wav'] for w in s['words']]
     for k, w in enumerate(raw[2]): w['i'] = -1 - k
+FX_LATE = {253: 'do.'}                                  # she says 'slippery do' (the 'ye' after it is cut)
 FX = {'8km.': '8 km.', 'Tis': 'Tiz', 'Luncu,': 'Lunchu,', 'Luncu.': 'Lunchu.', 'though': 'tau'}
 FXI = {73: 'daki', 74: 'lah', 111: 'landmark', 112: 'Bukit Tiz,', 183: 'tahi', 184: 'lembu', 268: 'Kitorang'}   # whisper slips, checked by ear-prompted re-runs
 DROP_I = {269}
 for i, p in {154: ',', 158: '.', 169: '.', 179: '.', 181: ',', 185: '.', 194: '.', 207: '.', 220: '.', 232: '.', 240: '.', 253: '.', 267: '.', 272: '.'}.items():
     FXI[i] = FXI.get(i, FX.get(raw[1][i]['w'].strip(), raw[1][i]['w'].strip())).rstrip(',.') + p                                                                                                     # 'Kita orang' -> 'Kitorang'
-TFIX = {77: (30.07, 30.40), 170: (65.20, 65.45)}   # whisper put these starts inside the silence that the cut removes (envelope says later)
+FXI.update(FX_LATE)
+TFIX = {77: (30.07, 30.40), 170: (65.20, 65.45), 252: (95.77, 96.34), 253: (96.42, 96.64), 254: (97.16, 97.48)}   # whisper put these starts inside the silence that the cut removes (envelope says later)
 for i, w in enumerate(raw[1]):
     w['i'] = i
     if i in TFIX: w['s'], w['e'] = TFIX[i]
