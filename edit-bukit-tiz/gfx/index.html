@@ -75,8 +75,8 @@ svg{display:block}
 /* 3D map */
 #m3{position:absolute;inset:0;perspective:1500px;perspective-origin:540px 860px;overflow:hidden;
   background:radial-gradient(90% 55% at 50% 62%,#1A2A55 0%,#0E1A3A 55%,#050916 100%)}
-#mp{position:absolute;left:0;top:0;width:1040px;height:950px;transform-origin:0 0;transform-style:preserve-3d}
-#mp img{position:absolute;left:0;top:0;width:1040px;height:950px;border-radius:26px;filter:saturate(1.15) brightness(1.12)}
+#mp{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d}
+#mp img{position:absolute;left:0;top:0;border-radius:26px;filter:saturate(1.15) brightness(1.12)}
 #mp .edge{position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 70px 30px rgba(5,9,22,.85)}
 #fog{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,#050916 0%,rgba(5,9,22,.92) 30%,rgba(5,9,22,0) 100%)}
 .rline{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -115,7 +115,7 @@ body.mask .gl *{visibility:hidden !important}
 <body>
 <div id="root"></div>
 <script src="data.js"></script>
-<script src="assets/route.js"></script>
+<script src="assets/sado.js"></script>
 <script src="motion.js"></script>
 </body>
 </html>
