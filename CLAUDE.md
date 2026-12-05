@@ -25,7 +25,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
    must finish completely, otherwise she says it sounds "tergantung". Only move to the next slide after the sentence ends.
 3. Plan graphics/SFX from the transcript, then **720p preview → wait for approval → final 1080p**.
    Keep the final **shareable (~100 MB or less)**: she could not share a 283 MB final (foliage-heavy footage at CRF 17 ran to
-   26 Mbps). Deliver a 2-pass ~9 Mbps HEVC Main10 HLG copy (`video8_bukit_tiz_HDR_1080p_share.mp4` recipe).
+   26 Mbps). If the CRF-17 final is over ~100 MB, deliver a 2-pass ~9 Mbps HEVC Main10 HLG copy (`video8_bukit_tiz_HDR_1080p_share.mp4`
+   recipe); if it is already smaller (night footage: video 9 was 41 MB), send the CRF-17 file as is.
    When only the look changes, send a short sample clip instead of a full re-render.
 4. Keep moments the client asks to keep (e.g. pulling the camera closer on "Yang pertama").
 
