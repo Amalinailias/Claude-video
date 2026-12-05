@@ -6,12 +6,12 @@ from timeline import build, HOOK  # noqa
 tr = json.load(open(sys.argv[1])); out_js = sys.argv[2]
 segs, speech_end = build()
 raw = {1: [w for s in tr['a1.wav'] for w in s['words']]}
-FX = {'bandor': 'bandar', 'Educity': 'EduCity', 'jump.': 'jam.', 'shadow': 'syahdu', 'babe': 'babe.', 'dataran': 'Dataran'}   # 'jam' = the clock tower at Dataran MBIP
-FXI = {91: 'Orang', 92: 'Lidi'}                                                   # per-word fixes (index -> text), checked by ear-prompted re-runs
-DROP_I = {124, 125, 126}                                   # 'macam ... sama lu' — unclear, waiting for her script
-for i, p in {39: '.', 50: '.', 76: '.', 82: '.', 93: '.', 100: ',', 101: ',', 104: ',', 111: '.', 115: ',', 120: '.', 123: '.', 133: '.', 139: '.', 140: ',', 164: '.'}.items():
+FX = {'bandor': 'bandar', 'Educity': 'EduCity', 'jump.': 'jam.', 'shadow': 'syahdu', 'babe': 'beb', 'dataran': 'Dataran'}   # 'jam' = the clock tower at Dataran MBIP
+FXI = {91: 'Orang', 92: 'Lidi', 124: 'wa', 125: 'cakap', 126: 'sama lu'}   # 'Memang syahdu beb, wa cakap sama lu' (her words)                                                   # per-word fixes (index -> text), checked by ear-prompted re-runs
+DROP_I = set()
+for i, p in {39: '.', 50: '.', 76: '.', 82: '.', 93: '.', 100: ',', 101: ',', 104: ',', 111: '.', 115: ',', 120: '.', 123: ',', 126: '.', 133: '.', 139: '.', 140: ',', 164: '.'}.items():
     FXI[i] = FXI.get(i, FX.get(raw[1][i]['w'].strip(), raw[1][i]['w'].strip())).rstrip(',.') + p
-TFIX = {17: (7.54, 7.72), 71: (28.24, 28.46), 77: (31.00, 31.20), 78: (31.20, 31.50), 140: (56.34, 56.70)}                                # 'Hanya' starts after the silence the cut removes
+TFIX = {124: (49.00, 49.10), 125: (49.10, 49.38), 126: (49.40, 49.75), 17: (7.54, 7.72), 71: (28.24, 28.46), 77: (31.00, 31.20), 78: (31.20, 31.50), 140: (56.34, 56.70)}                                # 'Hanya' starts after the silence the cut removes
 for i, w in enumerate(raw[1]):
     w['i'] = i
     if i in TFIX: w['s'], w['e'] = TFIX[i]

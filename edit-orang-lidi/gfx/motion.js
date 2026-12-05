@@ -77,7 +77,7 @@
 
   // ---------------------------------------------------------------- B-roll (her clips, all at normal speed)
   const HF = WS(5) - 0.06;
-  br(0, HF, 'IMG_6028r', 2.70, 1.0);               // HOOK: her selfie at the EduCity Sports Complex sign (straightened 55°) — text behind her
+  br(0, HF, 'IMG_6038w', 0.25, 1.0);               // HOOK: her running selfie (src 5.15 s), wider: straightened 12° only so her face is ~30% smaller (client: 'dekat sgt') — text behind her
   br(HF, WS(9) - 0.06, 'IMG_6021', 1.6, 1.0);      // 'Meh I spill the' — running POV on the path
   br(WS(9) - 0.06, R0, 'IMG_6023', 0.3, 1.0);      // 'best route for recovery run' — wide quiet road, street lights
   // R0..S1: map reveal (graphics)
@@ -97,13 +97,13 @@
   // =====================================================================
   // HOOK
   // =====================================================================
-  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(6,10,28,.66) 0%,rgba(6,10,28,.4) 50%,rgba(6,10,28,0) 100%)"></div>`);
+  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:0;height:1000px;background:linear-gradient(180deg,rgba(6,10,28,.66) 0%,rgba(6,10,28,.4) 50%,rgba(6,10,28,0) 100%)"></div>`);
   add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(6,10,28,.6) 0%,rgba(6,10,28,.38) 48%,rgba(6,10,28,0) 100%);opacity:0"></div>`);
   // one statement that reads as a question, in the 'behind' pass (between the footage and her cut-out)
   add(`<div id="hk1" class="behindonly">
-    ${center(`<span class="ke" style="position:relative;font-size:62px" id="h_kor">korang</span>`, 70, 'h_kor_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:106px" id="h_run">RUNNER BARU</span>`, 136, 'h_run_w')}
-    ${center(`<span class="kb l" style="position:relative;font-size:142px" id="h_jb">DEKAT JB<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 246, 'h_jb_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:62px" id="h_kor">korang</span>`, 330, 'h_kor_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:106px" id="h_run">RUNNER BARU</span>`, 396, 'h_run_w')}
+    ${center(`<span class="kb l" style="position:relative;font-size:142px" id="h_jb">DEKAT JB<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 506, 'h_jb_w')}
   </div>`);
   // stick figure doodle (the route IS an 'orang lidi')
   const LIDISVG = (w, id) => `<svg id="${id}" width="${w}" height="${w * 1.3}" viewBox="0 0 100 130" style="overflow:visible">
@@ -208,8 +208,8 @@
   const ptMid = k => { const p = LD.parts[k].pts; return p[Math.floor(p.length * 0.55)]; };
   const headC = (() => { const p = LD.parts.kepala.pts; let x = 0, y = 0; p.forEach(q => { x += q[0]; y += q[1]; }); return [x / p.length, y / p.length]; })();
   const PARTLAB = [['kakiKanan', '🦵', 'Kaki kanan', ptMid('kakiKanan')], ['tanganKanan', '💪', 'Tangan kanan', ptEnd('tanganKanan')], ['kepala', '🙂', 'Kepala', headC],
-    ['tanganKiri', '💪', 'Tangan kiri', ptEnd('tanganKiri')], ['kakiKiri', '🏁', 'Kaki kiri', ptEnd('kakiKiri')]];
-  const PK1 = [215, 450], PK2 = [930, 1135];         // parking: beside the stadium / Dataran Iskandar Puteri (MBIP)
+    ['tanganKiri', '💪', 'Tangan kiri', ptEnd('tanganKiri')], ['kakiKiri', '🏁', 'Kaki kiri', ptMid('kakiKiri')]];
+  const PK1 = [505, 548], PK2 = [930, 1040];         // parking (her photos): south of the stadium by the entrance drop-off / Dataran MBIP by the clock tower, near the start
   $('lmlab').innerHTML = `
     <div class="mpin" id="pk1"><div class="mp"><span class="emo">🅿️</span>Sebelah <b>stadium</b></div><div class="mtile"><img src="assets/t_p1.jpg"></div></div>
     <div class="mpin" id="pk2"><div class="mp"><span class="emo">🅿️</span>Dataran <b>MBIP</b></div><div class="mtile"><img src="assets/t_p2.jpg"></div><div class="mp sm" id="pkj"><span class="emo">🕰️</span>sebelah jam</div></div>
@@ -219,7 +219,8 @@
     <div class="dot9" id="ldot"></div>`;
   function place(id, x, y, ax = 0.5, ay = 1, dy = 0) {
     const el = $(id), [sx, sy] = toScr(x, y);
-    el.style.left = clamp(sx - el.offsetWidth * ax, 14, 1066 - el.offsetWidth).toFixed(1) + 'px';      // keep labels on screen el.style.top = (sy - el.offsetHeight * ay + dy).toFixed(1) + 'px';
+    el.style.left = clamp(sx - el.offsetWidth * ax, 14, 1066 - el.offsetWidth).toFixed(1) + 'px';      // keep labels on screen
+    el.style.top = (sy - el.offsetHeight * ay + dy).toFixed(1) + 'px';
   }
   const hideLabs = () => $('lmlab').querySelectorAll('.mpin,.plab,.mflag,.dot9').forEach(e => { e.style.display = 'none'; });
   const FIG = [600, 650];                            // centre of the figure (map px)
@@ -240,7 +241,7 @@
     if (scene === 3) {                               // CTA recap: whole figure glowing, slow breathe
       m.style.opacity = E.outCubic(P(t, S9 - 0.02, 0.3)).toFixed(3);
       const o = P(t, S9, END - S9);
-      lmCam(ROT + lerp(-3, 3, o), lerp(1.24, 1.32, o), FIG[0], FIG[1], 540, 1080);
+      lmCam(ROT + lerp(-3, 3, o), lerp(0.98, 1.04, o), FIG[0], FIG[1], 540, 1170);
       drawAll(1);
       [['fS', LD.start], ['fF', LD.finish]].forEach(([id, p]) => { if (show($(id), 1)) place(id, p[0], p[1], 0.5, 1, -6); });
       return;
@@ -249,21 +250,21 @@
     m.style.opacity = (E.outCubic(P(t, S3 - 0.02, 0.3)) * (1 - E.inCubic(P(t, S6 - 0.15, 0.3)))).toFixed(3);
     if (t < S4) {
       const a = E.inOut(P(t, S3, 1.2));
-      lmCam(lerp(0, ROT, a), lerp(1.05, 1.15, a), lerp(600, 590, a), lerp(760, 760, a), 540, 1110);
+      lmCam(lerp(0, ROT, a), lerp(0.95, 1.0, a), 590, 760, 540, 1180);
       ORDER.forEach(k => drawPart(k, 0));
-      [['pk1', PK1, WS(55)], ['pk2', PK2, WS(62)]].forEach(([id, p, t0]) => { if (pop($(id), t, t0 - 0.1, { from: 0.3, d: 0.4 })) place(id, p[0], p[1], 0.5, 1, -8); });
+      [['pk1', PK1, WS(55)], ['pk2', PK2, WS(62)]].forEach(([id, p, t0]) => { if (pop($(id), t, t0 - 0.1, { from: 0.3, d: 0.4 })) place(id, p[0], p[1], 0.5, 1, 18); });
       if ($('pk2').style.display !== 'none') pop($('pkj'), t, WS(70) - 0.1, { from: 0.3, d: 0.35 });
       return;
     }
     if (t < S5) {                                    // 5 km, 1 loop: the full figure draws with the counter
       const a = E.inOut(P(t, S4, 0.6));
-      lmCam(ROT, lerp(1.18, 1.3, a), lerp(580, FIG[0], a), lerp(800, FIG[1], a), 540, 1040);
+      lmCam(ROT, lerp(1.0, 1.22, a), lerp(590, FIG[0], a), lerp(760, FIG[1], a), 540, lerp(1180, 1000, a));
       const pt = drawAll(E.inOut(P(t, S4 + 0.05, S5 - S4 - 0.2)));
       const d = $('ldot'); if (pt && show(d, 1)) place('ldot', pt.x, pt.y, 0.5, 0.5);
       return;
     }
     // body parts one by one (camera stays on the whole figure, the active part is lit, earlier parts stay on)
-    lmCam(ROT, 1.3, FIG[0], FIG[1], 540, 1040);
+    lmCam(ROT, 1.22, FIG[0], FIG[1], 540, 1000);
     const dur = [0.9, 0.7, 0.8, 0.8, 0.7];
     ORDER.forEach(k => drawPart(k, 0));
     const fK = drawPart('kakiKanan', E.inOut(P(t, PT[0] - 0.1, dur[0])));
@@ -295,10 +296,16 @@
     <div class="chip8" id="c_ten" style="left:60px;top:200px"><span class="emo">😌</span>Nak <b>tenang-tenang</b></div>
     <div class="chip8" id="c_bis" style="left:60px;top:300px"><span class="emo">🔇</span>Tak suka <b>bising</b> bandar</div>
     <div class="chip8" id="c_rec" style="left:60px;top:400px"><span class="emo">🧘‍♀️</span><b>Recovery run</b></div>
-    <div class="gl" id="c_ele" style="top:500px;left:60px;width:600px;padding:16px 24px 14px">
-      <div style="display:flex;align-items:center;gap:12px"><span class="emo" style="font-size:36px">📈</span><span style="font:700 32px/1 'PJS'">Elevation <b style="color:var(--lime)">landai</b></span></div>
-      <svg width="552" height="80" style="display:block;margin-top:8px;overflow:visible"><path id="elev9" class="rline" d="M0 52 C 90 50, 150 46, 230 49 S 380 54, 460 47 S 530 45, 552 48" stroke="#FF2340" stroke-width="7"/>
-        <path d="M0 52 C 90 50, 150 46, 230 49 S 380 54, 460 47 S 530 45, 552 48 L552 80 L0 80 Z" fill="rgba(255,35,64,.16)"/></svg>
+    <div class="gl" id="c_ele" style="top:500px;left:60px;width:680px;padding:16px 26px 14px">
+      <div style="display:flex;align-items:center;gap:12px"><span class="emo" style="font-size:36px">📈</span><span style="font:700 32px/1 'PJS'">Elevation <b style="color:var(--lime)">landai</b></span>
+        <span style="margin-left:auto;font:800 28px/1 'PJS'">↗ <span style="color:var(--lime)">21 m</span> &nbsp;↘ 22 m</span></div>
+      <svg width="600" height="136" style="display:block;margin-top:10px;overflow:visible">
+        <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+        <path d="M0.6 60.2 L4.1 61.0 L7.7 61.6 L11.3 62.4 L14.8 63.5 L18.4 64.6 L21.9 66.5 L25.5 67.9 L29.0 69.3 L32.6 70.4 L36.1 71.2 L39.7 71.2 L43.3 69.3 L46.8 65.7 L50.4 61.9 L53.9 58.6 L57.5 54.5 L61.0 50.9 L64.6 49.2 L68.1 49.2 L71.7 49.2 L75.3 49.2 L78.8 49.2 L82.4 49.0 L85.9 47.8 L89.5 46.8 L93.0 46.5 L96.6 46.8 L100.1 47.6 L103.7 49.0 L107.3 49.2 L110.8 49.2 L114.4 49.2 L117.9 49.2 L121.5 49.2 L125.0 50.6 L128.6 53.4 L132.1 56.4 L135.7 58.0 L139.3 59.4 L142.8 60.2 L146.4 60.2 L149.9 60.0 L153.5 59.4 L157.0 58.0 L160.6 56.9 L164.1 55.5 L167.7 53.6 L171.3 52.5 L174.8 51.2 L178.4 50.3 L181.9 49.5 L185.5 49.2 L189.0 49.2 L192.6 50.0 L196.1 51.2 L199.7 52.0 L203.3 51.4 L206.8 50.3 L210.4 49.5 L213.9 49.2 L217.5 49.2 L221.0 49.2 L224.6 49.2 L228.1 49.2 L231.7 49.5 L235.3 50.0 L238.8 51.2 L242.4 52.5 L245.9 55.3 L249.5 58.3 L253.0 60.2 L256.6 60.2 L260.1 60.2 L263.7 60.2 L267.3 60.2 L270.8 61.0 L274.4 63.0 L277.9 65.2 L281.5 65.7 L285.0 64.6 L288.6 63.5 L292.1 63.2 L295.7 63.0 L299.3 63.0 L302.8 63.0 L306.4 63.0 L309.9 62.4 L313.5 61.3 L317.0 60.5 L320.6 60.2 L324.1 60.2 L327.7 60.2 L331.3 60.2 L334.8 60.2 L338.4 60.2 L341.9 60.2 L345.5 60.2 L349.0 60.2 L352.6 60.2 L356.1 60.2 L359.7 60.2 L363.3 60.2 L366.8 60.2 L370.4 60.2 L373.9 60.2 L377.5 60.2 L381.0 60.2 L384.6 60.2 L388.1 60.2 L391.7 58.6 L395.3 56.6 L398.8 55.0 L402.4 53.9 L405.9 52.8 L409.5 52.2 L413.0 52.0 L416.6 52.2 L420.1 52.5 L423.7 53.4 L427.3 54.7 L430.8 55.8 L434.4 57.5 L437.9 59.1 L441.5 60.5 L445.0 61.6 L448.6 62.4 L452.1 63.0 L455.7 63.0 L459.3 63.0 L462.8 63.0 L466.4 63.0 L469.9 63.0 L473.5 63.0 L477.0 63.0 L480.6 63.0 L484.1 63.5 L487.7 64.3 L491.3 65.5 L494.8 65.7 L498.4 65.7 L501.9 65.7 L505.5 65.7 L509.0 65.7 L512.6 64.6 L516.1 63.5 L519.7 63.2 L523.3 63.0 L526.8 63.0 L530.4 63.0 L533.9 63.0 L537.5 63.0 L541.0 63.0 L544.6 63.0 L548.1 63.2 L551.7 63.5 L555.3 64.6 L558.8 65.7 L562.4 65.7 L565.9 65.7 L569.5 65.7 L573.0 65.7 L576.6 65.7 L580.1 65.7 L583.7 65.7 L587.3 65.7 L590.8 65.5 L594.4 64.6 L597.9 63.5 L600 110 L0 110 Z" fill="rgba(255,35,64,.18)"/>
+        <path id="elev9" class="rline" d="M0.6 60.2 L4.1 61.0 L7.7 61.6 L11.3 62.4 L14.8 63.5 L18.4 64.6 L21.9 66.5 L25.5 67.9 L29.0 69.3 L32.6 70.4 L36.1 71.2 L39.7 71.2 L43.3 69.3 L46.8 65.7 L50.4 61.9 L53.9 58.6 L57.5 54.5 L61.0 50.9 L64.6 49.2 L68.1 49.2 L71.7 49.2 L75.3 49.2 L78.8 49.2 L82.4 49.0 L85.9 47.8 L89.5 46.8 L93.0 46.5 L96.6 46.8 L100.1 47.6 L103.7 49.0 L107.3 49.2 L110.8 49.2 L114.4 49.2 L117.9 49.2 L121.5 49.2 L125.0 50.6 L128.6 53.4 L132.1 56.4 L135.7 58.0 L139.3 59.4 L142.8 60.2 L146.4 60.2 L149.9 60.0 L153.5 59.4 L157.0 58.0 L160.6 56.9 L164.1 55.5 L167.7 53.6 L171.3 52.5 L174.8 51.2 L178.4 50.3 L181.9 49.5 L185.5 49.2 L189.0 49.2 L192.6 50.0 L196.1 51.2 L199.7 52.0 L203.3 51.4 L206.8 50.3 L210.4 49.5 L213.9 49.2 L217.5 49.2 L221.0 49.2 L224.6 49.2 L228.1 49.2 L231.7 49.5 L235.3 50.0 L238.8 51.2 L242.4 52.5 L245.9 55.3 L249.5 58.3 L253.0 60.2 L256.6 60.2 L260.1 60.2 L263.7 60.2 L267.3 60.2 L270.8 61.0 L274.4 63.0 L277.9 65.2 L281.5 65.7 L285.0 64.6 L288.6 63.5 L292.1 63.2 L295.7 63.0 L299.3 63.0 L302.8 63.0 L306.4 63.0 L309.9 62.4 L313.5 61.3 L317.0 60.5 L320.6 60.2 L324.1 60.2 L327.7 60.2 L331.3 60.2 L334.8 60.2 L338.4 60.2 L341.9 60.2 L345.5 60.2 L349.0 60.2 L352.6 60.2 L356.1 60.2 L359.7 60.2 L363.3 60.2 L366.8 60.2 L370.4 60.2 L373.9 60.2 L377.5 60.2 L381.0 60.2 L384.6 60.2 L388.1 60.2 L391.7 58.6 L395.3 56.6 L398.8 55.0 L402.4 53.9 L405.9 52.8 L409.5 52.2 L413.0 52.0 L416.6 52.2 L420.1 52.5 L423.7 53.4 L427.3 54.7 L430.8 55.8 L434.4 57.5 L437.9 59.1 L441.5 60.5 L445.0 61.6 L448.6 62.4 L452.1 63.0 L455.7 63.0 L459.3 63.0 L462.8 63.0 L466.4 63.0 L469.9 63.0 L473.5 63.0 L477.0 63.0 L480.6 63.0 L484.1 63.5 L487.7 64.3 L491.3 65.5 L494.8 65.7 L498.4 65.7 L501.9 65.7 L505.5 65.7 L509.0 65.7 L512.6 64.6 L516.1 63.5 L519.7 63.2 L523.3 63.0 L526.8 63.0 L530.4 63.0 L533.9 63.0 L537.5 63.0 L541.0 63.0 L544.6 63.0 L548.1 63.2 L551.7 63.5 L555.3 64.6 L558.8 65.7 L562.4 65.7 L565.9 65.7 L569.5 65.7 L573.0 65.7 L576.6 65.7 L580.1 65.7 L583.7 65.7 L587.3 65.7 L590.8 65.5 L594.4 64.6 L597.9 63.5" stroke="#FF2340" stroke-width="7"/>
+        <text x="0" y="134" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">0 km</text>
+        <text x="600" y="134" text-anchor="end" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">4.1 km · max 23 m</text>
+      </svg>
     </div>
     <!-- S2: location -->
     <div class="abs" style="left:60px;top:170px" id="loc_k"><span class="kick"><span class="emo">🧭</span>RUN LOG</span></div>
@@ -328,7 +335,7 @@
     <svg id="wind" width="1080" height="1920" style="position:absolute;inset:0;opacity:0;overflow:visible"><g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="6" stroke-linecap="round">
       ${[0, 1, 2, 3, 4].map(i => `<path class="wl" d="M-200 ${520 + i * 120} c 160 -40 300 40 460 0 s 300 -40 460 0 c 60 14 90 40 60 70 c -30 30 -80 0 -50 -30"/>`).join('')}</g></svg>
     <div class="chip8" id="c_brz" style="left:60px;top:200px"><span class="emo">🌬️</span><b>Breezy</b> angin malam</div>
-    <div class="chip8" id="c_shd" style="left:60px;top:300px"><span class="emo">🌙</span>Memang <b>syahdu</b></div>
+    <div class="chip8" id="c_shd" style="left:60px;top:300px"><span class="emo">🌙</span>Memang <b>syahdu</b> beb</div>
     <!-- S7: cafes -->
     <div class="chip8" id="c_caf" style="left:60px;top:200px"><span class="emo">☕</span>Banyak <b>cafe</b></div>
     <div class="chip8" id="c_std" style="left:60px;top:300px"><span class="emo">📍</span>Dalam <b>stadium EduCity</b></div>
