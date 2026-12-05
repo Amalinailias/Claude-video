@@ -195,7 +195,10 @@ for n in range(N0, N):
             base = black
         prog = (t - item[0]) / max(0.01, item[1] - item[0])
         dx, dy = shake(t)
-        frame = place(base, (1.04 + 0.03 * prog) * bump(t), dx, dy).copy()     # slow push-in on every shot
+        if item[2].startswith('REC_'):                                          # screen recordings stay pixel-locked (labels sit on them)
+            frame = base.copy()
+        else:
+            frame = place(base, (1.04 + 0.03 * prog) * bump(t), dx, dy).copy()     # slow push-in on every shot
     else:
         frame = black.copy()
     o, mk, beh = pending.pop(n).result()

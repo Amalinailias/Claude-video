@@ -39,7 +39,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
-    cap.classList.toggle('map', (t >= S3 && t < S6 - 0.05) || t >= S9);
+    cap.classList.toggle('map', (t >= S3 && t < MAPEND - 0.05) || t >= S9);
     if (t < HF || (t >= WS(14) - 0.08 && t < S1)) cap.style.display = 'none';      // the big statement / reveal title say it
   };
   window.READY = document.fonts.ready.then(() => true);

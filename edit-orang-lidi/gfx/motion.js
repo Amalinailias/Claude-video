@@ -80,19 +80,24 @@
   br(0, HF, 'IMG_6038w', 0.25, 1.0);               // HOOK: her running selfie (src 5.15 s), wider: straightened 12° only so her face is ~30% smaller (client: 'dekat sgt') — text behind her
   br(HF, WS(9) - 0.06, 'IMG_6021', 1.6, 1.0);      // 'Meh I spill the' — running POV on the path
   br(WS(9) - 0.06, R0, 'IMG_6023', 0.3, 1.0);      // 'best route for recovery run' — wide quiet road, street lights
-  // R0..S1: map reveal (graphics)
+  // MAP = her screen recording (REC_lidi: Markup on the GPX map, cropped; screenshot px x 180-1060, y 125-1689 -> 1080x1920).
+  // Her strokes (recording s): kaki kanan 4.55-6.6, badan 6.6-7.3, tangan kanan 7.3-9.3, kepala 9.4-11.2, tangan kiri 11.25-13.1, kaki kiri 13.2-14.8
+  const MAPEND = PT[4] + 1.1;
+  br(R0, S1, 'REC_lidi', 4.55, (14.8 - 4.55) / (S1 - R0));      // hook reveal: her drawing, fast
   br(S1, WS(30) - 0.06, 'IMG_6023', 6.6, 1.0);     // tenang-tenang, tak suka bising: quiet road between the apartments
   br(WS(30) - 0.06, WS(34) - 0.06, 'IMG_6022', 0.0, 1.0);   // recovery run: road between the apartments
   br(WS(34) - 0.06, S2, 'IMG_6022', 3.7, 1.0);     // elevation landai: flat road
   br(S2, S2 + 3.05, 'IMG_6024', 0.0, 1.0);         // 'Terletak ... EduCity': the EduCity Sports Complex gate
   br(S2 + 3.05, S3, 'IMG_6025', 2.3, 1.0);         //   ... and the stadium
-  // S3..S6: map (parking, 5 km loop, body parts)
-  br(S6, S7, 'IMG_6021', 1.6, 1.0);                // breezy angin malam: running at night
+  br(S3, PT[0], 'REC_lidi', 3.0, 0);              // parking + 5 km + 'start mana-mana': the clean GPX map (before she draws)
+  const RA = [[PT[0], 4.55], [PT[1], 7.3], [PT[2], 9.4], [PT[3], 11.25], [PT[4], 13.2], [MAPEND, 14.8]];   // each body part lands on her word
+  for (let i = 0; i < RA.length - 1; i++) br(RA[i][0], RA[i + 1][0], 'REC_lidi', RA[i][1], (RA[i + 1][1] - RA[i][1]) / (RA[i + 1][0] - RA[i][0]));
+  br(MAPEND, S7, 'IMG_6021', 1.6, 1.0);            // breezy angin malam: running at night
   br(S7, S8, 'IMG_6027', 0.2, 1.0);                // banyak cafe: the cafes under the stadium roof
   br(S8, WS(152) - 0.06, 'IMG_6017', 1.0, 1.0);    // solo runner
   br(WS(152) - 0.06, WS(160) - 0.06, 'IMG_6015', 0.3, 1.0);   // kids / tempat main
   br(WS(160) - 0.06, S9, 'IMG_6016', 6.6, 1.0);    // simple gym equipment
-  // S9..END: map recap (graphics)
+  br(S9, END, 'REC_lidi', 16.0, 0);                // CTA: her finished drawing
 
   // =====================================================================
   // HOOK
@@ -165,50 +170,23 @@
   }
 
   // =====================================================================
-  // MAP: her GPX route on OpenStreetMap (dark style), drawn in neon red with a black-blue casing.
-  // The map is turned 29° so the route stands up as an 'orang lidi' (head = EduCity Sports Complex loop).
+  // MAP overlays on her screen recording (labels only; the map + her red drawing are the B-roll REC_lidi)
   // =====================================================================
-  const ORDER = ['kakiKanan', 'badan', 'tanganKanan', 'kepala', 'tanganKiri', 'kakiKiri'];
-  const PDp = k => LD.parts[k].pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  const ROT = 29;
-  add(`<div id="lm" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 48%,#16245A 0%,#0A1230 62%,#050916 100%);overflow:hidden">
-    <div id="lmw" style="position:absolute;left:0;top:0;width:${LD.w}px;height:${LD.h}px;transform-origin:0 0">
-      <img src="assets/osm.png" style="position:absolute;left:0;top:0;width:${LD.w}px;height:${LD.h}px;filter:invert(1) hue-rotate(190deg) saturate(.6) brightness(.92) contrast(.92);
-        -webkit-mask-image:radial-gradient(closest-side,#000 72%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(closest-side,#000 72%,rgba(0,0,0,0) 100%)">
-      <svg width="${LD.w}" height="${LD.h}" viewBox="0 0 ${LD.w} ${LD.h}" style="position:absolute;left:0;top:0;overflow:visible">
-        ${ORDER.map(k => `<path class="rline" d="${PDp(k)}" stroke="rgba(255,35,64,.22)" stroke-width="10"/>`).join('')}
-        ${ORDER.map(k => `<path class="rline" id="pc_${k}" d="${PDp(k)}" stroke="#0A1230" stroke-width="26"/>`).join('')}
-        ${ORDER.map(k => `<path class="rline" id="pr_${k}" d="${PDp(k)}" stroke="#FF2340" stroke-width="13" style="filter:drop-shadow(0 0 10px rgba(255,35,64,.85))"/>`).join('')}
-      </svg>
-    </div>
+  const RK = 1080 / 880;
+  const toScr = (x, y) => [(x - 180) * RK, (y + 150 - 125) * RK];        // LIDI crop px (screenshot y - 150) -> screen
+  add(`<div id="lm" style="position:absolute;inset:0">
+    <div style="position:absolute;left:0;right:0;top:0;height:460px;background:linear-gradient(180deg,rgba(6,10,28,.82) 0%,rgba(6,10,28,.5) 55%,rgba(6,10,28,0) 100%)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,rgba(6,10,28,.85) 0%,rgba(6,10,28,.5) 50%,rgba(6,10,28,0) 100%)"></div>
     <div id="lmlab" style="position:absolute;inset:0"></div>
-    <div class="osm8" style="position:absolute;right:18px;bottom:14px;font:600 18px/1 'PJS';color:rgba(255,255,255,.6)">© OpenStreetMap contributors</div>
+    <div class="osm8" style="position:absolute;right:18px;bottom:14px;font:600 18px/1 'PJS';color:rgba(255,255,255,.7)">© OpenStreetMap contributors</div>
   </div>`);
-  const PL = {};
-  ORDER.forEach(k => { const p = $('pr_' + k), c = $('pc_' + k), L = p.getTotalLength(); PL[k] = L; [p, c].forEach(e => { e.style.strokeDasharray = L; e.style.strokeDashoffset = L; }); });
-  function drawPart(k, f) {                          // f: 0..1 of this body part drawn
-    const off = (PL[k] * (1 - clamp(f))).toFixed(1);
-    $('pr_' + k).style.strokeDashoffset = off; $('pc_' + k).style.strokeDashoffset = off;
-    return $('pr_' + k).getPointAtLength(PL[k] * clamp(f));
-  }
-  const LENS = ORDER.map(k => PL[k]), LTOT = LENS.reduce((a, b) => a + b, 0);
-  function drawAll(f) {                              // the whole figure in running order, f: 0..1
-    let d = f * LTOT, pt = null;
-    ORDER.forEach((k, i) => { const fi = clamp(d / LENS[i]); const q = drawPart(k, fi); if (fi > 0 && fi < 1) pt = q; d -= LENS[i]; });
-    return pt;
-  }
-  let camS = 1, camR = 0, camX = 0, camY = 0;
-  function lmCam(rot, s, cx, cy, sx = 540, sy = 900) {
-    camS = s; camR = rot * Math.PI / 180; camX = cx; camY = cy; T._sx = sx; T._sy = sy;
-    $('lmw').style.transform = `translate(${sx}px, ${sy}px) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(${(-cx).toFixed(1)}px, ${(-cy).toFixed(1)}px)`;
-  }
-  const toScr = (x, y) => { const dx = (x - camX) * camS, dy = (y - camY) * camS, c = Math.cos(camR), s = Math.sin(camR); return [T._sx + dx * c - dy * s, T._sy + dx * s + dy * c]; };
   // labels on the map (stay upright): parking pins, body-part stickers, START / FINISH flags, km counter
   const ptEnd = k => { const p = LD.parts[k].pts; return p[p.length - 1]; };
   const ptMid = k => { const p = LD.parts[k].pts; return p[Math.floor(p.length * 0.55)]; };
   const headC = (() => { const p = LD.parts.kepala.pts; let x = 0, y = 0; p.forEach(q => { x += q[0]; y += q[1]; }); return [x / p.length, y / p.length]; })();
-  const PARTLAB = [['kakiKanan', '🦵', 'Kaki kanan', ptMid('kakiKanan')], ['tanganKanan', '💪', 'Tangan kanan', ptEnd('tanganKanan')], ['kepala', '🙂', 'Kepala', headC],
-    ['tanganKiri', '💪', 'Tangan kiri', ptEnd('tanganKiri')], ['kakiKiri', '🏁', 'Kaki kiri', ptMid('kakiKiri')]];
+  const ptAt = (k, f) => { const p = LD.parts[k].pts; return p[Math.floor((p.length - 1) * f)]; };
+  const PARTLAB = [['kakiKanan', '🦵', 'Kaki kanan', ptAt('kakiKanan', 0.72)], ['tanganKanan', '💪', 'Tangan kanan', ptEnd('tanganKanan')], ['kepala', '🙂', 'Kepala', headC],
+    ['tanganKiri', '💪', 'Tangan kiri', ptEnd('tanganKiri')], ['kakiKiri', '🏁', 'Kaki kiri', ptAt('kakiKiri', 0.62)]];
   const PK1 = [505, 548], PK2 = [930, 1040];         // parking (her photos): south of the stadium by the entrance drop-off / Dataran MBIP by the clock tower, near the start
   $('lmlab').innerHTML = `
     <div class="mpin" id="pk1"><div class="mp"><span class="emo">🅿️</span>Sebelah <b>stadium</b></div><div class="mtile"><img src="assets/t_p1.jpg"></div></div>
@@ -227,65 +205,32 @@
 
   function renderMap(t) {
     const m = $('lm');
-    const scene = (t >= R0 - 0.02 && t < S1 + 0.25) ? 1 : (t >= S3 - 0.02 && t < S6 + 0.25) ? 2 : (t >= S9 - 0.02) ? 3 : 0;
+    const scene = (t >= R0 - 0.02 && t < S1) ? 1 : (t >= S3 - 0.02 && t < MAPEND) ? 2 : (t >= S9 - 0.02) ? 3 : 0;
     if (!scene) { m.style.display = 'none'; return; }
-    m.style.display = ''; hideLabs();
-    if (scene === 1) {                               // hook reveal: the stick figure draws itself, camera settles upright
-      m.style.opacity = (E.outCubic(P(t, R0 - 0.02, 0.18)) * (1 - E.inCubic(P(t, S1 - 0.1, 0.3)))).toFixed(3);
-      const a = E.inOut(P(t, R0, S1 - R0));
-      lmCam(lerp(8, ROT, a), lerp(2.0, 1.32, a), lerp(LD.start[0], FIG[0], a), lerp(LD.start[1], FIG[1], a), 540, 1040);
-      const pt = drawAll(E.inOut(P(t, R0 + 0.1, S1 - R0 - 0.35)));
-      const d = $('ldot'); if (pt && show(d, 1)) place('ldot', pt.x, pt.y, 0.5, 0.5);
-      return;
-    }
-    if (scene === 3) {                               // CTA recap: whole figure glowing, slow breathe
-      m.style.opacity = E.outCubic(P(t, S9 - 0.02, 0.3)).toFixed(3);
-      const o = P(t, S9, END - S9);
-      lmCam(ROT + lerp(-3, 3, o), lerp(0.98, 1.04, o), FIG[0], FIG[1], 540, 1170);
-      drawAll(1);
+    m.style.display = ''; hideLabs(); m.style.opacity = '1';
+    if (scene === 1) return;                         // hook reveal: her drawing plays fast under the title
+    if (scene === 3) {                               // CTA: her finished drawing + START / FINISH
       [['fS', LD.start], ['fF', LD.finish]].forEach(([id, p]) => { if (show($(id), 1)) place(id, p[0], p[1], 0.5, 1, -6); });
       return;
     }
-    // scene 2: parking (S3) -> 5 km loop (S4) -> body parts (S5)
-    m.style.opacity = (E.outCubic(P(t, S3 - 0.02, 0.3)) * (1 - E.inCubic(P(t, S6 - 0.15, 0.3)))).toFixed(3);
-    if (t < S4) {
-      const a = E.inOut(P(t, S3, 1.2));
-      lmCam(lerp(0, ROT, a), lerp(0.95, 1.0, a), 590, 760, 540, 1180);
-      ORDER.forEach(k => drawPart(k, 0));
+    if (t < S4) {                                    // two parking areas
       [['pk1', PK1, WS(55)], ['pk2', PK2, WS(62)]].forEach(([id, p, t0]) => { if (pop($(id), t, t0 - 0.1, { from: 0.3, d: 0.4 })) place(id, p[0], p[1], 0.5, 1, 18); });
       if ($('pk2').style.display !== 'none') pop($('pkj'), t, WS(70) - 0.1, { from: 0.3, d: 0.35 });
       return;
     }
-    if (t < S5) {                                    // 5 km, 1 loop: the full figure draws with the counter
-      const a = E.inOut(P(t, S4, 0.6));
-      lmCam(ROT, lerp(1.0, 1.22, a), lerp(590, FIG[0], a), lerp(760, FIG[1], a), 540, lerp(1180, 1000, a));
-      const pt = drawAll(E.inOut(P(t, S4 + 0.05, S5 - S4 - 0.2)));
-      const d = $('ldot'); if (pt && show(d, 1)) place('ldot', pt.x, pt.y, 0.5, 0.5);
-      return;
-    }
-    // body parts one by one (camera stays on the whole figure, the active part is lit, earlier parts stay on)
-    lmCam(ROT, 1.22, FIG[0], FIG[1], 540, 1000);
-    const dur = [0.9, 0.7, 0.8, 0.8, 0.7];
-    ORDER.forEach(k => drawPart(k, 0));
-    const fK = drawPart('kakiKanan', E.inOut(P(t, PT[0] - 0.1, dur[0])));
-    drawPart('badan', E.inOut(P(t, PT[1] - 0.25, 0.35)));
-    const fA = drawPart('tanganKanan', E.inOut(P(t, PT[1] + 0.05, dur[1])));
-    const fH = drawPart('kepala', E.inOut(P(t, PT[2] - 0.05, dur[2])));
-    const fL = drawPart('tanganKiri', E.inOut(P(t, PT[3] - 0.05, dur[3])));
-    const fF = drawPart('kakiKiri', E.inOut(P(t, PT[4] - 0.05, dur[4])));
+    if (t < PT[0] - 0.15) return;                    // 5 km / 'start mana-mana': clean map
+    // body parts: her drawing reaches each part as she says it; labels pop on the word, START / FINISH flags
     const cur = PT.reduce((c, x, i) => (t >= x - 0.1 ? i : c), -1);
-    const dots = [fK, fA, fH, fL, fF];
-    if (cur >= 0 && t < PT[cur] + dur[cur]) { const d = $('ldot'); if (show(d, 1)) place('ldot', dots[cur].x, dots[cur].y, 0.5, 0.5); }
     PARTLAB.forEach((l, i) => {
       const el = $('pl' + i);
-      if (pop(el, t, PT[i] - 0.05, { from: 0.3, d: 0.35 })) {
-        place('pl' + i, l[3][0], l[3][1], 0.5, 1, -26);
+      if (pop(el, t, PT[i] + 0.1, { from: 0.3, d: 0.35 })) {
+        if (i === 4) place('pl' + i, l[3][0] - 40, l[3][1], 1, 0.5, 0); else place('pl' + i, l[3][0], l[3][1], 0.5, 1, -26);   // kaki kiri: beside the leg
         el.classList.toggle('on', i === cur);
-        el.style.opacity = (i === cur ? 1 : 0.62).toFixed(2);
+        el.style.opacity = (i === cur ? 1 : 0.7).toFixed(2);
       }
     });
     if (pop($('fS'), t, PT[0] - 0.12, { from: 0.2, d: 0.4 })) place('fS', LD.start[0], LD.start[1], 0.5, 1, -6);
-    if (pop($('fF'), t, PT[4] + 0.35, { from: 0.2, d: 0.4 })) place('fF', LD.finish[0], LD.finish[1], 0.5, 1, -6);
+    if (pop($('fF'), t, PT[4] + 0.6, { from: 0.2, d: 0.4 })) place('fF', LD.finish[0], LD.finish[1], 0.5, 1, -6);
   }
 
   // =====================================================================
@@ -303,8 +248,8 @@
         <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
         <path d="M0.6 60.2 L4.1 61.0 L7.7 61.6 L11.3 62.4 L14.8 63.5 L18.4 64.6 L21.9 66.5 L25.5 67.9 L29.0 69.3 L32.6 70.4 L36.1 71.2 L39.7 71.2 L43.3 69.3 L46.8 65.7 L50.4 61.9 L53.9 58.6 L57.5 54.5 L61.0 50.9 L64.6 49.2 L68.1 49.2 L71.7 49.2 L75.3 49.2 L78.8 49.2 L82.4 49.0 L85.9 47.8 L89.5 46.8 L93.0 46.5 L96.6 46.8 L100.1 47.6 L103.7 49.0 L107.3 49.2 L110.8 49.2 L114.4 49.2 L117.9 49.2 L121.5 49.2 L125.0 50.6 L128.6 53.4 L132.1 56.4 L135.7 58.0 L139.3 59.4 L142.8 60.2 L146.4 60.2 L149.9 60.0 L153.5 59.4 L157.0 58.0 L160.6 56.9 L164.1 55.5 L167.7 53.6 L171.3 52.5 L174.8 51.2 L178.4 50.3 L181.9 49.5 L185.5 49.2 L189.0 49.2 L192.6 50.0 L196.1 51.2 L199.7 52.0 L203.3 51.4 L206.8 50.3 L210.4 49.5 L213.9 49.2 L217.5 49.2 L221.0 49.2 L224.6 49.2 L228.1 49.2 L231.7 49.5 L235.3 50.0 L238.8 51.2 L242.4 52.5 L245.9 55.3 L249.5 58.3 L253.0 60.2 L256.6 60.2 L260.1 60.2 L263.7 60.2 L267.3 60.2 L270.8 61.0 L274.4 63.0 L277.9 65.2 L281.5 65.7 L285.0 64.6 L288.6 63.5 L292.1 63.2 L295.7 63.0 L299.3 63.0 L302.8 63.0 L306.4 63.0 L309.9 62.4 L313.5 61.3 L317.0 60.5 L320.6 60.2 L324.1 60.2 L327.7 60.2 L331.3 60.2 L334.8 60.2 L338.4 60.2 L341.9 60.2 L345.5 60.2 L349.0 60.2 L352.6 60.2 L356.1 60.2 L359.7 60.2 L363.3 60.2 L366.8 60.2 L370.4 60.2 L373.9 60.2 L377.5 60.2 L381.0 60.2 L384.6 60.2 L388.1 60.2 L391.7 58.6 L395.3 56.6 L398.8 55.0 L402.4 53.9 L405.9 52.8 L409.5 52.2 L413.0 52.0 L416.6 52.2 L420.1 52.5 L423.7 53.4 L427.3 54.7 L430.8 55.8 L434.4 57.5 L437.9 59.1 L441.5 60.5 L445.0 61.6 L448.6 62.4 L452.1 63.0 L455.7 63.0 L459.3 63.0 L462.8 63.0 L466.4 63.0 L469.9 63.0 L473.5 63.0 L477.0 63.0 L480.6 63.0 L484.1 63.5 L487.7 64.3 L491.3 65.5 L494.8 65.7 L498.4 65.7 L501.9 65.7 L505.5 65.7 L509.0 65.7 L512.6 64.6 L516.1 63.5 L519.7 63.2 L523.3 63.0 L526.8 63.0 L530.4 63.0 L533.9 63.0 L537.5 63.0 L541.0 63.0 L544.6 63.0 L548.1 63.2 L551.7 63.5 L555.3 64.6 L558.8 65.7 L562.4 65.7 L565.9 65.7 L569.5 65.7 L573.0 65.7 L576.6 65.7 L580.1 65.7 L583.7 65.7 L587.3 65.7 L590.8 65.5 L594.4 64.6 L597.9 63.5 L600 110 L0 110 Z" fill="rgba(255,35,64,.18)"/>
         <path id="elev9" class="rline" d="M0.6 60.2 L4.1 61.0 L7.7 61.6 L11.3 62.4 L14.8 63.5 L18.4 64.6 L21.9 66.5 L25.5 67.9 L29.0 69.3 L32.6 70.4 L36.1 71.2 L39.7 71.2 L43.3 69.3 L46.8 65.7 L50.4 61.9 L53.9 58.6 L57.5 54.5 L61.0 50.9 L64.6 49.2 L68.1 49.2 L71.7 49.2 L75.3 49.2 L78.8 49.2 L82.4 49.0 L85.9 47.8 L89.5 46.8 L93.0 46.5 L96.6 46.8 L100.1 47.6 L103.7 49.0 L107.3 49.2 L110.8 49.2 L114.4 49.2 L117.9 49.2 L121.5 49.2 L125.0 50.6 L128.6 53.4 L132.1 56.4 L135.7 58.0 L139.3 59.4 L142.8 60.2 L146.4 60.2 L149.9 60.0 L153.5 59.4 L157.0 58.0 L160.6 56.9 L164.1 55.5 L167.7 53.6 L171.3 52.5 L174.8 51.2 L178.4 50.3 L181.9 49.5 L185.5 49.2 L189.0 49.2 L192.6 50.0 L196.1 51.2 L199.7 52.0 L203.3 51.4 L206.8 50.3 L210.4 49.5 L213.9 49.2 L217.5 49.2 L221.0 49.2 L224.6 49.2 L228.1 49.2 L231.7 49.5 L235.3 50.0 L238.8 51.2 L242.4 52.5 L245.9 55.3 L249.5 58.3 L253.0 60.2 L256.6 60.2 L260.1 60.2 L263.7 60.2 L267.3 60.2 L270.8 61.0 L274.4 63.0 L277.9 65.2 L281.5 65.7 L285.0 64.6 L288.6 63.5 L292.1 63.2 L295.7 63.0 L299.3 63.0 L302.8 63.0 L306.4 63.0 L309.9 62.4 L313.5 61.3 L317.0 60.5 L320.6 60.2 L324.1 60.2 L327.7 60.2 L331.3 60.2 L334.8 60.2 L338.4 60.2 L341.9 60.2 L345.5 60.2 L349.0 60.2 L352.6 60.2 L356.1 60.2 L359.7 60.2 L363.3 60.2 L366.8 60.2 L370.4 60.2 L373.9 60.2 L377.5 60.2 L381.0 60.2 L384.6 60.2 L388.1 60.2 L391.7 58.6 L395.3 56.6 L398.8 55.0 L402.4 53.9 L405.9 52.8 L409.5 52.2 L413.0 52.0 L416.6 52.2 L420.1 52.5 L423.7 53.4 L427.3 54.7 L430.8 55.8 L434.4 57.5 L437.9 59.1 L441.5 60.5 L445.0 61.6 L448.6 62.4 L452.1 63.0 L455.7 63.0 L459.3 63.0 L462.8 63.0 L466.4 63.0 L469.9 63.0 L473.5 63.0 L477.0 63.0 L480.6 63.0 L484.1 63.5 L487.7 64.3 L491.3 65.5 L494.8 65.7 L498.4 65.7 L501.9 65.7 L505.5 65.7 L509.0 65.7 L512.6 64.6 L516.1 63.5 L519.7 63.2 L523.3 63.0 L526.8 63.0 L530.4 63.0 L533.9 63.0 L537.5 63.0 L541.0 63.0 L544.6 63.0 L548.1 63.2 L551.7 63.5 L555.3 64.6 L558.8 65.7 L562.4 65.7 L565.9 65.7 L569.5 65.7 L573.0 65.7 L576.6 65.7 L580.1 65.7 L583.7 65.7 L587.3 65.7 L590.8 65.5 L594.4 64.6 L597.9 63.5" stroke="#FF2340" stroke-width="7"/>
-        <text x="0" y="134" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">0 km</text>
-        <text x="600" y="134" text-anchor="end" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">4.1 km · max 23 m</text>
+        <text x="0" y="134" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">start</text>
+        <text x="600" y="134" text-anchor="end" font-family="PJS" font-weight="700" font-size="20" fill="rgba(255,255,255,.6)">max 23 m · 1 loop</text>
       </svg>
     </div>
     <!-- S2: location -->
@@ -409,7 +354,7 @@
     }
     // S6 breezy
     const wd = $('wind');
-    if (show(wd, t >= S6 && t < S7 ? E.outCubic(P(t, S6, 0.5)) * (1 - E.inCubic(P(t, S7 - 0.3, 0.3))) * 0.8 : 0)) {
+    if (show(wd, t >= MAPEND && t < S7 ? E.outCubic(P(t, MAPEND, 0.5)) * (1 - E.inCubic(P(t, S7 - 0.3, 0.3))) * 0.8 : 0)) {
       wd.querySelectorAll('.wl').forEach((p, i) => { const x = ((t - S6) * (380 + 70 * i) + i * 260) % 1700 - 300; p.style.transform = `translate(${x.toFixed(1)}px, ${(10 * Math.sin(t * 2 + i)).toFixed(1)}px)`; p.style.opacity = (0.35 + 0.4 * Math.abs(Math.sin(t * 1.3 + i))).toFixed(2); });
     }
     pop($('c_brz'), t, WS(118) - 0.1, { from: 0.4, d: 0.35, tout: S7 - 0.12, dout: 0.12 });
@@ -438,7 +383,7 @@
 
   // compositor hints: gentle zooms on cuts, shakes on the hits
   T.fe = { t0: 0, t1: HF, frame: false, zoom: 1.0, anchor: [540, 960], from: 1.08, d: 0.4 };
-  T.bumps = [[WS(4) - 0.05, 0.035, 'g'], [WS(6) - 0.06, 0.03, 'g'], [WS(12) - 0.06, 0.04, 'g']].concat(BR.slice(1).map(b => [b[0], 0.03, 'g']));
+  T.bumps = [[WS(4) - 0.05, 0.035, 'g'], [WS(6) - 0.06, 0.03, 'g'], [WS(12) - 0.06, 0.04, 'g']].concat(BR.slice(1).filter(b => !b[2].startsWith('REC_')).map(b => [b[0], 0.03, 'g']));
   T.shakes = [[WS(12) - 0.06, 6, 0.3]];
   T.broll = BR;
   T.mus = { drop: R0, build: S4, r1: PT[0] - 0.03, stop: S6 - 0.3, back: S6, brk: S6, brk_end: S7, cta: S9, end: D.endStart };
@@ -512,7 +457,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
-    cap.classList.toggle('map', (t >= S3 && t < S6 - 0.05) || t >= S9);
+    cap.classList.toggle('map', (t >= S3 && t < MAPEND - 0.05) || t >= S9);
     if (t < HF || (t >= WS(14) - 0.08 && t < S1)) cap.style.display = 'none';      // the big statement / reveal title say it
   };
   window.READY = document.fonts.ready.then(() => true);
