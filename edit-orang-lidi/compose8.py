@@ -169,6 +169,92 @@ def place(img, z, dx, dy):
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
+PIPS = [tuple(p) for p in T.get('pip', [])]          # (t0, t1, clip, src, x, y, w, h, fx, ax, ay)
+_pipr = {}
+
+
+def _rmask(w, h, r):
+    m = np.zeros((h, w), np.uint8)
+    cv2.rectangle(m, (r, 0), (w - r, h), 255, -1); cv2.rectangle(m, (0, r), (w, h - r), 255, -1)
+    for cx, cy in [(r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)]:
+        cv2.circle(m, (cx, cy), r, 255, -1, lineType=cv2.LINE_AA)
+    return m.astype(np.float32) / 255
+
+
+def _ob(x):
+    c1 = 1.70158; c3 = c1 + 1
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+
+def _oc(x):
+    return 1 - (1 - x) ** 3
+
+
+def pip_draw(frame, t, n):
+    for i, p in enumerate(PIPS):
+        t0, t1, clip, src, x, y, w, h, fx, ax, ay = p
+        if not (t0 - 1e-6 <= t < t1):
+            if i in _pipr and t >= t1:
+                _pipr.pop(i).close()
+            continue
+        if i not in _pipr:
+            _pipr[i] = Reader((t0, t1, clip, src, 1.0))
+        img = _pipr[i].get(int(round((t - t0) * FPS)))
+        if img is None:
+            continue
+        b, r = 7, 30
+        W2, H2 = w + 2 * b, h + 2 * b
+        card = np.full((H2, W2, 3), 0.75, np.float32)                 # white border (SDR white in HLG)
+        inner = _rmask(w, h, r)[..., None]
+        sm = cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+        card[b:b + h, b:b + w] = sm * inner + card[b:b + h, b:b + w] * (1 - inner)
+        alpha = _rmask(W2, H2, r + b)
+        a = min(1.0, max(0.0, (t - t0) / 0.42)); o = min(1.0, max(0.0, (t - (t1 - 0.22)) / 0.22))
+        cx, cy = x + w / 2, y + h / 2
+        src_c = np.float32([[0, 0], [W2, 0], [W2, H2], [0, H2]])
+        rel = np.float32([[-W2 / 2, -H2 / 2], [W2 / 2, -H2 / 2], [W2 / 2, H2 / 2], [-W2 / 2, H2 / 2]])
+        k = 1 - 0.12 * o
+        if fx == 'pop':                                              # springy pop from the centre
+            dst = rel * (max(0.02, _ob(a)) * k) + [cx, cy]
+        elif fx == 'slide':                                          # slides in from the side with a tilt
+            side = 1 if cx > 540 else -1
+            ang = np.radians(side * 14 * (1 - _oc(a))); c_, s_ = np.cos(ang), np.sin(ang)
+            q = rel * k @ np.float32([[c_, s_], [-s_, c_]])
+            dst = q + [cx + side * 820 * (1 - _oc(a)), cy]
+        elif fx == 'flip':                                           # 3D flip around the vertical axis
+            th = np.radians(88 * (1 - _oc(a))); f0 = 1500.0
+            dst = []
+            for qx, qy in rel * k:
+                X, Z = qx * np.cos(th), qx * np.sin(th); f = f0 / (f0 + Z)
+                dst.append([cx + X * f, cy + qy * f])
+            dst = np.float32(dst)
+        elif fx == 'zoom':                                           # grows out of the point on the map
+            e = max(0.03, _oc(a))
+            dst = (rel * k + [cx, cy] - [ax, ay]) * e + [ax, ay]
+        else:                                                        # 'iris': circle reveal (shape below)
+            dst = rel * k + [cx, cy]
+        dst = np.float32(dst)
+        if fx == 'iris':
+            yy, xx = np.mgrid[0:H2, 0:W2]
+            rad = _oc(a) * np.hypot(W2, H2) / 2 * 1.04
+            alpha = alpha * np.clip((rad - np.hypot(xx - W2 / 2, yy - H2 / 2)) / 3 + 0.5, 0, 1)
+            ring = np.clip(1 - np.abs(np.hypot(xx - W2 / 2, yy - H2 / 2) - rad) / 6, 0, 1) * (a < 1)
+            card = card * (1 - ring[..., None]) + 0.75 * ring[..., None]
+        op = (min(1.0, a * 4) if fx in ('pop', 'zoom') else min(1.0, a * 2.5)) * (1 - o)
+        x0, y0 = np.floor(dst.min(0)).astype(int) - 40; x1, y1 = np.ceil(dst.max(0)).astype(int) + 40
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        if x1 - x0 < 4 or y1 - y0 < 4 or op <= 0:
+            continue
+        Hm = cv2.getPerspectiveTransform(src_c, dst - np.float32([x0, y0]))
+        wc = cv2.warpPerspective(card, Hm, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
+        wa = cv2.warpPerspective(alpha, Hm, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR) * op
+        sh = cv2.GaussianBlur(np.roll(wa, 16, axis=0), (0, 0), 12) * 0.55     # soft drop shadow
+        reg = frame[y0:y1, x0:x1]
+        reg *= (1 - sh[..., None])
+        reg[:] = wc * wa[..., None] + reg * (1 - wa[..., None])
+    return frame
+
+
 zs = 'zscale=w=720:h=1280:f=spline36:' if preview else 'zscale='
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr48le', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                         '-ss', f'{START:.3f}', '-i', audio, '-vf', zs + 'matrix=2020_ncl:range=limited,format=yuv420p10le',
@@ -204,6 +290,8 @@ for n in range(N0, N):
     o, mk, beh = pending.pop(n).result()
     if FE and FE['t0'] - 1e-6 <= t < FE['t1'] and item is not None:
         frame = frame_escape(base, t, n, beh) if FE.get('frame', True) else text_behind(base, t, n, beh)
+    if PIPS:
+        frame = pip_draw(frame, t, n)
     if n + 12 < N:
         pending[n + 12] = pool.submit(load, n + 12)
     if mk is not None and mk.ndim == 3 and mk.shape[2] == 4 and mk[:, :, 3].any():

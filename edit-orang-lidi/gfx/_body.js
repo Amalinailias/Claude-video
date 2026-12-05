@@ -27,19 +27,18 @@
   br(WS(9) - 0.06, R0, 'IMG_6023', 0.3, 1.0);      // 'best route for recovery run' — wide quiet road, street lights
   // MAP = her screen recording (REC_lidi: Markup on the GPX map, cropped; screenshot px x 180-1060, y 125-1689 -> 1080x1920).
   // Her strokes (recording s): kaki kanan 4.55-6.6, badan 6.6-7.3, tangan kanan 7.3-9.3, kepala 9.4-11.2, tangan kiri 11.25-13.1, kaki kiri 13.2-14.8
-  const MAPEND = PT[4] + 1.1;
+  const MAPEND = PT[4] + 1.5;
   br(R0, S1, 'REC_lidi', 4.55, (14.8 - 4.55) / (S1 - R0));      // hook reveal: her drawing, fast
   br(S1, WS(30) - 0.06, 'IMG_6023', 6.6, 1.0);     // tenang-tenang, tak suka bising: quiet road between the apartments
   br(WS(30) - 0.06, WS(34) - 0.06, 'IMG_6022', 0.0, 1.0);   // recovery run: road between the apartments
-  br(WS(34) - 0.06, S2, 'IMG_6022', 3.7, 1.0);     // elevation landai: flat road
-  br(S2, S2 + 3.05, 'IMG_6024', 0.0, 1.0);         // 'Terletak ... EduCity': the EduCity Sports Complex gate
-  br(S2 + 3.05, S3, 'IMG_6025', 2.3, 1.0);         //   ... and the stadium
+  br(WS(34) - 0.06, S2, 'IMG_6031', 0.0, 1.0);     // elevation landai: flat road
+  br(S2, S3, 'IMG_6025', 0.5, 1.0);                // 'Terletak ... EduCity': parking -> the stadium (6024 is kept for the 'kepala' clip)
   br(S3, PT[0], 'REC_lidi', 3.0, 0);              // parking + 5 km + 'start mana-mana': the clean GPX map (before she draws)
   const RA = [[PT[0], 4.55], [PT[1], 7.3], [PT[2], 9.4], [PT[3], 11.25], [PT[4], 13.2], [MAPEND, 14.8]];   // each body part lands on her word
   for (let i = 0; i < RA.length - 1; i++) br(RA[i][0], RA[i + 1][0], 'REC_lidi', RA[i][1], (RA[i + 1][1] - RA[i][1]) / (RA[i + 1][0] - RA[i][0]));
   br(MAPEND, S7, 'IMG_6021', 1.6, 1.0);            // breezy angin malam: running at night
   br(S7, S8, 'IMG_6027', 0.2, 1.0);                // banyak cafe: the cafes under the stadium roof
-  br(S8, WS(152) - 0.06, 'IMG_6017', 1.0, 1.0);    // solo runner
+  br(S8, WS(152) - 0.06, 'IMG_6029', 3.0, 1.0);    // solo runner: her jogging alone under the flyover
   br(WS(152) - 0.06, WS(160) - 0.06, 'IMG_6015', 0.3, 1.0);   // kids / tempat main
   br(WS(160) - 0.06, S9, 'IMG_6016', 6.6, 1.0);    // simple gym equipment
   br(S9, END, 'REC_lidi', 16.0, 0);                // CTA: her finished drawing
@@ -147,6 +146,17 @@
   }
   const hideLabs = () => $('lmlab').querySelectorAll('.mpin,.plab,.mflag,.dot9').forEach(e => { e.style.display = 'none'; });
   const FIG = [600, 650];                            // centre of the figure (map px)
+
+  // one small video per body part (her clips, normal speed), each with a different entrance effect; placed on the side away from the part
+  const PIPW = 330, PIPH = 586;
+  const PIPS = [[PT[0] + 0.05, 'IMG_6022', 3.9, 'pop'], [PT[1] - 0.35, 'IMG_6023', 10.8, 'slide'], [PT[2] + 0.25, 'IMG_6024', 0.8, 'iris'],
+    [PT[3] + 0.05, 'IMG_6031', 8.4, 'flip'], [PT[4], 'IMG_6032', 2.8, 'zoom']];
+  T.pip = PIPS.map((p, i) => {
+    const t1 = i < PIPS.length - 1 ? PIPS[i + 1][0] + 0.15 : MAPEND;
+    const [axs, ays] = toScr(PARTLAB[i][3][0], PARTLAB[i][3][1]);
+    const x = axs > 540 ? 60 : 1080 - 60 - PIPW, y = clamp(ays - PIPH / 2, 440, 1650 - PIPH);
+    return [+p[0].toFixed(3), +t1.toFixed(3), p[1], p[2], Math.round(x), Math.round(y), PIPW, PIPH, p[3], Math.round(axs), Math.round(ays)];
+  });
 
   function renderMap(t) {
     const m = $('lm');
