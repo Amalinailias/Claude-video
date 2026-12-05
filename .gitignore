@@ -4,3 +4,5 @@ edit-*/gfx/proof/
 edit-route-kucing/gfx/assets/
 # personal location assets (satellite crop, traced route, footage thumbnails) stay out of the repo
 edit-bukit-tiz/gfx/assets/
+# video 9: GPX map picture, traced route and photo tiles stay out of the repo (personal location data)
+edit-orang-lidi/gfx/assets/
