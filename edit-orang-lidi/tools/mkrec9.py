@@ -20,10 +20,21 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
                         '-x265-params', 'colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited:log-level=error',
                         '-colorspace', 'bt2020nc', '-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-color_range', 'tv', '-tag:v', 'hvc1', out],
                        stdin=subprocess.PIPE)
+RECOLOR = len(sys.argv) > 6 and sys.argv[6] == 'orange'      # her crimson Markup strokes -> neon orange (map colours untouched)
+ORANGE = np.array([255, 122, 0], np.float32)
+base = None
 n = 0
 while True:
     b = dec.stdout.read(W * H * 3)
     if len(b) < W * H * 3: break
-    f = sdr2hlg(np.frombuffer(b, np.uint8).reshape(H, W, 3))
+    rgb = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+    if RECOLOR:
+        if base is None: base = rgb.astype(np.int16)              # first frame = the clean map (no strokes yet)
+        x = rgb.astype(np.int16)
+        diff = np.abs(x - base).sum(-1)
+        red = (x[..., 0] - x[..., 1] > 45) & (x[..., 0] > x[..., 2])
+        a_ = (np.clip((diff - 40) / 110.0, 0, 1) * red).astype(np.float32)[..., None]
+        rgb = np.clip(rgb.astype(np.float32) * (1 - a_) + ORANGE * a_, 0, 255).astype(np.uint8)
+    f = sdr2hlg(rgb)
     enc.stdin.write((np.clip(f, 0, 1) * 65535 + 0.5).astype(np.uint16).tobytes()); n += 1
 enc.stdin.close(); enc.wait(); print('frames', n)

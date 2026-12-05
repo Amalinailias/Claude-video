@@ -68,7 +68,7 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - **Maps must be her real data**: the start point from her Google Maps screenshots (with a "Google Maps" credit); the route
   from her original COROS recording (its own km markers), with START = the red flag "1" copied from her planned-route
   screenshot (align the two satellite images by feature matching, `edit-bukit-tiz/tools/sado_route.py` + the affine fit).
-- Accent colour is her call and may change per video: Video 8 ended on **neon red with a black-blue outline** (after
+- Accent colour is her call and may change per video: Video 8 ended on **neon red**, Video 9 on **neon orange**, both with a **black-blue outline** (after
   green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
 
 ## Platform safety (IG/TikTok)
