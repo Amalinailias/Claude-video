@@ -40,6 +40,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   piano song: "genre xbest… xnk lembut"). Default: `edit-gl-decline/music_hype.py` (original 122 BPM pop-house: claps,
   pumping bass, pluck stabs, catchy lead; muffled under the hook, hard stop on the twist word, drops synced to the edit).
   Keep it audible, about 12 dB under the voice (`MUSIC_BASE_DB=-13` for the dense track, duck -7 dB).
+  Exception, video 9: she asked for "a simple happy song, slow, not loud" because the audio felt empty ("mcm kosong") —
+  `edit-orang-lidi/music_happy.py` (original ukulele + glockenspiel, 96 BPM) at `MUSIC_BASE_DB=-6.5 MUSIC_DUCK_DB=4`,
+  ~13 dB under the voice and always present. Follow what she asks for each video.
+- **Voice loud and clean**: `VOICE_CLEAN=1 VOICE_LUFS=-14 MIX_LUFS=-12` in `edit-orang-lidi/mix.py` (RNNoise + FFT denoise,
+  soft gate, de-esser, compressor, presence EQ); she asked for a cleaner, louder voice on video 9 (old mixes were -14.4 LUFS).
 - **Hook "shocked" sound must be LOUD**: use `shock_big` (reverse swell → dramatic stab + timpani + sub) on the reveal word,
   plus `boom` on the impact moment.
 - **Steps ("3 sebab / 3 langkah / first, second, third")**: every time she counts steps, add matching SFX: `count1-3`

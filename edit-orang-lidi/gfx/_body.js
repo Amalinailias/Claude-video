@@ -38,7 +38,7 @@
   for (let i = 0; i < RA.length - 1; i++) br(RA[i][0], RA[i + 1][0], 'REC_lidi', RA[i][1], (RA[i + 1][1] - RA[i][1]) / (RA[i + 1][0] - RA[i][0]));
   br(MAPEND, S7, 'IMG_6021', 1.6, 1.0);            // breezy angin malam: running at night
   br(S7, S8, 'IMG_6027', 0.2, 1.0);                // banyak cafe: the cafes under the stadium roof
-  br(S8, WS(152) - 0.06, 'IMG_6029', 3.0, 1.0);    // solo runner: her jogging alone under the flyover
+  br(S8, WS(152) - 0.06, 'IMG_6017', 1.0, 1.0);    // solo runner: her sitting, fixing her shoes (client's pick)
   br(WS(152) - 0.06, WS(160) - 0.06, 'IMG_6015', 0.3, 1.0);   // kids / tempat main
   br(WS(160) - 0.06, S9, 'IMG_6016', 6.6, 1.0);    // simple gym equipment
   br(S9, END, 'REC_lidi', 16.0, 0);                // CTA: her finished drawing

@@ -79,6 +79,13 @@ chain = ('highpass=f=85,afftdn=nr=8:nf=-38:tn=1,'
          'acompressor=threshold=-21dB:ratio=3:attack=6:release=120:makeup=2,'
          'equalizer=f=220:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.0:g=2,equalizer=f=9000:t=q:w=1.5:g=1,'
          'loudnorm=I=-17:TP=-3:LRA=9')
+if os.environ.get('VOICE_CLEAN'):                   # video 9: cleaner + louder voice (client: 'voice clean, make it louder')
+    chain = ('highpass=f=90,lowpass=f=12500,afftdn=nr=14:nf=-50:tn=1,'
+             'agate=threshold=0.012:ratio=2.5:range=0.2:attack=8:release=250,'
+             'deesser=i=0.35:m=0.5:f=0.5,'
+             'acompressor=threshold=-24dB:ratio=3.5:attack=5:release=110:makeup=3,'
+             'equalizer=f=200:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1.0:g=2.5,equalizer=f=8500:t=q:w=1.5:g=1.5,'
+             f"loudnorm=I={os.environ.get('VOICE_LUFS', '-14')}:TP=-1.5:LRA=7")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw_voice, '-af', chain, '-ar', str(SR), proc_voice], check=True)
 v = load(proc_voice)
 v = np.pad(v, (0, max(0, int(TOTAL * SR) - len(v))))[: int(TOTAL * SR)]
@@ -105,7 +112,7 @@ if len(sys.argv) > 4:
     for i in range(1, len(act)):
         k = 0.45 if act[i] > sm[i - 1] else 0.022
         sm[i] = sm[i - 1] + k * (act[i] - sm[i - 1])
-    duck_db = -7.0 * np.interp(np.arange(len(v)) / hop, np.arange(len(sm)), sm)
+    duck_db = -float(os.environ.get('MUSIC_DUCK_DB', '7')) * np.interp(np.arange(len(v)) / hop, np.arange(len(sm)), sm)
     tt = np.arange(len(v)) / SR
     MB = float(os.environ.get('MUSIC_BASE_DB', '-2.0'))     # upbeat track is denser: run with MUSIC_BASE_DB=-13
     base_db = MB + 6.0 * (tt < float(os.environ.get('MUSIC_HOOK_UNTIL', '0')))  # muffled hook bed a bit louder
@@ -119,5 +126,14 @@ save(tmp, mix * 0.5)  # headroom; limiter restores level
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=2.0,alimiter=limit=0.89:attack=2:release=60:level=disabled',
                 '-ar', str(SR), out], check=True)
 os.remove(tmp)
+if os.environ.get('MIX_LUFS'):                      # bring the whole mix to a target loudness, peaks held at -1 dBFS
+    r = subprocess.run(['ffmpeg', '-v', 'info', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    I = float(r.rsplit('Integrated loudness:', 1)[1].split('I:', 1)[1].split('LUFS')[0])
+    g = float(os.environ['MIX_LUFS']) - I
+    tmp2 = out + '.loud.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:attack=3:release=80:level=disabled',
+                    '-ar', str(SR), tmp2], check=True)
+    os.replace(tmp2, out)
+    print('mix loudness', round(I, 1), '->', os.environ['MIX_LUFS'], 'LUFS (gain', round(g, 1), 'dB)')
 mix = load(out)
 print('mix peak', float(np.max(np.abs(mix))), 'len', len(mix) / SR)
