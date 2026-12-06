@@ -719,6 +719,130 @@ def meow(pitch=1.0, d=0.62):
 LIB.update({'meow': lambda: meow(1.0), 'meow_hi': lambda: meow(1.35, 0.5), 'meow_lo': lambda: meow(0.8, 0.75)})
 
 
+# ---------------------------------------------------------------- video 9: happy 'surprise' sounds (no music bed)
+_SEED = np.random.default_rng(909)
+
+
+def _kal(f, d=0.8, amp=1.0, dec=5.0):
+    """kalimba / music-box note"""
+    tt = t_axis(d)
+    x = (np.sin(2 * np.pi * f * tt) * np.exp(-tt * dec) + 0.3 * np.sin(2 * np.pi * f * 4.07 * tt) * np.exp(-tt * dec * 2.8)
+         + 0.12 * np.sin(2 * np.pi * f * 6.9 * tt) * np.exp(-tt * dec * 4.4))
+    return x * np.minimum(1, tt / 0.0015) * amp
+
+
+def _seq(notes, d, gap, amp=0.8, dec=5.0, fall=0.0):
+    out = np.zeros(int(d * SR))
+    for i, f in enumerate(notes):
+        o = int(i * gap * SR)
+        x = _kal(f, d - i * gap, amp - fall * i, dec)
+        out[o:o + len(x)] += x[: len(out) - o]
+    return out
+
+
+def cling(k=0):
+    """bright 'cling': inharmonic bell partials + airy tail; k = pitch step (rising C-major scale)"""
+    f = [1568.0, 1760.0, 1975.5, 2093.0, 2349.3, 2637.0, 3136.0][k % 7]
+    tt = t_axis(1.3)
+    x = (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 4.2) + 0.55 * np.sin(2 * np.pi * f * 2.41 * tt) * np.exp(-tt * 7)
+         + 0.28 * np.sin(2 * np.pi * f * 3.9 * tt) * np.exp(-tt * 11)) * np.minimum(1, tt / 0.001)
+    return reverb(stereo(norm(x) * 0.7, 0.25 * ((k % 3) - 1)), decay=1.2, mix=0.3)
+
+
+def sparkle_up():
+    """quick rising music-box run C6-E6-G6-C7-E7 (a happy 'ting-ting-ting')"""
+    return reverb(stereo(norm(_seq([1046.5, 1318.5, 1568.0, 2093.0, 2637.0], 1.1, 0.05, 0.8, 5, 0.06)) * 0.75), decay=1.3, mix=0.32)
+
+
+def sparkle_down():
+    return reverb(stereo(norm(_seq([2637.0, 2093.0, 1568.0, 1318.5, 1046.5], 1.1, 0.05, 0.8, 5, 0.06)) * 0.7), decay=1.3, mix=0.32)
+
+
+def tada():
+    """happy 'ta-da!': grace note, then a bright C-major chord (music box + soft brassy pad)"""
+    d = 1.5
+    out = np.zeros(int(d * SR))
+    g = _kal(783.99, 0.25, 0.55); out[:len(g)] += g
+    o = int(0.12 * SR)
+    for f in (523.25, 659.25, 783.99, 1046.5):
+        x = _kal(f, d - 0.12, 0.6, 3.2); out[o:o + len(x)] += x[: len(out) - o]
+        tt = t_axis(d - 0.12)
+        saw = signal.sosfilt(signal.butter(2, 2400, 'low', fs=SR, output='sos'), signal.sawtooth(2 * np.pi * f * tt)) * np.exp(-tt * 2.6) * 0.16
+        out[o:o + len(saw)] += saw[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.8), decay=1.4, mix=0.28)
+
+
+def jingle_end():
+    """little happy outro tune: G-C-E-G-C (up), then the chord rings"""
+    d = 2.0
+    out = _seq([783.99, 1046.5, 1318.5, 1568.0], d, 0.12, 0.7, 3.5)
+    o = int(0.52 * SR)
+    for f in (1046.5, 1318.5, 1568.0, 2093.0):
+        x = _kal(f, d - 0.52, 0.55, 2.4); out[o:o + len(x)] += x[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.8), decay=1.6, mix=0.3)
+
+
+def boing():
+    """cartoon spring 'boing' (fun surprise)"""
+    tt = t_axis(0.55)
+    f = 170 + 130 * np.sin(2 * np.pi * 10 * tt) * np.exp(-tt * 5) + 140 * tt
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 5.5) * np.minimum(1, tt / 0.004)
+    return stereo(norm(x) * 0.6)
+
+
+def whistle_up():
+    """slide-whistle up (surprise!)"""
+    d = 0.45
+    tt = t_axis(d)
+    f = 650 + 1700 * (tt / d) ** 1.6
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 0.6
+    x = x + 0.06 * _SEED.standard_normal(len(tt)) * np.sin(np.pi * tt / d)
+    x = signal.sosfilt(signal.butter(2, [450, 6000], 'band', fs=SR, output='sos'), x)
+    return reverb(stereo(norm(x) * 0.55), decay=0.6, mix=0.15)
+
+
+def harp_gliss():
+    """magic harp glissando up a pentatonic scale"""
+    sc = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.7, 1318.5, 1568.0, 1760.0, 2093.0]
+    return reverb(stereo(norm(_seq(sc, 1.4, 0.035, 0.75, 3.6, 0.02)) * 0.7, 0.15), decay=1.5, mix=0.35)
+
+
+def wind_chime():
+    """tinkly wind chimes (breezy night)"""
+    d = 2.6
+    out = np.zeros((int(d * SR), 2))
+    notes = [1568.0, 1760.0, 2093.0, 2349.3, 2637.0, 3136.0]
+    tms = np.sort(_SEED.uniform(0, 1.6, 11))
+    for i, tm in enumerate(tms):
+        f = notes[_SEED.integers(len(notes))] * (1 + _SEED.uniform(-0.004, 0.004))
+        tt = t_axis(d - tm)
+        x = (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 6)) * np.exp(-tt * 2.6) * np.minimum(1, tt / 0.002)
+        x *= 0.5 + 0.5 * _SEED.uniform()
+        o = int(tm * SR)
+        out[o:o + len(x)] += stereo(x, _SEED.uniform(-0.7, 0.7))[: len(out) - o]
+    return reverb(norm(out) * 0.65, decay=1.8, mix=0.35)
+
+
+def twinkle():
+    """three soft high sparkles"""
+    d = 1.0
+    out = np.zeros((int(d * SR), 2))
+    for i, (tm, f) in enumerate([(0, 2637.0), (0.09, 3136.0), (0.2, 3951.1)]):
+        x = _kal(f, d - tm, 0.6 - 0.1 * i, 6.5); o = int(tm * SR)
+        out[o:o + len(x)] += stereo(x, [-0.5, 0.5, 0][i])[: len(out) - o]
+    return reverb(norm(out) * 0.6, decay=1.2, mix=0.35)
+
+
+def chime2():
+    """happy two-note 'ding-ding' (major third up)"""
+    return reverb(stereo(norm(_seq([1318.5, 1661.2], 1.0, 0.11, 0.8, 4.5)) * 0.7), decay=1.1, mix=0.25)
+
+
+LIB.update({'sparkle_up': sparkle_up, 'sparkle_down': sparkle_down, 'tada': tada, 'jingle_end': jingle_end, 'boing': boing,
+            'whistle_up': whistle_up, 'harp_gliss': harp_gliss, 'wind_chime': wind_chime, 'twinkle': twinkle, 'chime2': chime2})
+LIB.update({f'cling{k}': (lambda k=k: cling(k)) for k in range(7)})
+
+
 def render_cues(cues, total):
     """cues: list of (time, name, gain_db). Returns stereo mix."""
     out = np.zeros((int((total + 3) * SR), 2))
