@@ -50,6 +50,15 @@ These are standing preferences from the owner of this repo. Follow them for ever
   `jingle_end` in `edit-orang-lidi/sfx.py`). Follow what she asks for each video.
 - **Voice loud and clean**: `VOICE_CLEAN=1 VOICE_LUFS=-14 MIX_LUFS=-12` in `edit-orang-lidi/mix.py` (RNNoise + FFT denoise,
   soft gate, de-esser, compressor, presence EQ); she asked for a cleaner, louder voice on video 9 (old mixes were -14.4 LUFS).
+  Video 10 ("clean kan my voice"): **DeepFilterNet3** AI denoise + de-reverb and a gentler chain, with **atempo** for the 1.15x
+  speed-up (rubberband sounded more metallic): `VOICE_CLEAN=2 STRETCH=atempo DFN_PY=<venv python> DFN_MODEL=<DeepFilterNet3 dir>`
+  in `edit-route-crown/mix.py` (+ `tools/dfn_enhance.py`). Model from Hugging Face `fal/DeepFilterNet3` (GitHub downloads are blocked).
+- **"Make it entertaining"** (video 10): SFX that act out the words, not just pops: `heart` + floating 💛 on "love",
+  `footsteps` on "larian / ikut jalan", `shh` + `crickets` on "sunyi", `light_switch` + `owl` on "gelap", a royal `fanfare` on every
+  "Istana" (running gag), `car_by` + `horn` with a 🚗💨 driving across on "traffic", `whistle_up` uphill / `whistle_down` on "landai",
+  `dun_dun` on "seorang diri", `coach_whistle` on "pacer", `drumroll` into the km counter, `rewind` on "patah balik",
+  `tick_tock` on "mana best?", and a rising `cling` as the map dot passes each km marker (`edit-route-crown/sfx.py`; a cue
+  `'name:arg'` sets the length, e.g. `drumroll:1.08` lands the crash on "8 km"). Keep them 12-20 dB down so the voice stays clear.
 - **Hook "shocked" sound must be LOUD**: use `shock_big` (reverse swell → dramatic stab + timpani + sub) on the reveal word,
   plus `boom` on the impact moment.
 - **Steps ("3 sebab / 3 langkah / first, second, third")**: every time she counts steps, add matching SFX: `count1-3`

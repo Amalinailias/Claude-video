@@ -181,7 +181,7 @@
       <path id="rt_o" d="${rpath}" class="rline" stroke="#0A1230" stroke-width="17"/>
       <path id="rt_y" d="${rpath}" class="rline" stroke="#FFE600" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,230,0,.75))"/>
     </svg>
-    ${MK.map(([k, p]) => `<div class="kmk" style="left:${p[0]}px;top:${p[1]}px">${k}</div>`).join('')}
+    ${MK.map(([k, p]) => `<div class="kmk" id="km${k}" style="left:${p[0]}px;top:${p[1]}px">${k}</div>`).join('')}
     <div class="mflag" id="mS"><div class="mfp">🏁 START</div><div class="mfs"></div></div>
     <div class="plab" id="mT"><span class="emo">🍜</span>Tepian Tebrau</div>
     <div class="plab" id="mB"><span class="emo">⛰️</span>naik bukit</div>
@@ -201,6 +201,10 @@
   const KF = [[0, 0], [WS(56) - 0.1, 0], [WS(67), IX.corner], [WS(85) - 0.2, IX['1']], [WS(91), IX['2']], [WS(97), midI(IX['6'], IX['3'])], [WS(104), IX['3'] + 20], [WS(108), RN]];
   const progAt = t => { for (let i = 1; i < KF.length; i++) if (t < KF[i][0]) return lerp(KF[i - 1][1], KF[i][1], E.inOut(P(t, KF[i - 1][0], KF[i][0] - KF[i - 1][0]))); return RN; };
   const UT0 = S8 + 2.15, UT1 = WS(168) - 0.1;             // U-turn: the dot runs home
+  const KMX = {};                                          // time the dot passes each km marker (SFX blip + marker pops)
+  for (let k = 1; k <= 7; k++)
+    for (let x = k <= 4 ? S3 : UT0; x < (k <= 4 ? S6 : UT1 + 0.2); x += 1 / 240)
+      if (k <= 4 ? progAt(x) >= IX[k] : RN * (1 - E.inOut(P(x, UT0, UT1 - UT0))) <= IX[k]) { KMX[k] = x; break; }
   function renderMap(t) {
     const m = $('lm');
     const sc = (t >= S3 - 0.02 && t < S6) ? 1 : (t >= S8 + 2.1 - 0.02 && t < WS(168) - 0.06) ? 2 : 0;
@@ -213,6 +217,11 @@
     const d = ptAtI(sc === 2 ? RN * (1 - back) : f);
     const dt = $('mD'); dt.style.left = d[0].toFixed(1) + 'px'; dt.style.top = d[1].toFixed(1) + 'px';
     dt.style.transform = `scale(${(1 + 0.12 * Math.sin(t * 8)).toFixed(3)})`;
+    MK.forEach(([k]) => {                                  // set every frame (out-of-order render workers)
+      const el = $('km' + k), x = KMX[k], mine = sc === 1 ? +k <= 4 : +k >= 5;
+      el.classList.toggle('on', x !== undefined && (sc === 2 && +k <= 4 || mine && t >= x - 0.02));
+      el.style.transform = `scale(${(1 + (mine && x !== undefined ? 0.55 * bell(P(t, x - 0.04, 0.42)) : 0)).toFixed(3)})`;
+    });
     if (pop($('mS'), t, sc === 2 ? -1 : WS(51) - 0.1, { from: 0.2, d: 0.4 })) placeAt('mS', CR.start[0], CR.start[1], 0.5, 1, 0, -10);
     const ct = ptAtI(IX.corner);
     if (pop($('mT'), t, sc === 2 ? 1e9 : WS(64) - 0.1, { from: 0.3, d: 0.4 })) placeAt('mT', ct[0], ct[1], 1, 0.5, -40, -6);
@@ -248,6 +257,7 @@
     <div id="thr_s" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,10,28,.42);opacity:0"></div>
     <!-- S1: a runner's public Threads post (photo + username blurred) = runners love this route; marker highlights follow her words -->
     <div class="stk dark" id="thr_l" style="left:0;top:${THR_Y - 92}px"><i style="font:italic 400 46px/1 'ISerif'">runners JB pun</i><b style="color:var(--lime)">LOVE</b>route ni<span class="emo">💛</span></div>
+    ${[0, 1, 2, 3, 4].map(i => `<div class="hrt" id="hr${i}">${i % 2 ? '💛' : '🤍'}</div>`).join('')}
     <div id="thr" style="position:absolute;left:${(1080 - THR_W) / 2}px;top:${THR_Y}px;width:${THR_W}px;height:${THR_H}px;border-radius:30px;overflow:hidden;background:#fff;isolation:isolate;box-shadow:0 0 0 3px var(--navy),0 24px 54px rgba(0,0,0,.5);transform-origin:50% 70%">
       <img src="assets/thread.png" style="position:absolute;left:0;top:0;width:${THR_W}px;height:${THR_H}px">
       ${THL.map((b, i) => `<i class="thl" id="thl${i + 1}" style="left:${(b[0] * THS).toFixed(1)}px;top:${(b[1] * THS).toFixed(1)}px;width:${((b[2] - b[0]) * THS).toFixed(1)}px;height:${(50 * THS).toFixed(1)}px"></i>`).join('')}
@@ -270,6 +280,7 @@
       </div>
     </div>
     <div class="stk coral" id="trf" style="left:60px;top:470px;font-size:40px"><span class="emo">⚠️</span>Jaga <i style="font-size:46px;color:#fff">traffic!</i><span class="emo">🚗</span></div>
+    <div id="car" style="position:absolute;left:0;top:1488px;white-space:nowrap;line-height:1"><span class="emo" style="font-size:104px">🚗</span><span class="emo" style="font-size:66px;margin-left:-6px">💨</span></div>
     <div class="gl" id="elv" style="top:1478px;padding:16px 26px 12px">
       <div style="display:flex;align-items:center;gap:12px"><span class="emo" style="font-size:34px">⛰️</span><span style="font:700 30px/1 'PJS'">Elevation</span>
         <span style="margin-left:auto;font:800 28px/1 'PJS'">↗ <span style="color:var(--lime)">57 m</span> &nbsp;↘ 58 m &nbsp;<span style="color:rgba(255,255,255,.7);font-weight:700">max 37 m</span></span></div>
@@ -355,6 +366,12 @@
     const oT = S2 + 0.45;                            // the post stays a beat into S2 (the S2 chips start at 'tenang')
     show($('thr_s'), E.outCubic(P(t, S1 + 0.1, 0.35)) * (1 - E.inOut(P(t, P1 - 0.15, 0.5))));   // soft scrim during the pause
     pop($('thr_l'), t, S1 + 0.2, { from: 0.4, d: 0.4, rot: -6, tout: oT, dout: 0.12, base: 'rotate(-2deg)' });
+    const L = $('thr_l'), hx = L.offsetLeft + L.offsetWidth - 58, hy = L.offsetTop - 6;
+    [0, 1, 2, 3, 4].forEach(i => {                         // little hearts float up from the 💛 (every frame: render workers)
+      const h = $('hr' + i), u = P(t, S1 + 0.42 + 0.26 * i, 1.35);
+      if (show(h, u > 0 && u < 1 ? clamp(u * 6) * (1 - E.inCubic(clamp((u - 0.55) / 0.45))) : 0))
+        h.style.transform = `translate(${(hx + [0, 26, -22, 14, -8][i] + 18 * Math.sin(u * 7 + i * 1.7)).toFixed(1)}px, ${(hy - 230 * E.outCubic(u)).toFixed(1)}px) scale(${(0.55 + 0.45 * E.outBack(clamp(u * 3))).toFixed(3)}) rotate(${(12 * Math.sin(u * 9 + i)).toFixed(1)}deg)`;
+    });
     const th = $('thr'), tha = E.outBack(P(t, S1 + 0.28, 0.55)), thb = E.inCubic(P(t, oT, 0.14));
     if (show(th, clamp(P(t, S1 + 0.28, 0.14)) * (1 - thb)))
       th.style.transform = `translateY(${((1 - tha) * 260 + thb * 40).toFixed(1)}px) rotate(${(-1.2 - 5 * (1 - tha)).toFixed(2)}deg) scale(${(0.9 + 0.1 * tha - 0.04 * thb).toFixed(4)})`;
@@ -377,6 +394,8 @@
       });
       rc.style.transform += ` scale(${(1 + 0.025 * STOP.slice(1).reduce((a, x) => a + bell(P(t, x - 0.1, 0.4)), 0)).toFixed(4)})`;
     }
+    const car = $('car'), cu = P(t, WS(74) - 0.75, 1.5);   // 🚗💨 drives across under the map with the car_by SFX
+    if (show(car, cu > 0 && cu < 1 ? 1 : 0)) car.style.transform = `translate(${(1100 - 1500 * cu).toFixed(1)}px, ${(-5 * Math.abs(Math.sin(t * 26))).toFixed(1)}px) rotate(${(-2 * Math.abs(Math.sin(t * 13))).toFixed(1)}deg)`;
     const tf = $('trf');
     if (pop(tf, t, WS(70) - 0.1, { from: 0.3, d: 0.4, rot: 10, tout: S4 - 0.12, dout: 0.12 })) tf.style.transform += ` rotate(${(3 * Math.sin(t * 16) * Math.exp(-Math.max(0, t - WS(70)) * 2)).toFixed(2)}deg)`;
     // S4 elevation: the dot follows the runner on the map (out leg 0-37 min of her 76-min profile)
@@ -472,12 +491,15 @@
       s.classList.toggle('on', on);
       s.style.opacity = on ? '1' : '0.72';
       const pk = bell(P(t, w.s - 0.03, 0.28));
-      s.style.transform = `scale(${(1 + 0.09 * pk).toFixed(4)}) translateY(${(-6 * pk).toFixed(2)}px)`;
+      s.style.transform = `scale(${(1 + 0.05 * pk).toFixed(4)}) translateY(${(-6 * pk).toFixed(2)}px)`;
     });
   }
   // =====================================================================
-  // SFX cue sheet (time, name, gain dB) — all synthesised, copyright-free; no background song (as video 9):
-  // happy 'surprise' clings, sparkles, chimes and little tunes; loud shock on the reveal; a rising level-up on every route stop
+  // SFX cue sheet (time, name, gain dB) — all synthesised, copyright-free; no background song (as video 9).
+  // Video 10 'make it entertaining': sounds that act out the words — hearts on LOVE, running feet, shh + crickets on 'sunyi',
+  // a royal fanfare on every 'Istana' (running gag), lights-off click + owl on 'gelap', a car + horn on 'traffic', slide whistle
+  // up the hill / down to 'landai', km blips as the dot passes each marker, dun-dun-DUNNN on 'seorang diri', coach whistle on
+  // 'pacer', a drum roll into 8 km, tape rewind on 'patah balik', tick-tock on 'mana best?'. 'name:arg' sets a sound's length.
   // =====================================================================
   const C = [];
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g + 2]);
@@ -488,37 +510,47 @@
   q(R0 - 0.42, 'shock_big', -1); q(R0, 'impact', -9); q(R0 + 0.02, 'glitch', -16);            // REVEAL: Route CROWN!
   q(WS(13) - 0.04, 'boom', -6); q(WS(13) - 0.02, 'clap2', -14); q(WS(13) + 0.08, 'harp_gliss', -13); q(WS(13) + 0.3, 'tada', -9);   // the crown drops on: ta-da!
   q(S1 - 0.18, 'whoosh_long', -14);
-  // ---- S1 a runner's Threads post: notif, marker strokes cling up a scale, elevation sticker
-  q(S1 + 0.18, 'twinkle', -15); q(S1 + 0.26, 'notif', -12); q(S1 + 0.28, 'whoosh_up', -18);                     // the Threads post springs up
+  // ---- S1 a runner's Threads post: LOVE (hearts float up), notif, marker strokes cling up a scale, elevation sticker
+  q(S1 + 0.18, 'heart', -11); q(S1 + 0.26, 'notif', -13); q(S1 + 0.28, 'whoosh_up', -18); q(S1 + 0.55, 'twinkle', -19);
   [[S1 + 0.85, 0], [WS(24) - 0.12, 2], [WS(27) - 0.12, 4]].forEach(([x, k]) => { q(x, 'swipe', -18); q(x + 0.02, 'cling' + k, -13); });   // marker strokes
-  q(WS(27) + 0.08, 'pop', -14);                                                      // elevation sticker
-  q(WS(27) - 0.05, 'whistle_up', -17);
-  // ---- S2 tenang / sunyi / Istana / gelap
-  q(S2 - 0.08, 'whoosh', -16); q(WS(31) - 0.1, 'pop', -15); q(WS(31) - 0.08, 'cling1', -14); q(WS(34) - 0.08, 'twinkle', -13);
-  q(WS(41) - 0.1, 'pop', -15); q(WS(41) - 0.06, 'chime2', -13); q(WS(45) - 0.08, 'sparkle_down', -12);
-  // ---- S3 START + the route card (a rising level-up on every stop)
+  q(WS(21) - 0.04, 'footsteps:1.3', -21);                                            // 'endurance': running feet
+  q(WS(27) - 0.05, 'whistle_up', -17); q(WS(27) + 0.08, 'pop', -14);                // hilly ↗ / elevation sticker
+  // ---- S2 tenang (chimes) / sunyi (shh + crickets) / Istana (fanfare) / gelap (lights off + owl)
+  q(S2 - 0.08, 'whoosh', -16);
+  q(WS(31) - 0.1, 'pop', -15); q(WS(31) - 0.04, 'wind_chime', -16);
+  q(WS(34) - 0.1, 'pop', -16); q(WS(34) - 0.04, 'shh', -14); q(WS(34) + 0.25, 'crickets:4.6', -22);
+  q(WS(41) - 0.1, 'pop', -15); q(WS(41) - 0.04, 'fanfare', -15);
+  q(WS(45) - 0.1, 'pop', -16); q(WS(46) - 0.02, 'light_switch', -10); q(WS(46) + 0.12, 'owl', -19);
+  // ---- S3 START + the route card (a rising level-up on every stop), feet along the coast road, km blips, traffic!
   q(S3 - 0.08, 'whoosh_long', -15); q(WS(51) - 0.1, 'stamp_sm', -11); q(WS(51) - 0.06, 'whistle_up', -12);
   STOP.forEach((x, i) => q(x - 0.24, 'part' + (i + 1), -7));
-  q(WS(58) - 0.08, 'cling3', -16);
-  q(WS(70) - 0.12, 'skid', -15); q(WS(70) - 0.1, 'boing', -13); q(WS(74) - 0.05, 'pop_lo', -15);   // jaga traffic!
-  // ---- S4 naik bukit -> landai
-  q(S4 - 0.05, 'whoosh', -16); q(WS(82) - 0.1, 'swipe', -16); q(WS(85) - 0.05, 'whistle_up', -12); q(WS(91) - 0.1, 'chime2', -13);
-  // ---- S5 pagar Istana, laluan pelari
-  q(S5 - 0.05, 'whoosh', -15); q(WS(104) - 0.1, 'pop', -14); q(WS(104) - 0.08, 'cling4', -13);
-  // ---- S6 jangan lari seorang diri: ✕ solo, ✓ kawan, ✓ pacer
-  q(S6 - 0.08, 'whoosh_down', -15); q(WS(119) - 0.12, 'pop_lo', -12); q(WS(119) - 0.1, 'tick', -12);
+  q(WS(56) - 0.05, 'footsteps', -18);                                                // ikut susur jalan
+  Object.entries(KMX).forEach(([k, x]) => { if (k >= 3) q(x - 0.03, 'cling' + (k - 1), -16); });   // dot passes km 3..7: a rising scale (km 1/2 land on the hill level-up + slide whistle)
+  q(WS(70) - 0.12, 'skid', -17); q(WS(70) - 0.08, 'pop', -15);                       // Jaga traffic! sticker
+  q(WS(74) - 0.75, 'car_by', -14); q(WS(74) - 0.02, 'horn', -15);                    // 🚗💨 drives past: beep beep
+  // ---- S4 endurance (heart pounding), naik bukit (slide up), landai (slide down)
+  q(S4 - 0.05, 'whoosh', -16); q(WS(82) - 0.1, 'swipe', -16); q(WS(82) - 0.02, 'heartbeat', -13); q(WS(82) + 0.5, 'heartbeat', -14);
+  q(WS(85) - 0.05, 'whistle_up', -12); q(WS(91) - 0.12, 'whistle_down', -11);
+  // ---- S5 teruskan larian (feet), pagar Istana (fanfare), laluan pelari
+  q(S5 - 0.05, 'whoosh', -15); q(WS(93) - 0.05, 'footsteps', -18); q(WS(99) - 0.04, 'fanfare', -16);
+  q(WS(104) - 0.1, 'pop', -14); q(WS(104) - 0.08, 'ding', -14); q(WS(108) - 0.35, 'whoosh_up', -19);
+  // ---- S6 sunyi dan gelap (crickets, click) — jangan lari seorang diri (dun dun DUNNN) — ✓ kawan, ✓ pacer (coach whistle)
+  q(S6 - 0.08, 'whoosh_down', -15); q(WS(113) - 0.05, 'crickets:2.4', -22); q(WS(115) - 0.02, 'light_switch', -11);
+  q(WS(119) - 0.12, 'pop_lo', -13); q(WS(120) - 0.25, 'dun_dun', -12);
   q(WS(123) - 0.06, 'cling2', -12); q(WS(126) - 0.1, 'boing', -14); q(WS(126) - 0.06, 'twinkle', -15);
-  q(WS(131) - 0.15, 'pop', -13); q(WS(131) - 0.02, 'cling5', -12);
-  // ---- S7 YEAY!! dah sampai: Laman Mahkota, Royal Crown Arch
-  q(WS(133) - 0.08, 'tada', -7); q(WS(133) - 0.06, 'clap2', -14); q(WS(133), 'sparkle_up', -12);
-  q(WS(135) - 0.08, 'whoosh', -16); q(WS(140) - 0.08, 'impact_soft', -14);
-  q(WS(147) - 0.12, 'harp_gliss', -11); q(WS(148) - 0.02, 'twinkle', -12); q(WS(150) - 0.08, 'chime2', -14); q(WS(150), 'wind_chime', -15);
-  // ---- S8 cukupkan 8 km, patah balik, SETTLED!
-  q(S8 - 0.05, 'swipe', -15); q(WS(157) - 0.1, 'counter', -16); q(WS(159) + 0.15, 'ding', -12); q(WS(159) + 0.2, 'cling6', -14);
-  q(WS(160) - 0.12, 'whoosh', -15); q(WS(160) - 0.08, 'boing', -15);
+  q(WS(131) - 0.15, 'pop', -13); q(WS(131) - 0.02, 'cling5', -13); q(WS(132) + 0.06, 'coach_whistle', -15);
+  // ---- S7 YEAY!! dah sampai (cheers): Laman Mahkota Istana Bukit Serene (fanfare), Royal Crown Arch (snap!)
+  q(WS(133) - 0.08, 'tada', -7); q(WS(133) - 0.06, 'clap2', -14); q(WS(133), 'sparkle_up', -12); q(WS(133) + 0.12, 'applause', -18);
+  q(WS(135) - 0.08, 'whoosh', -16); q(WS(140) - 0.08, 'impact_soft', -15); q(WS(140) - 0.04, 'fanfare', -14);
+  q(WS(147) - 0.12, 'harp_gliss', -11); q(WS(148) - 0.02, 'twinkle', -12); q(WS(149) + 0.12, 'shutter', -12);
+  q(WS(150) - 0.08, 'chime2', -14); q(WS(150), 'wind_chime', -16);
+  // ---- S8 drum roll into 8 km, patah balik (rewind), km blips home, SETTLED!
+  q(S8 - 0.05, 'swipe', -15);
+  q(WS(157) - 0.05, 'drumroll:' + (WS(159) + 0.2 - (WS(157) - 0.05)).toFixed(2), -14); q(WS(159) + 0.15, 'ding', -13);
+  q(WS(160) - 0.06, 'rewind', -13);
   q(WS(168) - 0.06, 'stamp', -9); q(WS(168) - 0.02, 'tada', -8); q(WS(170) - 0.02, 'clap2', -14); q(WS(170), 'sparkle_up', -12);
-  // ---- S9 CTA: Route Kucing (meow) vs Route Crown, comment, happy outro tune
-  q(S9 - 0.1, 'whoosh_long', -15); q(WS(173) - 0.1, 'pop', -14); q(WS(178) - 0.05, 'cling1', -15);
+  // ---- S9 CTA: mana best? (tick-tock), Route Kucing (meow) vs Route Crown, comment, happy outro tune
+  q(S9 - 0.1, 'whoosh_long', -15); q(WS(173) - 0.1, 'pop', -14); q(WS(178) - 0.05, 'tick_tock:1.0', -15);
   q(WS(181) - 0.1, 'meow', -14); q(WS(184) - 0.1, 'cling5', -12); q(WS(184) - 0.05, 'twinkle', -14);
   q(WS(185) - 0.12, 'notif', -12); q(WS(188) + 0.1, 'pop', -12); q(WS(188) + 0.13, 'clap2', -16); q(WS(188) + 0.2, 'jingle_end', -9); q(D.endStart - 0.05, 'applause', -22);
   window.CUES = C;

@@ -843,13 +843,204 @@ LIB.update({'sparkle_up': sparkle_up, 'sparkle_down': sparkle_down, 'tada': tada
 LIB.update({f'cling{k}': (lambda k=k: cling(k)) for k in range(7)})
 
 
+
+# ---------------------------------------------------------------- video 10: 'make it entertaining' (all synthesised)
+def _lp(x, f, o=2):
+    return signal.sosfilt(signal.butter(o, f, 'low', fs=SR, output='sos'), x)
+
+
+def _bp(x, a, b, o=2):
+    return signal.sosfilt(signal.butter(o, [a, b], 'band', fs=SR, output='sos'), x)
+
+
+def crickets(d=4.0):
+    """night crickets: two insects (L/R) chirping in pulse trains, soft fade in/out"""
+    out = np.zeros((int(d * SR), 2))
+    for pan, f0, per, off in ((-0.6, 4650, 0.62, 0.0), (0.55, 4980, 0.71, 0.27)):
+        tm = off
+        while tm < d - 0.2:
+            for k in range(3):
+                tt = t_axis(0.032)
+                x = np.sin(2 * np.pi * f0 * tt) * np.sin(np.pi * tt / 0.032) ** 2
+                o = int((tm + k * 0.045) * SR)
+                out[o:o + len(x)] += stereo(x, pan)[: len(out) - o]
+            tm += per * _SEED.uniform(0.9, 1.1)
+    tt = t_axis(d)
+    out *= (np.minimum(1, tt / 0.6) * np.minimum(1, (d - tt) / 0.8))[:, None]
+    return reverb(norm(out) * 0.5, decay=1.0, mix=0.3, bright=9000)
+
+
+def owl():
+    """'hoo ... hoo-hoo' (night owl)"""
+    out = np.zeros(int(1.7 * SR))
+    for st, d, f in ((0.0, 0.42, 405), (0.62, 0.2, 395), (0.86, 0.5, 380)):
+        tt = t_axis(d)
+        fr = f * (1.03 - 0.06 * tt / d) * (1 + 0.012 * np.sin(2 * np.pi * 6 * tt))
+        x = np.sin(2 * np.pi * np.cumsum(fr) / SR) + 0.25 * np.sin(2 * np.pi * 2 * np.cumsum(fr) / SR)
+        x += 0.08 * _lp(_SEED.standard_normal(len(tt)), 1200)
+        x *= np.sin(np.pi * tt / d) ** 0.8
+        o = int(st * SR); out[o:o + len(x)] += x
+    return reverb(stereo(norm(out) * 0.6, 0.35), decay=1.6, mix=0.35, bright=3000)
+
+
+def car_by(d=1.5):
+    """car passing by: engine + tyres with doppler, panned right -> left"""
+    tt = t_axis(d); u = tt / d
+    dop = 1.1 - 0.2 / (1 + np.exp(-(u - 0.5) * 14))
+    eng = signal.sawtooth(2 * np.pi * np.cumsum(88 * dop) / SR) + 0.5 * signal.sawtooth(2 * np.pi * np.cumsum(176 * dop) / SR)
+    eng = _lp(eng, 900)
+    tyre = _bp(_SEED.standard_normal(len(tt)), 300, 2400)
+    env = 1 / (1 + ((u - 0.5) / 0.16) ** 2)
+    x = (norm(eng) * 0.7 + norm(tyre) * 0.5) * env
+    return reverb(stereo(norm(x) * 0.7, np.linspace(0.85, -0.85, len(tt))), decay=0.5, mix=0.1)
+
+
+def horn():
+    """two short car-horn beeps"""
+    out = np.zeros(int(0.5 * SR))
+    for st in (0.0, 0.2):
+        tt = t_axis(0.14)
+        x = sum(signal.square(2 * np.pi * f * tt, 0.5) for f in (415.3, 523.25))
+        x = _lp(x, 2200) * np.minimum(1, tt / 0.005) * np.minimum(1, (0.14 - tt) / 0.015)
+        o = int(st * SR); out[o:o + len(x)] += x
+    return reverb(stereo(norm(out) * 0.6, -0.2), decay=0.4, mix=0.12)
+
+
+def _brass(f, d, amp=1.0):
+    tt = t_axis(d)
+    x = signal.sawtooth(2 * np.pi * f * tt * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt)))
+    b = np.minimum(1, tt / 0.07) * (0.75 + 0.25 * np.exp(-tt * 3))   # brassy attack: dark -> bright crossfade (no filter clicks)
+    y = _lp(x, 800) * (1 - b) + _lp(x, 3200) * b * 0.8
+    return y * np.minimum(1, tt / 0.02) * np.minimum(1, (d - tt) / 0.06) * amp
+
+
+def fanfare():
+    """short royal trumpet fanfare: ta-ta-taaa (G4 G4 C5) + major chord"""
+    out = np.zeros(int(1.5 * SR))
+    for st, f, d in ((0.0, 392.0, 0.11), (0.14, 392.0, 0.11), (0.28, 523.25, 0.5)):
+        x = _brass(f, d); o = int(st * SR); out[o:o + len(x)] += x
+    for f in (523.25, 659.25, 783.99):
+        x = _brass(f, 0.75, 0.55); o = int(0.72 * SR); out[o:o + len(x)] += x[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.7), decay=1.4, mix=0.3)
+
+
+def dun_dun():
+    """dramatic sting 'dun dun DUNNN' (low brass + timpani)"""
+    out = np.zeros(int(2.0 * SR))
+    for st, fs, d, a in ((0.0, (146.83,), 0.18, 0.7), (0.24, (146.83,), 0.18, 0.7), (0.5, (116.54, 146.83, 174.61), 1.3, 1.0)):
+        for f in fs:
+            x = _brass(f, d, a); o = int(st * SR); out[o:o + len(x)] += x[: len(out) - o]
+        tt = t_axis(0.6)
+        tim = np.sin(2 * np.pi * 70 * tt * (1 - 0.15 * tt)) * np.exp(-tt * 6) * a
+        o = int(st * SR); out[o:o + len(tim)] += 1.4 * tim[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.8), decay=1.6, mix=0.28, bright=4000)
+
+
+def drumroll(d=1.4):
+    """snare roll building up, cymbal crash at the end"""
+    out = np.zeros(int((d + 1.6) * SR))
+    n = int(d * 30)
+    for k in range(n):
+        tt = t_axis(0.06)
+        x = _bp(_SEED.standard_normal(len(tt)), 1500, 7000) * np.exp(-tt * 70) + 0.4 * np.sin(2 * np.pi * 190 * tt) * np.exp(-tt * 50)
+        o = int(k / 30 * SR); out[o:o + len(x)] += x * (0.25 + 0.75 * (k / n) ** 1.5) * (0.8 + 0.2 * _SEED.uniform())
+    tt = t_axis(1.6)
+    crash = signal.sosfilt(signal.butter(2, 3500, 'high', fs=SR, output='sos'), _SEED.standard_normal(len(tt))) * np.exp(-tt * 2.6)
+    o = int(d * SR); out[o:o + len(crash)] += 1.3 * crash
+    return reverb(stereo(norm(out) * 0.75), decay=1.0, mix=0.15)
+
+
+def footsteps(d=1.6, rate=2.9):
+    """light running footsteps (trainers on tarmac), L/R"""
+    out = np.zeros((int(d * SR), 2))
+    for k in range(int(d * rate)):
+        tt = t_axis(0.09)
+        x = np.sin(2 * np.pi * 85 * tt) * np.exp(-tt * 55) + 0.5 * _bp(_SEED.standard_normal(len(tt)), 900, 5000) * np.exp(-tt * 80)
+        o = int((k / rate + _SEED.uniform(0, 0.01)) * SR)
+        out[o:o + len(x)] += stereo(x * (0.8 + 0.2 * _SEED.uniform()), 0.25 if k % 2 else -0.25)[: len(out) - o]
+    return reverb(norm(out) * 0.6, decay=0.4, mix=0.12)
+
+
+def whistle_down():
+    """slide-whistle down (wheee, downhill)"""
+    d = 0.5
+    tt = t_axis(d)
+    f = 2300 - 1650 * (tt / d) ** 0.8
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 0.6
+    x = _bp(x + 0.06 * _SEED.standard_normal(len(tt)) * np.sin(np.pi * tt / d), 450, 6000)
+    return reverb(stereo(norm(x) * 0.55), decay=0.6, mix=0.15)
+
+
+def rewind(d=0.9):
+    """tape rewind 'wiki-wiki' squeal (going back)"""
+    tt = t_axis(d)
+    ph = (tt * 11) % 1
+    f = 2600 - 1700 * ph + 500 * tt / d
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(np.pi * ph)) + 0.15 * _bp(_SEED.standard_normal(len(tt)), 2000, 8000)
+    x *= np.minimum(1, tt / 0.03) * np.minimum(1, (d - tt) / 0.08)
+    return reverb(stereo(norm(x) * 0.5, np.linspace(0.5, -0.5, len(tt))), decay=0.4, mix=0.12)
+
+
+def coach_whistle():
+    """coach's pea whistle 'pheeet' (pacer!)"""
+    d = 0.55
+    tt = t_axis(d)
+    f = 2850 * (1 + 0.035 * np.sin(2 * np.pi * 42 * tt))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.75 + 0.25 * np.sin(2 * np.pi * 42 * tt)) + 0.12 * _bp(_SEED.standard_normal(len(tt)), 2000, 6000)
+    x *= np.minimum(1, tt / 0.015) * np.minimum(1, (d - tt) / 0.04)
+    return reverb(stereo(norm(x) * 0.5), decay=0.7, mix=0.2)
+
+
+def heart():
+    """cute 'bloop-bloop' (love) + a sparkle"""
+    out = np.zeros(int(1.0 * SR))
+    for st, f0, f1 in ((0.0, 520, 880), (0.13, 700, 1180)):
+        tt = t_axis(0.12)
+        x = np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * tt / 0.12) / SR) * np.sin(np.pi * tt / 0.12)
+        o = int(st * SR); out[o:o + len(x)] += x
+    sp = _kal(2637.0, 0.7, 0.35, 6); o = int(0.26 * SR); out[o:o + len(sp)] += sp[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.6), decay=0.9, mix=0.25)
+
+
+def light_switch():
+    """click (lights off)"""
+    tt = t_axis(0.12)
+    x = _bp(_SEED.standard_normal(len(tt)), 1500, 7000) * np.exp(-tt * 300) + 0.6 * np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 60)
+    return reverb(stereo(norm(x) * 0.7), decay=0.3, mix=0.1)
+
+
+def shh(d=0.7):
+    """'shhh' (quiet)"""
+    tt = t_axis(d)
+    x = _bp(_SEED.standard_normal(len(tt)), 2200, 6500) * np.sin(np.pi * np.minimum(1, tt / d)) ** 0.7
+    return reverb(stereo(norm(x) * 0.45), decay=0.5, mix=0.15)
+
+
+def tick_tock(d=1.6):
+    """clock tick-tock (thinking...)"""
+    out = np.zeros(int(d * SR))
+    for k in range(int(d / 0.25)):
+        tt = t_axis(0.05)
+        f = 2400 if k % 2 == 0 else 1800
+        x = (np.sin(2 * np.pi * f * tt) + 0.5 * _bp(_SEED.standard_normal(len(tt)), 1500, 6000)) * np.exp(-tt * 120)
+        o = int(k * 0.25 * SR); out[o:o + len(x)] += x
+    return reverb(stereo(norm(out) * 0.55), decay=0.5, mix=0.15)
+
+
+LIB.update({'crickets': crickets, 'crickets_long': lambda: crickets(6.0), 'owl': owl, 'car_by': car_by, 'horn': horn,
+            'fanfare': fanfare, 'dun_dun': dun_dun, 'drumroll': drumroll, 'footsteps': footsteps, 'whistle_down': whistle_down,
+            'rewind': rewind, 'coach_whistle': coach_whistle, 'heart': heart, 'light_switch': light_switch, 'shh': shh,
+            'tick_tock': tick_tock})
+
+
 def render_cues(cues, total):
     """cues: list of (time, name, gain_db). Returns stereo mix."""
     out = np.zeros((int((total + 3) * SR), 2))
     cache = {}
     for tm, name, gdb in cues:
-        if name not in cache:
-            cache[name] = LIB[name]()
+        if name not in cache:   # 'name:arg' passes a length (e.g. 'drumroll:1.08' = crash lands 1.08 s after the cue)
+            base, _, arg = name.partition(':')
+            cache[name] = LIB[base](float(arg)) if arg else LIB[base]()
         x = cache[name] * (10 ** (gdb / 20))
         s = int(tm * SR)
         if s < 0:

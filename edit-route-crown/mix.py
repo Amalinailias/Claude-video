@@ -34,6 +34,11 @@ def save(f, x):
 # optional AI noise removal on each source voice (RNNoise model, e.g. bd.rnnn) before cutting
 def _voice(n):
     v = os.path.join(work, f'v{n}.wav')
+    if os.environ.get('DFN_MODEL'):                     # video 10: DeepFilterNet3 (cleaner than RNNoise, reduces room echo); cached
+        d = os.path.join(work, f'v{n}_dfn.wav')
+        if not os.path.exists(d) or os.path.getmtime(d) < os.path.getmtime(v):
+            subprocess.run([os.environ['DFN_PY'], os.path.join(HERE, 'tools', 'dfn_enhance.py'), v, d, os.environ['DFN_MODEL']], check=True)
+        return load(d)
     if os.environ.get('DENOISE_MODEL'):
         d = os.path.join(work, f'v{n}_denoised.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-af', f"highpass=f=80,arnndn=m={os.environ['DENOISE_MODEL']}", d], check=True)
@@ -46,6 +51,10 @@ def stretch(x, sp, pitch=1.0):
     """speed up without changing pitch (ffmpeg rubberband, speech-friendly settings); optional pitch shift, formants kept"""
     a_, b_ = os.path.join(work, '_st_in.wav'), os.path.join(work, '_st_out.wav')
     save(a_, x)
+    if os.environ.get('STRETCH') == 'atempo' and pitch == 1.0:   # WSOLA: cleaner on speech than rubberband at ~1.15x (video 10 test)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', f'atempo={sp}', '-ar', str(SR), '-ac', '1', b_], check=True)
+        y = load(b_)
+        return y[: int(round(len(x) / sp))] if len(y) > len(x) / sp else y
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a_, '-af', f'rubberband=tempo={sp}:pitch={pitch}:transients=crisp:detector=compound:phase=laminar:window=standard:pitchq=quality:formant=preserved',
                     '-ar', str(SR), '-ac', '1', b_], check=True)
     y = load(b_)
@@ -79,7 +88,15 @@ chain = ('highpass=f=85,afftdn=nr=8:nf=-38:tn=1,'
          'acompressor=threshold=-21dB:ratio=3:attack=6:release=120:makeup=2,'
          'equalizer=f=220:t=q:w=1.2:g=-1.5,equalizer=f=3200:t=q:w=1.0:g=2,equalizer=f=9000:t=q:w=1.5:g=1,'
          'loudnorm=I=-17:TP=-3:LRA=9')
-if os.environ.get('VOICE_CLEAN'):                   # video 9: cleaner + louder voice (client: 'voice clean, make it louder')
+if os.environ.get('VOICE_CLEAN') == '2':            # video 10 ('clean kan my voice'): DeepFilterNet did the denoise -> no afftdn
+    chain = ('highpass=f=85,adeclick=w=55:o=75,'      # (spectral denoise on top only adds 'musical' artefacts); de-click mouth noise,
+             'agate=threshold=0.008:ratio=2:range=0.25:attack=6:release=220,'      # soft expander keeps the pauses quiet
+             'deesser=i=0.4:m=0.5:f=0.5,'
+             'equalizer=f=320:t=q:w=1.1:g=-2.5,equalizer=f=140:t=q:w=1.0:g=-1,'   # less boxy room / mud
+             'acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=3,'
+             'equalizer=f=3200:t=q:w=1.0:g=2.5,equalizer=f=10000:t=q:w=1.4:g=2,'   # presence + air
+             f"loudnorm=I={os.environ.get('VOICE_LUFS', '-14')}:TP=-1.5:LRA=7")
+elif os.environ.get('VOICE_CLEAN'):                 # video 9: cleaner + louder voice (client: 'voice clean, make it louder')
     chain = ('highpass=f=90,lowpass=f=12500,afftdn=nr=14:nf=-50:tn=1,'
              'agate=threshold=0.012:ratio=2.5:range=0.2:attack=8:release=250,'
              'deesser=i=0.35:m=0.5:f=0.5,'

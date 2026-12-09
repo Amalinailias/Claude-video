@@ -24,6 +24,6 @@
       s.classList.toggle('on', on);
       s.style.opacity = on ? '1' : '0.72';
       const pk = bell(P(t, w.s - 0.03, 0.28));
-      s.style.transform = `scale(${(1 + 0.09 * pk).toFixed(4)}) translateY(${(-6 * pk).toFixed(2)}px)`;
+      s.style.transform = `scale(${(1 + 0.05 * pk).toFixed(4)}) translateY(${(-6 * pk).toFixed(2)}px)`;
     });
   }

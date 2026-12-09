@@ -126,7 +126,7 @@
       <path id="rt_o" d="${rpath}" class="rline" stroke="#0A1230" stroke-width="17"/>
       <path id="rt_y" d="${rpath}" class="rline" stroke="#FFE600" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,230,0,.75))"/>
     </svg>
-    ${MK.map(([k, p]) => `<div class="kmk" style="left:${p[0]}px;top:${p[1]}px">${k}</div>`).join('')}
+    ${MK.map(([k, p]) => `<div class="kmk" id="km${k}" style="left:${p[0]}px;top:${p[1]}px">${k}</div>`).join('')}
     <div class="mflag" id="mS"><div class="mfp">🏁 START</div><div class="mfs"></div></div>
     <div class="plab" id="mT"><span class="emo">🍜</span>Tepian Tebrau</div>
     <div class="plab" id="mB"><span class="emo">⛰️</span>naik bukit</div>
@@ -146,6 +146,10 @@
   const KF = [[0, 0], [WS(56) - 0.1, 0], [WS(67), IX.corner], [WS(85) - 0.2, IX['1']], [WS(91), IX['2']], [WS(97), midI(IX['6'], IX['3'])], [WS(104), IX['3'] + 20], [WS(108), RN]];
   const progAt = t => { for (let i = 1; i < KF.length; i++) if (t < KF[i][0]) return lerp(KF[i - 1][1], KF[i][1], E.inOut(P(t, KF[i - 1][0], KF[i][0] - KF[i - 1][0]))); return RN; };
   const UT0 = S8 + 2.15, UT1 = WS(168) - 0.1;             // U-turn: the dot runs home
+  const KMX = {};                                          // time the dot passes each km marker (SFX blip + marker pops)
+  for (let k = 1; k <= 7; k++)
+    for (let x = k <= 4 ? S3 : UT0; x < (k <= 4 ? S6 : UT1 + 0.2); x += 1 / 240)
+      if (k <= 4 ? progAt(x) >= IX[k] : RN * (1 - E.inOut(P(x, UT0, UT1 - UT0))) <= IX[k]) { KMX[k] = x; break; }
   function renderMap(t) {
     const m = $('lm');
     const sc = (t >= S3 - 0.02 && t < S6) ? 1 : (t >= S8 + 2.1 - 0.02 && t < WS(168) - 0.06) ? 2 : 0;
@@ -158,6 +162,11 @@
     const d = ptAtI(sc === 2 ? RN * (1 - back) : f);
     const dt = $('mD'); dt.style.left = d[0].toFixed(1) + 'px'; dt.style.top = d[1].toFixed(1) + 'px';
     dt.style.transform = `scale(${(1 + 0.12 * Math.sin(t * 8)).toFixed(3)})`;
+    MK.forEach(([k]) => {                                  // set every frame (out-of-order render workers)
+      const el = $('km' + k), x = KMX[k], mine = sc === 1 ? +k <= 4 : +k >= 5;
+      el.classList.toggle('on', x !== undefined && (sc === 2 && +k <= 4 || mine && t >= x - 0.02));
+      el.style.transform = `scale(${(1 + (mine && x !== undefined ? 0.55 * bell(P(t, x - 0.04, 0.42)) : 0)).toFixed(3)})`;
+    });
     if (pop($('mS'), t, sc === 2 ? -1 : WS(51) - 0.1, { from: 0.2, d: 0.4 })) placeAt('mS', CR.start[0], CR.start[1], 0.5, 1, 0, -10);
     const ct = ptAtI(IX.corner);
     if (pop($('mT'), t, sc === 2 ? 1e9 : WS(64) - 0.1, { from: 0.3, d: 0.4 })) placeAt('mT', ct[0], ct[1], 1, 0.5, -40, -6);
@@ -193,6 +202,7 @@
     <div id="thr_s" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,10,28,.42);opacity:0"></div>
     <!-- S1: a runner's public Threads post (photo + username blurred) = runners love this route; marker highlights follow her words -->
     <div class="stk dark" id="thr_l" style="left:0;top:${THR_Y - 92}px"><i style="font:italic 400 46px/1 'ISerif'">runners JB pun</i><b style="color:var(--lime)">LOVE</b>route ni<span class="emo">💛</span></div>
+    ${[0, 1, 2, 3, 4].map(i => `<div class="hrt" id="hr${i}">${i % 2 ? '💛' : '🤍'}</div>`).join('')}
     <div id="thr" style="position:absolute;left:${(1080 - THR_W) / 2}px;top:${THR_Y}px;width:${THR_W}px;height:${THR_H}px;border-radius:30px;overflow:hidden;background:#fff;isolation:isolate;box-shadow:0 0 0 3px var(--navy),0 24px 54px rgba(0,0,0,.5);transform-origin:50% 70%">
       <img src="assets/thread.png" style="position:absolute;left:0;top:0;width:${THR_W}px;height:${THR_H}px">
       ${THL.map((b, i) => `<i class="thl" id="thl${i + 1}" style="left:${(b[0] * THS).toFixed(1)}px;top:${(b[1] * THS).toFixed(1)}px;width:${((b[2] - b[0]) * THS).toFixed(1)}px;height:${(50 * THS).toFixed(1)}px"></i>`).join('')}
@@ -215,6 +225,7 @@
       </div>
     </div>
     <div class="stk coral" id="trf" style="left:60px;top:470px;font-size:40px"><span class="emo">⚠️</span>Jaga <i style="font-size:46px;color:#fff">traffic!</i><span class="emo">🚗</span></div>
+    <div id="car" style="position:absolute;left:0;top:1488px;white-space:nowrap;line-height:1"><span class="emo" style="font-size:104px">🚗</span><span class="emo" style="font-size:66px;margin-left:-6px">💨</span></div>
     <div class="gl" id="elv" style="top:1478px;padding:16px 26px 12px">
       <div style="display:flex;align-items:center;gap:12px"><span class="emo" style="font-size:34px">⛰️</span><span style="font:700 30px/1 'PJS'">Elevation</span>
         <span style="margin-left:auto;font:800 28px/1 'PJS'">↗ <span style="color:var(--lime)">57 m</span> &nbsp;↘ 58 m &nbsp;<span style="color:rgba(255,255,255,.7);font-weight:700">max 37 m</span></span></div>
@@ -300,6 +311,12 @@
     const oT = S2 + 0.45;                            // the post stays a beat into S2 (the S2 chips start at 'tenang')
     show($('thr_s'), E.outCubic(P(t, S1 + 0.1, 0.35)) * (1 - E.inOut(P(t, P1 - 0.15, 0.5))));   // soft scrim during the pause
     pop($('thr_l'), t, S1 + 0.2, { from: 0.4, d: 0.4, rot: -6, tout: oT, dout: 0.12, base: 'rotate(-2deg)' });
+    const L = $('thr_l'), hx = L.offsetLeft + L.offsetWidth - 58, hy = L.offsetTop - 6;
+    [0, 1, 2, 3, 4].forEach(i => {                         // little hearts float up from the 💛 (every frame: render workers)
+      const h = $('hr' + i), u = P(t, S1 + 0.42 + 0.26 * i, 1.35);
+      if (show(h, u > 0 && u < 1 ? clamp(u * 6) * (1 - E.inCubic(clamp((u - 0.55) / 0.45))) : 0))
+        h.style.transform = `translate(${(hx + [0, 26, -22, 14, -8][i] + 18 * Math.sin(u * 7 + i * 1.7)).toFixed(1)}px, ${(hy - 230 * E.outCubic(u)).toFixed(1)}px) scale(${(0.55 + 0.45 * E.outBack(clamp(u * 3))).toFixed(3)}) rotate(${(12 * Math.sin(u * 9 + i)).toFixed(1)}deg)`;
+    });
     const th = $('thr'), tha = E.outBack(P(t, S1 + 0.28, 0.55)), thb = E.inCubic(P(t, oT, 0.14));
     if (show(th, clamp(P(t, S1 + 0.28, 0.14)) * (1 - thb)))
       th.style.transform = `translateY(${((1 - tha) * 260 + thb * 40).toFixed(1)}px) rotate(${(-1.2 - 5 * (1 - tha)).toFixed(2)}deg) scale(${(0.9 + 0.1 * tha - 0.04 * thb).toFixed(4)})`;
@@ -322,6 +339,8 @@
       });
       rc.style.transform += ` scale(${(1 + 0.025 * STOP.slice(1).reduce((a, x) => a + bell(P(t, x - 0.1, 0.4)), 0)).toFixed(4)})`;
     }
+    const car = $('car'), cu = P(t, WS(74) - 0.75, 1.5);   // 🚗💨 drives across under the map with the car_by SFX
+    if (show(car, cu > 0 && cu < 1 ? 1 : 0)) car.style.transform = `translate(${(1100 - 1500 * cu).toFixed(1)}px, ${(-5 * Math.abs(Math.sin(t * 26))).toFixed(1)}px) rotate(${(-2 * Math.abs(Math.sin(t * 13))).toFixed(1)}deg)`;
     const tf = $('trf');
     if (pop(tf, t, WS(70) - 0.1, { from: 0.3, d: 0.4, rot: 10, tout: S4 - 0.12, dout: 0.12 })) tf.style.transform += ` rotate(${(3 * Math.sin(t * 16) * Math.exp(-Math.max(0, t - WS(70)) * 2)).toFixed(2)}deg)`;
     // S4 elevation: the dot follows the runner on the map (out leg 0-37 min of her 76-min profile)
