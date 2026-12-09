@@ -11,8 +11,10 @@
   q(R0 - 0.42, 'shock_big', -1); q(R0, 'impact', -9); q(R0 + 0.02, 'glitch', -16);            // REVEAL: Route CROWN!
   q(WS(13) - 0.04, 'boom', -6); q(WS(13) - 0.02, 'clap2', -14); q(WS(13) + 0.08, 'harp_gliss', -13); q(WS(13) + 0.3, 'tada', -9);   // the crown drops on: ta-da!
   q(S1 - 0.18, 'whoosh_long', -14);
-  // ---- S1 endurance / 8 km / hilly: the chips cling up a scale
-  [[WS(21), 0], [WS(24), 2], [WS(27), 4]].forEach(([x, k]) => { q(x - 0.1, 'pop', -15); q(x - 0.08, 'cling' + k, -13); });
+  // ---- S1 a runner's Threads post: notif, marker strokes cling up a scale, elevation sticker
+  q(S1 + 0.18, 'twinkle', -15); q(S1 + 0.26, 'notif', -12); q(S1 + 0.28, 'whoosh_up', -18);                     // the Threads post springs up
+  [[S1 + 0.85, 0], [WS(24) - 0.12, 2], [WS(27) - 0.12, 4]].forEach(([x, k]) => { q(x, 'swipe', -18); q(x + 0.02, 'cling' + k, -13); });   // marker strokes
+  q(WS(27) + 0.08, 'pop', -14);                                                      // elevation sticker
   q(WS(27) - 0.05, 'whistle_up', -17);
   // ---- S2 tenang / sunyi / Istana / gelap
   q(S2 - 0.08, 'whoosh', -16); q(WS(31) - 0.1, 'pop', -15); q(WS(31) - 0.08, 'cling1', -14); q(WS(34) - 0.08, 'twinkle', -13);
@@ -51,7 +53,7 @@
     renderCaps(t);
     const cap = $('cap');
     cap.classList.toggle('map', (t >= S3 && t < S6) || (t >= S8 + 2.1 && t < WS(168) - 0.06));   // map scenes: captions below the map
-    if (t < HF || (t >= R0 - 0.02 && t < S1)) cap.style.display = 'none';      // the big statement / reveal title say it
+    if (t < HF || (t >= R0 - 0.02 && t < P1 - 0.05)) cap.style.display = 'none';   // the big statement / reveal title say it; no caption in the 2 s pause
   };
   window.READY = document.fonts.ready.then(() => true);
 })();

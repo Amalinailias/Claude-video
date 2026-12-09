@@ -29,6 +29,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
    recipe); if it is already smaller (night footage: video 9 was 41 MB), send the CRF-17 file as is.
    When only the look changes, send a short sample clip instead of a full re-render.
 4. Keep moments the client asks to keep (e.g. pulling the camera closer on "Yang pertama").
+5. **Overlay frames render out of order on 4 Playwright workers**, so every element outside a section's container must get its
+   style set on every frame (reset it when the section is off). Video 10's bottom caption gradient kept a different leftover
+   opacity in each worker and the whole video "blinked" (she asked "why the video blinks, not stable the color"). Before a full
+   render, render ~60 random times forward on 4 workers and reversed on 1 worker and compare the PNGs.
 
 ## Style
 - Fonts: Plus Jakarta Sans + Instrument Serif (the AIA-rider video look). No pixel/game fonts.
@@ -55,6 +59,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - Pacing: if a video feels slow, speed everything after the hook to ~1.2x (`SPEED_AFTER_HOOK` in `edl.py`; voice via
   rubberband, pitch preserved). Re-transcribe the **sped-up** voice (medium model too): fast phrases can blur
   ("satu tasik" → "satas" at 1.18x). Keep such a phrase at 1.0x with a per-segment `{'speed': 1.0}` in the EDL.
+- **Social proof** (Video 10): she likes a runner's public Threads post shown in a **2 s pause right after the hook title**
+  (`{'gap': 2.0}` on the next EDL segment; arch held still under a soft scrim), the real screenshot as a card with marker
+  highlights synced to her words. **Hide the poster's name and photo** (blurred) unless they agree to be shown.
 - Kinetic text: write English words in English (e.g. **"ACCIDENT!"**, not "AKSIDEN"), including in the captions.
 - **Typography: "elegant but fun"**: moderate sizes, never "besar gedabak" (hook titles ~110–156 px at 1080 wide, not 200+), Instrument Serif italic mixed with bold Plus Jakarta Sans,
   thin outlines and soft shadows instead of thick black strokes; emoji/sticker pills for the fun part.

@@ -4,7 +4,7 @@ SPEED_AFTER_HOOK = 1.15
 HOOK_SEGS = 1
 EDL = [
  (1, 0.00, 5.80, 1.0, "Korang runner baru dekat JB? Meh I spill another JB famous route. Route Crown.", {}),
- (1, 6.18, 18.88, 1.0, "Route ni sesuai untuk yang nak buat endurance ... area dia sedikit gelap.", {}),
+ (1, 6.18, 18.88, 1.0, "Route ni sesuai untuk yang nak buat endurance ... area dia sedikit gelap.", {"gap": 2.0}),   # 2 s pause after 'Route CROWN!' for the Threads post (client)
  (1, 19.14, 29.62, 1.0, "So, you guys boleh start daripada Dataran Merdeka JB ... berjaga-jaga tau dengan traffic.", {}),
  (1, 30.08, 35.78, 1.0, "And masa ni jugalah korang akan rasa endurance dia masa naik bukit sebelum pergi ke kawasan landai.", {}),
  (1, 36.02, 43.38, 1.0, "So, teruskan larian ... ikut laluan pelari yang dah disediakan.", {}),

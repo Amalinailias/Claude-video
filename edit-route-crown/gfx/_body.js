@@ -22,7 +22,10 @@
   // ---------------------------------------------------------------- B-roll (her clips, all at normal speed; rate 0 = still frame)
   const H2 = R0 - 1.3;                             // IMG_6301 turns from her selfie to the arch: arch is settled at src 1.3 = the reveal
   br(0, H2, 'IMG_6295', 0.0, 1.0);                 // HOOK: her smiling running selfie (natural tilt, not zoomed in) — text behind her
-  br(H2, WS(21) - 0.06, 'IMG_6301', 0.0, 1.0);     // 'another JB famous route' -> pans to the Royal Crown Arch on 'Route Crown'
+  const P1 = D.segments[1].out_in, PZ = S1 - H2;   // 2 s pause after 'Route CROWN!' (client): the arch holds still under the Threads post
+  br(H2, S1, 'IMG_6301', 0.0, 1.0);                // 'another JB famous route' -> pans to the Royal Crown Arch on 'Route Crown'
+  br(S1, P1, 'IMG_6301', PZ, 0);
+  br(P1, WS(21) - 0.06, 'IMG_6301', PZ, 1.0);      // ...and plays on when she speaks again
   br(WS(21) - 0.06, S2, 'IMG_6294', 0.3, 1.0);     // endurance, 8 km, hilly: the uphill road with the arrow
   br(S2, S2 + 5.2, 'IMG_6304', 5.2, 1.0);          // tenang, sunyi, dekat kawasan Istana, gelap: empty dark road by the fence
   br(S2 + 5.2, S3, 'IMG_6305', 0.0, 1.0);
@@ -71,7 +74,7 @@
   function renderHook(t) {
     const on = t < S1 + 0.3;
     $('hk1').style.display = on ? '' : 'none'; $('hk2').style.display = on ? '' : 'none';
-    if (!on) return;
+    if (!on) { $('botg').style.opacity = '0'; $('topgB').style.opacity = '0'; return; }   // reset: frames render out of order on 4 workers
     const H1OUT = HF - 0.04;
     $('topgB').style.opacity = (E.outCubic(P(t, 0, 0.3)) * (1 - E.inCubic(P(t, H1OUT, 0.2)))).toFixed(3);
     ee($('h_kor'), t, 0.0, H1OUT, { dy: 26, blur: 10, din: 0.35, dout: 0.14 });
@@ -182,12 +185,19 @@
   // =====================================================================
   const ROWS = [['📍', 'Dataran Merdeka JB', '<b>START</b> di sini'], ['🍜', 'Medan Selera Tepian Tebrau', 'ikut susur jalan'], ['⛰️', 'Naik bukit → landai', 'rasa endurance dia'],
     ['🏰', 'Pagar kawasan Istana', 'ikut laluan pelari'], ['👑', 'Royal Crown Arch', 'Laman Mahkota Istana Bukit Serene']];
+  // Threads post card: image 1206x534 (crop of her screenshot), marker boxes [x0, y, x1] in image px (tesseract word boxes)
+  const THR_W = 980, THS = THR_W / 1206, THR_H = Math.round(534 * THS), THR_Y = 800;
+  const THL = [[392, 93, 992], [177, 156, 509], [603, 156, 1001]];   // 'favourite running route in JB.' / '8km pergi balik,' / 'uphill and downhill,'
   add(`<div id="body10">
     <div class="abs" style="left:60px;top:150px" id="rc_k"><span class="kick"><span class="emo">👑</span>ROUTE CROWN · JB</span></div>
-    <!-- S1: who it's for -->
-    <div class="chip8" id="c_end" style="left:60px;top:240px"><span class="emo">💪</span>Untuk <b>endurance</b></div>
-    <div class="chip8" id="c_km" style="left:60px;top:340px"><span class="emo">📏</span>Distance <b>8 km</b></div>
-    <div class="chip8" id="c_hil" style="left:60px;top:440px"><span class="emo">⛰️</span>Ada <b>hilly</b> area <i>· ↗ 57 m</i></div>
+    <div id="thr_s" style="position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,10,28,.42);opacity:0"></div>
+    <!-- S1: a runner's public Threads post (photo + username blurred) = runners love this route; marker highlights follow her words -->
+    <div class="stk dark" id="thr_l" style="left:0;top:${THR_Y - 92}px"><i style="font:italic 400 46px/1 'ISerif'">runners JB pun</i><b style="color:var(--lime)">LOVE</b>route ni<span class="emo">💛</span></div>
+    <div id="thr" style="position:absolute;left:${(1080 - THR_W) / 2}px;top:${THR_Y}px;width:${THR_W}px;height:${THR_H}px;border-radius:30px;overflow:hidden;background:#fff;isolation:isolate;box-shadow:0 0 0 3px var(--navy),0 24px 54px rgba(0,0,0,.5);transform-origin:50% 70%">
+      <img src="assets/thread.png" style="position:absolute;left:0;top:0;width:${THR_W}px;height:${THR_H}px">
+      ${THL.map((b, i) => `<i class="thl" id="thl${i + 1}" style="left:${(b[0] * THS).toFixed(1)}px;top:${(b[1] * THS).toFixed(1)}px;width:${((b[2] - b[0]) * THS).toFixed(1)}px;height:${(50 * THS).toFixed(1)}px"></i>`).join('')}
+    </div>
+    <div class="stk lime" id="thr_e" style="left:${1080 - (1080 - THR_W) / 2 - 380}px;top:${THR_Y + THR_H - 10}px;font-size:36px"><span class="emo" style="font-size:40px">⛰️</span>elevation <b>↗ 57 m</b></div>
     <!-- S2: quiet, near the palace, a bit dark -->
     <div class="chip8" id="c_ten" style="left:60px;top:240px"><span class="emo">😌</span>Route yang <b>tenang</b></div>
     <div class="chip8" id="c_sun" style="left:60px;top:340px"><span class="emo">🤫</span>Kadang-kadang <b>sunyi</b></div>
@@ -267,7 +277,7 @@
   $('elv1').setAttribute('x', b1[0].toFixed(1)); $('elv1').setAttribute('y', (b1[1] - 18).toFixed(1));
   $('elv2').setAttribute('x', b2[0].toFixed(1)); $('elv2').setAttribute('y', (b2[1] - 18).toFixed(1));
   const centerX = (id, cx) => { const el = $(id); el.style.left = (cx - el.offsetWidth / 2).toFixed(1) + 'px'; };
-  centerX('yay', 540); centerX('stl', 540); centerX('nm', 540);
+  centerX('yay', 540); centerX('stl', 540); centerX('nm', 540); centerX('thr_l', 540);
   // crown of the arch on IMG_6301 (tracked: brightest blob, smoothed) -> the pin follows the camera
   const CTRK = [[2.8,773,416],[2.9,756,441],[3.0,737,472],[3.1,717,508],[3.2,702,538],[3.3,690,560],[3.4,680,577],[3.5,670,590],[3.6,660,599],[3.7,651,602],[3.8,640,603],[3.9,627,602],[4.0,616,597],[4.1,601,594],[4.2,584,594],[4.3,566,597],[4.4,558,600],[4.5,550,602],[4.6,549,597],[4.7,550,591],[4.8,557,583],[4.9,560,581],[5.0,568,582],[5.1,577,584],[5.2,588,584],[5.3,599,583],[5.4,609,576]];
   const archAt = t => {
@@ -279,14 +289,22 @@
 
   function renderBody(t) {
     renderMap(t);
-    if (t < S1 - 0.3) { $('body10').style.display = 'none'; return; }
+    if (t < S1 - 0.3) { $('body10').style.display = 'none'; $('topg').style.opacity = '0'; return; }
     $('body10').style.display = '';
     const tg = (a, b) => E.outCubic(P(t, a, 0.25)) * (1 - E.inCubic(P(t, b - 0.2, 0.2)));
     $('topg').style.opacity = Math.max(tg(S1, S3), tg(S3, S6), tg(S6, S7), tg(S7, S9), tg(S9, END + 1)).toFixed(3);
     // S1-S2 kicker + chips
     ee($('rc_k'), t, S1 + 0.05, S3 - 0.12, { dy: 16, dout: 0.12 });
     const o1 = S2 - 0.12, o2 = S3 - 0.12;
-    [['c_end', WS(21)], ['c_km', WS(24)], ['c_hil', WS(27)]].forEach(([id, t0]) => pop($(id), t, t0 - 0.1, { from: 0.4, d: 0.35, tout: o1, dout: 0.12 }));
+    // S1 the Threads post: label, card springs up, marker highlights on 'Route ni' / '8 km' / 'hilly', elevation sticker
+    const oT = S2 + 0.45;                            // the post stays a beat into S2 (the S2 chips start at 'tenang')
+    show($('thr_s'), E.outCubic(P(t, S1 + 0.1, 0.35)) * (1 - E.inOut(P(t, P1 - 0.15, 0.5))));   // soft scrim during the pause
+    pop($('thr_l'), t, S1 + 0.2, { from: 0.4, d: 0.4, rot: -6, tout: oT, dout: 0.12, base: 'rotate(-2deg)' });
+    const th = $('thr'), tha = E.outBack(P(t, S1 + 0.28, 0.55)), thb = E.inCubic(P(t, oT, 0.14));
+    if (show(th, clamp(P(t, S1 + 0.28, 0.14)) * (1 - thb)))
+      th.style.transform = `translateY(${((1 - tha) * 260 + thb * 40).toFixed(1)}px) rotate(${(-1.2 - 5 * (1 - tha)).toFixed(2)}deg) scale(${(0.9 + 0.1 * tha - 0.04 * thb).toFixed(4)})`;
+    [['thl1', S1 + 0.85], ['thl2', WS(24) - 0.12], ['thl3', WS(27) - 0.12]].forEach(([id, t0]) => { $(id).style.transform = `scaleX(${E.inOut(P(t, t0, 0.36)).toFixed(4)})`; });
+    pop($('thr_e'), t, WS(27) + 0.08, { from: 0.3, d: 0.4, rot: 12, tout: oT, dout: 0.12, base: 'rotate(3deg)' });
     [['c_ten', WS(31)], ['c_sun', WS(34)], ['c_ist', WS(41)], ['c_gel', WS(45)]].forEach(([id, t0]) => pop($(id), t, t0 - 0.1, { from: 0.4, d: 0.35, tout: o2, dout: 0.12 }));
     // S3 START sticker, then the route card
     const ss = $('startS');
@@ -368,7 +386,7 @@
 
   // compositor hints: text behind her on the hook selfie, gentle zooms on cuts, shakes on the hits, the number plate blurred
   T.fe = { t0: 0, t1: H2, frame: false, zoom: 1.0, anchor: [540, 1080], from: 1.08, d: 0.4 };
-  T.bumps = [[WS(4) - 0.05, 0.035, 'g'], [WS(5) - 0.06, 0.03, 'g'], [WS(13) - 0.04, 0.045, 'g']].concat(BR.slice(1).filter(b => !b[2].startsWith('REC_')).map(b => [b[0], 0.03, 'g']));
+  T.bumps = [[WS(4) - 0.05, 0.035, 'g'], [WS(5) - 0.06, 0.03, 'g'], [WS(13) - 0.04, 0.045, 'g']].concat(BR.slice(1).filter(b => !b[2].startsWith('REC_') && b[0] !== +P1.toFixed(3)).map(b => [b[0], 0.03, 'g']));
   T.shakes = [[WS(13) - 0.04, 7, 0.32], [WS(70) - 0.05, 4, 0.25], [WS(168) - 0.05, 5, 0.25]];
   T.broll = BR;
   T.blurs = { IMG_6291: window.PLATE6291 };

@@ -17,9 +17,11 @@ const fs = require('fs');
     const p = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: DSF });
     await p.goto(url);
     await p.evaluate(() => window.READY);
+    await p.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(() => 0))); await document.fonts.ready; });   // every face loaded up front (no fallback-font frames)
     if (MASK) await p.evaluate(() => document.body.classList.add('mask'));
     if (BEHIND) await p.evaluate(() => document.body.classList.add('behind'));
     await p.evaluate(() => new Promise(r => { const i = new Image(); i.onload = r; i.onerror = r; i.src = 'hookbg.jpg'; }));
+    await p.evaluate(() => Promise.all([...document.images].map(i => (i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r; })))));
     return p;
   };
   const first = await mkPage();
