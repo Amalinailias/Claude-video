@@ -28,33 +28,35 @@
   br(WS(8) - 0.06, R0, 'IMG_6565', 1.0);           // 'the best weekend morning route in JB': a runner on the tree-lined path
   br(R0, S2, 'IMG_6554', 6.6);                     // 'Route TAMAN MERDEKA!': the Taman Merdeka sign at the entrance
   br(S2, WS(26) - 0.06, 'IMG_6559', 0.3);          // semua lapisan masyarakat: kids walking in together
-  br(WS(26) - 0.06, WS(31) - 0.06, 'IMG_6557', 2.8);   // jangan terkejut: the new walkway
+  br(WS(26) - 0.06, WS(31) - 0.06, 'IMG_6555', 0.4);   // jangan terkejut tau! Taman Merdeka: the new park board
   br(WS(31) - 0.06, S3, 'IMG_6560', 1.3);          // banyak perubahan positif: the new Historical Wall mural
-  br(S3, WS(43) - 0.06, 'IMG_6555', 0.4);          // First, start daripada entrance: the park board at the entrance
+  br(S3, WS(43) - 0.06, 'IMG_6557', 0.3);          // First, start daripada entrance: she starts her watch at the entrance, then the walkway (client: the entrance is IMG_6557)
   br(WS(43) - 0.06, S4, 'IMG_6561', 0.4);          // ikut laluan pejalan kaki: the paved path
   br(S4, WS(62) - 0.06, 'IMG_6564', 5.0);          // 2 jenis route — practice running: runners on the park road
-  br(WS(62) - 0.06, S5, 'IMG_6573', 6.5);          // santai dan beraktiviti: people relaxing at the gazebo
+  br(WS(62) - 0.06, S5, 'IMG_6571', 6.5);          // santai dan beraktiviti: the plaza crowd and the aerobics group
   br(S5, S6, 'REC_map', 0, 0);                     // route larian: her COROS map (line drawn live)
   br(S6, C1, 'IMG_6573', 18.5);                    // route santai, melintasi 3 cafe: the paved path under the pines
   br(C1, WS(108) - 0.06, 'IMG_6590', 0.2);         // 1 Richiamo at the entrance
   br(WS(108) - 0.06, C2, 'IMG_6591', 0.1);         // inside: sejuk ber-aircond
-  br(C2, WS(116) - 0.06, 'IMG_6562', 1.0);         // 2 the viral scone cafe
-  br(WS(116) - 0.06, WS(122) - 0.06, 'IMG_6576', 0.3);   // sangat-sangat cantik, tenang: the coffee bar
-  br(WS(122) - 0.06, WS(132) - 0.06, 'IMG_6577', 2.4);   // ala-ala British: the tea box
-  br(WS(132) - 0.06, C3, 'IMG_6580', 0.8);         // pemandangan yang cantik: the view from under the umbrella
+  br(C2, WS(116) - 0.06, 'IMG_6562', 1.0);         // 2 the viral scone cafe (client: 6562 + 6573 are the way in)
+  br(WS(116) - 0.06, WS(121) - 0.06, 'IMG_6573', 4.0);   // sangat-sangat cantik: walking in past the gazebo
+  br(WS(121) - 0.06, WS(126) - 0.06, 'IMG_6579', 0.3);   // tenang: the umbrella garden over the field (client: 6579 shows how pretty it is)
+  br(WS(126) - 0.06, WS(129) - 0.1, 'IMG_6576', 0.6);    // kembali ke zaman: the vintage coffee-bar window
+  br(WS(129) - 0.1, WS(132) - 0.06, 'IMG_6577', 4.0);    // ala-ala British: the tea box
+  br(WS(132) - 0.06, C3, 'IMG_6579', 2.4);         // pemandangan yang cantik: back to the garden view
   br(C3, WS(147) - 0.06, 'IMG_6583', 0.2);         // 3 baru buka, shawarma
   br(WS(147) - 0.06, S7, 'IMG_6583', 7.2);         // hangout with friends: customers at the counter
   br(S7, S7 + 3.9, 'IMG_6561', 2.8);               // Next, ke depan sikit (no zipline footage: the path + the zipline graphic)
   br(S7 + 3.9, GY, 'IMG_6561', 6.65, 0);
   br(GY, KD, 'IMG_6586', 4.2);                     // simple gym among the bamboo
   br(KD, PD, 'IMG_6568', 0.3);                     // tempat kids bermain: the playground across the field
-  br(PD, PD + 2.6, 'IMG_6568', 3.4);               // padang dia besar
-  br(PD + 2.6, MP, 'IMG_6579', 0.3);               // main bola: the field seen from the cafe garden
+  br(PD, PD + 2.9, 'IMG_6568', 3.4);               // padang dia besar
+  br(PD + 2.9, MP, 'IMG_6580', 0.8);               // main bola: the field seen from under the cafe umbrella
   br(MP, BK, 'IMG_6569', 0.0);                     // the roundabout with the tame pigeons
   br(BK, GM, 'IMG_6557', 5.9);                     // back to the entrance
   br(GM, YP, 'IMG_6589', 0.4);                     // Gimnasium Maju Johor
   br(YP, SS, 'REC_map', 0, 0);                     // you dah finish one loop: the whole route on her map
-  br(SS, WS(257) - 0.06, 'IMG_6580', 3.0);         // simple, santai
+  br(SS, WS(257) - 0.06, 'IMG_6586', 0.4);         // simple, santai: the quiet bamboo path
   br(WS(257) - 0.06, CT, 'IMG_6563', 4.2);         // spend masa with tersayang: a couple strolling together
   br(CT, WS(273) - 0.06, 'IMG_6571', 0.6);         // ramai ke yang bawa family: families arriving at Richiamo
   br(WS(273) - 0.06, END, 'IMG_6587', 1.2);        // CTA: she turns to the camera and smiles (src 1.2-4.02, ends before the wave at 4.1)
@@ -135,11 +137,17 @@
   // MAP (her COROS route: the satellite map is the B-roll REC_map, the line is redrawn here so it grows as she talks)
   // =====================================================================
   const MAPY = 330;
-  const MR = window.MERDEKA, RP = MR.pts.map(p => [p[0], p[1] + MAPY]), RK = MR.km, RN = RP.length - 1, LOOP = MR.loopEnd;
+  // client: START at the red pin (by Richiamo), go round ONE running loop back to it, every lap starts there again;
+  // ignore the green dot (where the GPS started) and the inner paths. Loop = her COROS line from the red pin (idx 86) down the
+  // right side, round the bottom, up the left side (idx 450), through the gap hidden under the green-dot marker, then from the
+  // line's first point up and across the top back to the pin.
+  const MR = window.MERDEKA, A0 = 86, IL = 450;
+  const bridge = (a, b, n) => Array.from({ length: n - 1 }, (_, k) => [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n]);
+  const LPT = MR.pts.slice(A0, IL + 1).concat(bridge(MR.pts[IL], MR.pts[0], 16), MR.pts.slice(0, A0 + 1));
+  const RP = LPT.map(p => [p[0], p[1] + MAPY]), RN = RP.length - 1, LOOP = RN;
   const rpath = RP.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
   const lpath = RP.slice(0, LOOP + 1).map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
   const ptAtI = f => { const i = clamp(f, 0, RN), k = Math.floor(i), u = i - k, a = RP[k], b = RP[Math.min(RN, k + 1)]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
-  const kmAtI = f => { const i = clamp(f, 0, RN), k = Math.floor(i); return RK[k] + (RK[Math.min(RN, k + 1)] - RK[k]) * (i - k); };
   add(`<div id="lm" style="position:absolute;inset:0">
     <div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(180deg,rgba(6,10,28,.85) 0%,rgba(6,10,28,.5) 60%,rgba(6,10,28,0) 100%)"></div>
     <svg width="1080" height="1920" style="position:absolute;inset:0;overflow:visible">
@@ -148,11 +156,11 @@
       <path id="rt_y" d="${rpath}" class="rline" stroke="#FF2DAA" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,45,170,.75))"/>
       <path id="lp_g" d="${lpath}" class="rline" stroke="#fff" stroke-width="5" stroke-dasharray="2 22" opacity="0"/>
     </svg>
-    <div class="mflag" id="mS"><div class="mfp">📍 START · entrance</div><div class="mfs"></div></div>
-    <div class="mflag" id="mF"><div class="mfp fin">🏁 FINISH</div><div class="mfs"></div></div>
+    <div class="mflag" id="mS"><div class="mfp">📍 START · Richiamo</div></div>
+    <div class="mflag" id="mF"><div class="mfp fin">🏁 FINISH</div></div>
     <div class="dot9" id="mD" style="margin:-20px 0 0 -20px"></div>
     <div class="stk lime" id="m_loop" style="left:0;top:1548px;font-size:40px"><span class="emo">🔁</span>1 loop ≈ <i style="font-size:46px;color:var(--navy)">1 km lebih</i></div>
-    <div class="stk dark" id="m_rep" style="left:780px;top:640px;font-size:40px"><span class="emo">🔁</span><span>×<b id="m_rn">2</b></span></div>
+    <div class="stk dark" id="m_rep" style="left:595px;top:720px;font-size:40px"><span class="emo">🔁</span><span>×<b id="m_rn">2</b></span></div>
     <div class="stk white" id="m_tot" style="left:0;top:1548px;font-size:40px"><span class="emo">⌚</span>Taman Merdeka · <b style="color:#FF2DAA;-webkit-text-stroke:0">2.03 km</b></div>
     <div style="position:absolute;right:18px;top:1600px;font:600 18px/1 'PJS';color:rgba(255,255,255,.7)">Map: COROS</div>
   </div>`);
@@ -188,8 +196,12 @@
     const d = ptAtI(dotF);
     const dt = $('mD'); dt.style.left = d[0].toFixed(1) + 'px'; dt.style.top = d[1].toFixed(1) + 'px';
     dt.style.transform = `scale(${(1 + 0.12 * Math.sin(t * 8)).toFixed(3)})`;
-    if (pop($('mS'), t, sc === 1 ? S5 + 0.15 : YP + 0.05, { from: 0.2, d: 0.4 })) placeAt('mS', MR.start[0], MR.start[1] + MAPY, 0.5, 1, -60, -12);
-    if (pop($('mF'), t, sc === 1 ? 1e9 : YD1 - 0.05, { from: 0.2, d: 0.4 })) placeAt('mF', MR.finish[0], MR.finish[1] + MAPY, 0.5, 1, 70, -12);
+    const ms = $('mS');                                    // START sits on the red pin; each new lap starts there (pulse)
+    if (pop(ms, t, sc === 1 ? S5 + 0.15 : YP + 0.05, sc === 1 ? { from: 0.2, d: 0.4 } : { from: 0.2, d: 0.4, tout: YD1 - 0.12, dout: 0.12 })) {
+      placeAt('mS', RP[0][0], RP[0][1], 1, 0.5, -30, 0);           // pill just left of the pin (the line runs above and below it)
+      if (sc === 1) ms.style.transform += ` scale(${(1 + 0.16 * LAPS.reduce((a, x) => a + bell(P(t, x - 0.08, 0.32)), 0)).toFixed(3)})`;
+    }
+    if (pop($('mF'), t, sc === 1 ? 1e9 : YD1 - 0.05, { from: 0.2, d: 0.4 })) placeAt('mF', RP[0][0], RP[0][1], 1, 0.5, -30, 0);   // back at the pin: FINISH
     const lp = $('m_loop');
     if (pop(lp, t, sc === 1 ? WS(82) - 0.1 : 1e9, { from: 0.3, d: 0.4, rot: -6 })) { lp.style.left = ((1080 - lp.offsetWidth) / 2).toFixed(1) + 'px'; lp.style.transform += ' rotate(-2deg)'; }
     const rp = $('m_rep');
@@ -289,7 +301,7 @@
     <!-- And yup! one loop done (over the map) -->
     <div class="abs" style="left:60px;top:150px" id="y_k"><span class="kick"><span class="emo">✅</span>AND YUP!</span></div>
     <div class="abs" style="left:60px;top:222px;display:flex;align-items:baseline;gap:14px" id="y_t"><span class="ke" style="font-size:66px">dah finish</span><span class="kb l" style="font-size:84px">1 LOOP</span></div>
-    <div class="stampS" id="y_st" style="left:0;top:1520px;padding:12px 30px 14px"><b style="font-size:70px">FINISH!</b><i style="font-size:42px">Taman Merdeka · 2.03 km</i></div>
+    <div class="stampS" id="y_st" style="left:0;top:1520px;padding:12px 30px 14px"><b style="font-size:70px">FINISH!</b><i style="font-size:42px">1 loop · Taman Merdeka</i></div>
     <!-- simple, santai, with tersayang -->
     <div class="chip8" id="ss1" style="left:60px;top:200px"><span class="emo">✅</span><b>Simple</b></div>
     <div class="chip8" id="ss2" style="left:60px;top:296px"><span class="emo">😌</span><b>Santai</b></div>
