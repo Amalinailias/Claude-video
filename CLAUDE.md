@@ -91,8 +91,16 @@ These are standing preferences from the owner of this repo. Follow them for ever
   from her original COROS recording (its own km markers), with START = the red flag "1" copied from her planned-route
   screenshot (align the two satellite images by feature matching, `edit-bukit-tiz/tools/sado_route.py` + the affine fit).
 - Accent colour is her call and may change per video: Video 8 ended on **neon red**, Video 9 on **neon orange**, Video 10 on **neon yellow** `#FFE600`
-  ("neon that matches the environment": her yellow-black club jersey and the yellow road lines; navy text on yellow pills), all with a
+  ("neon that matches the environment": her yellow-black club jersey and the yellow road lines; navy text on yellow pills), Video 11 on
+  **neon pink** `#FF2DAA` ("Same style. Neon pink", matching her pink outfit), all with a
   **black-blue outline** (after green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
+- **"Blur face"** (Video 11, B-roll of a public park): blur every other person's face, keep hers sharp, and blur readable number plates.
+  `edit-taman-merdeka/tools`: `faces.py` (YuNet scan per clip) → `face_tracks.py` (tracks) → `blur_proxy.py` bakes a feathered
+  pixelate+gaussian ellipse into the HLG proxy (her own selfie face is dropped by size; keep the unblurred proxies). Plates: `plate_track.py`
+  (CSRT from one hand-placed box, cut the track when the plate leaves the frame) + `blur_proxy2.py`. Check every used range on a
+  `blur_sheet.py` sheet; backs of heads and tiny far figures need no blur.
+- Video 11 SFX added in `edit-taman-merdeka/sfx.py`: `coo` + `flutter` (pigeons), `sizzle` (shawarma), `zipline`, `clank` (gym),
+  `kick` (football), `aircon` ("sejuk ber-aircond"), `teacup` ("ala-ala British").
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
