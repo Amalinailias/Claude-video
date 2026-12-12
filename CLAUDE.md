@@ -94,7 +94,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   ("Map salah", then "direction salah, its the opposite"): the running loop starts at the red pin (Richiamo) and goes up across
   the top first; the relaxed route starts at Richiamo too, reaches the green point (the scone cafe), then follows the inner path
   in the order she narrates. When the narration walks through places, show a **PiP mini-map** whose dot moves to each place as
-  she names it (`edit-taman-merdeka/gfx/_body.js` `renderPip`).
+  she names it (`edit-taman-merdeka/gfx/_body.js` `renderPip`). But don't overdo maps: on Video 11 she then said "after shawarma cafe
+  stop showing map, just video" (the PiP ends at the zipline) and wanted the park board clip, not the map, on "dah finish one loop".
+  When she names a clip for a place ("zipline 6584", "playground 6566"), fetch it from her Drive folder, proxy it, blur faces, use it.
 - Accent colour is her call and may change per video: Video 8 ended on **neon red**, Video 9 on **neon orange**, Video 10 on **neon yellow** `#FFE600`
   ("neon that matches the environment": her yellow-black club jersey and the yellow road lines; navy text on yellow pills), Video 11 on
   **neon pink** `#FF2DAA` ("Same style. Neon pink", matching her pink outfit), all with a

@@ -76,7 +76,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
-    cap.classList.toggle('map', (t >= S5 && t < C1) || (t >= YP && t < SS));   // map scenes: captions below the map
+    cap.classList.toggle('map', t >= S5 && t < C1);   // map scenes: captions below the map
     cap.classList.toggle('low', false);
     cap.classList.toggle('mid', t >= C1 && t < S7 - 0.1);                   // cafe card sits at the bottom: captions above it
     if (t < HF || (t >= R0 - 0.02 && t < S2 - 0.05)) cap.style.display = 'none';   // the big statement / reveal title say it

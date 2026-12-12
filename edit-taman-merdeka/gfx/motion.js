@@ -101,16 +101,18 @@
   br(WS(132) - 0.06, C3, 'IMG_6579', 2.4);         // pemandangan yang cantik: back to the garden view
   br(C3, WS(147) - 0.06, 'IMG_6583', 0.2);         // 3 baru buka, shawarma
   br(WS(147) - 0.06, S7, 'IMG_6583', 7.2);         // hangout with friends: customers at the counter
-  br(S7, S7 + 3.9, 'IMG_6561', 2.8);               // Next, ke depan sikit (no zipline footage: the path + the zipline graphic)
-  br(S7 + 3.9, GY, 'IMG_6561', 6.65, 0);
-  br(GY, KD, 'IMG_6586', 4.2);                     // simple gym among the bamboo
-  br(KD, PD, 'IMG_6568', 0.3);                     // tempat kids bermain: the playground across the field
-  br(PD, PD + 2.9, 'IMG_6568', 3.4);               // padang dia besar
-  br(PD + 2.9, MP, 'IMG_6580', 0.8);               // main bola: the field seen from under the cafe umbrella
+  br(S7, WS(165) - 0.06, 'IMG_6584', 6.2);         // Next, ke depan sikit: the path to the zipline towers (client: zipline = IMG_6584)
+  br(WS(165) - 0.06, 53.0, 'IMG_6584', 9.3);       // aktiviti zipline: closer to the towers (walkers' faces blurred)
+  br(53.0, 53.9, 'IMG_6584', 0.0);                 // harga berpatutan: the ZIPLINE MAJU JOHOR price board
+  br(53.9, GY, 'IMG_6584', 0.9, 0);                //   (held on the board until 'simple gym'; it pans away after 0.9 s)
+  br(GY, KD, 'IMG_6586', 4.2);                     // simple gym among the bamboo (client: gym = IMG_6586)
+  br(KD, PD, 'IMG_6566', 11.8);                    // tempat kids bermain: the playground tower and the yellow slide (client: playground = IMG_6566; kids' faces blurred)
+  br(PD, WS(205) - 0.06, 'IMG_6568', 2.9);         // padang dia besar: the field, then the pan to the amphitheatre (client: padang = IMG_6568; ends before the child walks in at 6.4)
+  br(WS(205) - 0.06, MP, 'IMG_6568', 0.0);         // main bola: the kid with the ball on the field
   br(MP, BK, 'IMG_6569', 0.0);                     // the roundabout with the tame pigeons
   br(BK, GM, 'IMG_6557', 5.9);                     // back to the entrance
   br(GM, YP, 'IMG_6589', 0.4);                     // Gimnasium Maju Johor
-  br(YP, SS, 'REC_map', 0, 0);                     // you dah finish one loop: the whole route on her map
+  br(YP, SS, 'IMG_6555', 2.4);                     // you dah finish one loop of Taman Merdeka: the Taman Merdeka park board (client: no map here, use IMG_6555)
   br(SS, WS(257) - 0.06, 'IMG_6586', 0.4);         // simple, santai: the quiet bamboo path
   br(WS(257) - 0.06, CT, 'IMG_6563', 4.2);         // spend masa with tersayang: a couple strolling together
   br(CT, WS(273) - 0.06, 'IMG_6571', 0.6);         // ramai ke yang bawa family: families arriving at Richiamo
@@ -269,7 +271,7 @@
   const YD0 = YP + 0.15, YD1 = WS(249);                          // YP: the santai loop drawn again to FINISH
   function renderMap(t) {
     const m = $('lm');
-    const sc = (t >= S5 - 0.02 && t < S6 - 0.02) ? 1 : (t >= S6 - 0.02 && t < C1) ? 3 : (t >= YP - 0.02 && t < SS) ? 2 : 0;
+    const sc = (t >= S5 - 0.02 && t < S6 - 0.02) ? 1 : (t >= S6 - 0.02 && t < C1) ? 3 : 0;   // client: no map after the shawarma cafe
     if (!sc) { m.style.display = 'none'; return; }
     m.style.display = '';
     const R = sc === 1 ? RUN : SAN;
@@ -310,9 +312,8 @@
   // inverse of E.inOut on [0,1] (bisection), so a stop pops exactly when the drawn line reaches it
   function invInOut(y) { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (E.inOut(m) < y) lo = m; else hi = m; } return (lo + hi) / 2; }
   // PiP: [time the dot leaves, time it arrives, stop index]; the emoji above the dot switches as she names the next place
-  const PMOV = [[C2 - 0.45, C2 + 0.55, 1], [C3 - 0.25, C3 + 0.55, 2], [S7 + 0.05, S7 + 0.9, 3], [GY + 0.0, GY + 0.75, 4],
-    [KD + 0.0, KD + 0.75, 5], [PD + 0.0, PD + 0.75, 6], [MP + 0.0, MP + 0.8, 7], [BK + 0.3, WS(234) + 0.1, 8]];
-  const PIP0 = C1 + 0.02, PIP1 = YP - 0.12;
+  const PMOV = [[C2 - 0.45, C2 + 0.55, 1], [C3 - 0.25, C3 + 0.55, 2]];   // Richiamo -> scone cafe (green point) -> shawarma; the map stops after that (client)
+  const PIP0 = C1 + 0.02, PIP1 = S7 - 0.12;           // client: stop the map after the shawarma cafe
   function renderPip(t) {
     const el = $('pip');
     const a = E.outBack(P(t, PIP0, 0.4)), z = 1 - E.inCubic(P(t, PIP1, 0.14));
@@ -455,7 +456,7 @@
     }
     $('body11').style.display = '';
     const tg = (a, b) => E.outCubic(P(t, a, 0.25)) * (1 - E.inCubic(P(t, b - 0.2, 0.2)));
-    $('topg').style.opacity = Math.max(tg(S2, S5), tg(C1, YP), tg(SS, END + 1)).toFixed(3);
+    $('topg').style.opacity = Math.max(tg(S2, S5), tg(C1, END + 1)).toFixed(3);
     // ---- S2 semua lapisan masyarakat (people pop in one by one), jangan terkejut!, glow up
     const o2 = WS(26) - 0.12;
     ee($('s2_k'), t, S2 + 0.05, o2, { dy: 16, dout: 0.12 });
@@ -711,7 +712,7 @@
     renderBody(t);
     renderCaps(t);
     const cap = $('cap');
-    cap.classList.toggle('map', (t >= S5 && t < C1) || (t >= YP && t < SS));   // map scenes: captions below the map
+    cap.classList.toggle('map', t >= S5 && t < C1);   // map scenes: captions below the map
     cap.classList.toggle('low', false);
     cap.classList.toggle('mid', t >= C1 && t < S7 - 0.1);                   // cafe card sits at the bottom: captions above it
     if (t < HF || (t >= R0 - 0.02 && t < S2 - 0.05)) cap.style.display = 'none';   // the big statement / reveal title say it
