@@ -35,7 +35,7 @@
   br(S4, WS(62) - 0.06, 'IMG_6564', 5.0);          // 2 jenis route — practice running: runners on the park road
   br(WS(62) - 0.06, S5, 'IMG_6571', 6.5);          // santai dan beraktiviti: the plaza crowd and the aerobics group
   br(S5, S6, 'REC_map', 0, 0);                     // route larian: her COROS map (line drawn live)
-  br(S6, C1, 'IMG_6573', 18.5);                    // route santai, melintasi 3 cafe: the paved path under the pines
+  br(S6, C1, 'REC_map', 0, 0);                     // route santai, melintasi 3 cafe: drawn on her map from Richiamo past the green point (scone cafe)
   br(C1, WS(108) - 0.06, 'IMG_6590', 0.2);         // 1 Richiamo at the entrance
   br(WS(108) - 0.06, C2, 'IMG_6591', 0.1);         // inside: sejuk ber-aircond
   br(C2, WS(116) - 0.06, 'IMG_6562', 1.0);         // 2 the viral scone cafe (client: 6562 + 6573 are the way in)
@@ -137,71 +137,112 @@
   // MAP (her COROS route: the satellite map is the B-roll REC_map, the line is redrawn here so it grows as she talks)
   // =====================================================================
   const MAPY = 330;
-  // client: START at the red pin (by Richiamo), go round ONE running loop back to it, every lap starts there again;
-  // ignore the green dot (where the GPS started) and the inner paths. Loop = her COROS line from the red pin (idx 86) down the
-  // right side, round the bottom, up the left side (idx 450), through the gap hidden under the green-dot marker, then from the
-  // line's first point up and across the top back to the pin.
-  const MR = window.MERDEKA, A0 = 86, IL = 450;
+  // Her COROS line, map coords (1080x1296; screen y = map y + MAPY). Red pin = Richiamo / the entrance (idx 86), green dot = the GPS start.
+  // ROUTE LARIAN (client: the loop is right, the direction was the opposite): from the red pin up and across the top (idx 86 -> 0),
+  //   through the gap hidden under the green-dot marker, down the left side, round the bottom and up the right side back to the pin (450 -> 86).
+  // ROUTE SANTAI (client): start at Richiamo (the pin), across the top to the green point = the viral scone cafe, then the inner path
+  //   (480 -> 679): shawarma, zipline, simple gym, playground, padang, merpati, and last the gym at the entrance (back at the pin).
+  const MR = window.MERDEKA, A0 = 86, IL = 450, GD = [520, 261];
   const bridge = (a, b, n) => Array.from({ length: n - 1 }, (_, k) => [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n]);
-  const LPT = MR.pts.slice(A0, IL + 1).concat(bridge(MR.pts[IL], MR.pts[0], 16), MR.pts.slice(0, A0 + 1));
-  const RP = LPT.map(p => [p[0], p[1] + MAPY]), RN = RP.length - 1, LOOP = RN;
-  const rpath = RP.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  const lpath = RP.slice(0, LOOP + 1).map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
-  const ptAtI = f => { const i = clamp(f, 0, RN), k = Math.floor(i), u = i - k, a = RP[k], b = RP[Math.min(RN, k + 1)]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
+  const TOP = MR.pts.slice(0, A0 + 1).reverse();                                    // pin -> across the top -> near the green dot
+  const RUNP = TOP.concat(bridge(MR.pts[0], MR.pts[IL], 16), MR.pts.slice(A0, IL + 1).reverse());
+  const SANP = TOP.concat(bridge(MR.pts[0], GD, 4), [GD], bridge(GD, MR.pts[480], 6), MR.pts.slice(480), [MR.pts[A0]]);
+  function mkRoute(pts) {
+    const p = pts.map(q => [q[0], q[1] + MAPY]), n = p.length - 1, L = [0];
+    for (let i = 1; i <= n; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    const tot = L[n];
+    const at = u => {                                                                // point at arc fraction u (0..1)
+      const s = clamp(u, 0, 1) * tot; let lo = 0, hi = n;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (L[m] <= s) lo = m; else hi = m; }
+      const k = Math.min(lo, n - 1), w = (s - L[k]) / Math.max(1e-6, L[k + 1] - L[k]);
+      return [p[k][0] + (p[k + 1][0] - p[k][0]) * w, p[k][1] + (p[k + 1][1] - p[k][1]) * w];
+    };
+    const path = dy => pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + (q[1] + dy).toFixed(1)).join(' ');
+    return { p, n, L, tot, at, d: path(MAPY), d0: path(0), frac: i => L[i] / tot };
+  }
+  const RUN = mkRoute(RUNP), SAN = mkRoute(SANP);
+  const GI = TOP.length + 3;                                                          // index of the green dot in SANP
+  const UG = SAN.frac(GI);                                                            // arc fraction of the scone cafe (green point)
+  // santai stops in her order; after the green point they are spread along the inner path in that order (no exact spots on her map)
+  const STOPS = [['☕', 0], ['🫖', UG], ...['🌯', '🧗', '💪', '🛝', '⚽', '🕊️'].map((e, k) => [e, UG + (1 - UG) * [0.12, 0.26, 0.4, 0.54, 0.68, 0.84][k]]), ['🏋️', 1]];
   add(`<div id="lm" style="position:absolute;inset:0">
     <div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(180deg,rgba(6,10,28,.85) 0%,rgba(6,10,28,.5) 60%,rgba(6,10,28,0) 100%)"></div>
     <svg width="1080" height="1920" style="position:absolute;inset:0;overflow:visible">
-      <path d="${rpath}" class="rline" stroke="rgba(255,255,255,.2)" stroke-width="7"/>
-      <path id="rt_o" d="${rpath}" class="rline" stroke="#0A1230" stroke-width="17"/>
-      <path id="rt_y" d="${rpath}" class="rline" stroke="#FF2DAA" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,45,170,.75))"/>
-      <path id="lp_g" d="${lpath}" class="rline" stroke="#fff" stroke-width="5" stroke-dasharray="2 22" opacity="0"/>
+      <path id="rb_run" d="${RUN.d}" class="rline" stroke="#fff" stroke-width="7"/>
+      <path id="rb_san" d="${SAN.d}" class="rline" stroke="#fff" stroke-width="7"/>
+      <path id="rt_o" d="${RUN.d}" pathLength="1000" class="rline" stroke="#0A1230" stroke-width="17"/>
+      <path id="rt_y" d="${RUN.d}" pathLength="1000" class="rline" stroke="#FF2DAA" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,45,170,.75))"/>
+      <path id="st_o" d="${SAN.d}" pathLength="1000" class="rline" stroke="#0A1230" stroke-width="17"/>
+      <path id="st_y" d="${SAN.d}" pathLength="1000" class="rline" stroke="#FF2DAA" stroke-width="9" style="filter:drop-shadow(0 0 8px rgba(255,45,170,.75))"/>
+      <path id="lp_g" d="${RUN.d}" class="rline" stroke="#fff" stroke-width="5" stroke-dasharray="2 22" opacity="0"/>
     </svg>
-    <div class="mflag" id="mS"><div class="mfp">📍 START · Richiamo</div></div>
-    <div class="mflag" id="mF"><div class="mfp fin">🏁 FINISH</div></div>
+    ${STOPS.map((s, i) => `<div class="mstop" id="ms${i}"><span class="emo">${s[0]}</span></div>`).join('')}
+    <div class="mflag" id="mS"><div class="mfp" style="text-align:center;line-height:1;padding:8px 18px 9px">📍 START<br><span style="font:700 22px/1.3 'PJS'">Richiamo</span></div></div>
+    <div class="mflag" id="mF"><div class="mfp fin" style="font-size:28px;padding:9px 16px">🏁 FINISH</div></div>
+    <div class="mflag" id="mG"><div class="mfp" style="background:#fff;font-size:28px;padding:8px 16px">🫖 cafe viral scone</div></div>
     <div class="dot9" id="mD" style="margin:-20px 0 0 -20px"></div>
     <div class="stk lime" id="m_loop" style="left:0;top:1548px;font-size:40px"><span class="emo">🔁</span>1 loop ≈ <i style="font-size:46px;color:var(--navy)">1 km lebih</i></div>
     <div class="stk dark" id="m_rep" style="left:595px;top:720px;font-size:40px"><span class="emo">🔁</span><span>×<b id="m_rn">2</b></span></div>
-    <div class="stk white" id="m_tot" style="left:0;top:1548px;font-size:40px"><span class="emo">⌚</span>Taman Merdeka · <b style="color:#FF2DAA;-webkit-text-stroke:0">2.03 km</b></div>
     <div style="position:absolute;right:18px;top:1600px;font:600 18px/1 'PJS';color:rgba(255,255,255,.7)">Map: COROS</div>
   </div>`);
-  const RT = [$('rt_o'), $('rt_y')], RTL = RT[1].getTotalLength();
-  RT.forEach(p => { p.style.strokeDasharray = RTL; });
-  const LPL = (() => { let s = 0; for (let i = 1; i <= LOOP; i++) s += Math.hypot(RP[i][0] - RP[i - 1][0], RP[i][1] - RP[i - 1][1]); return s; })();
-  const lenAtI = f => { let s = 0; const k = Math.floor(clamp(f, 0, RN)); for (let i = 1; i <= k; i++) s += Math.hypot(RP[i][0] - RP[i - 1][0], RP[i][1] - RP[i - 1][1]); const a = ptAtI(k), b = ptAtI(f); return s + Math.hypot(b[0] - a[0], b[1] - a[1]); };
-  const LENS = RP.map((_, i) => lenAtI(i));
-  const lenAt = f => { const i = clamp(f, 0, RN), k = Math.floor(i); return LENS[k] + (LENS[Math.min(RN, k + 1)] - LENS[k]) * (i - k); };
+  // PiP mini-map (route santai): follows her through the cafes, zipline, gym, playground, padang and the pigeons back to the entrance
+  const PV = [430, 10, 400, 820], PW = 204, PS = PW / PV[2], PH = Math.round(PV[3] * PS);
+  add(`<div id="pip" style="position:absolute;left:${1080 - 34 - PW - 10}px;top:690px;width:${PW}px;height:${PH}px;border:5px solid #fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);transform-origin:100% 0">
+    <svg width="${PW}" height="${PH}" viewBox="${PV.join(' ')}" style="position:absolute;inset:0">
+      <image href="assets/merdeka_map.jpg" x="0" y="0" width="1080" height="1296"/>
+      <rect x="0" y="0" width="1080" height="1296" fill="rgba(6,10,28,.18)"/>
+      <path d="${SAN.d0}" class="rline" stroke="rgba(255,255,255,.75)" stroke-width="7"/>
+      <path id="pp_o" d="${SAN.d0}" pathLength="1000" class="rline" stroke="#0A1230" stroke-width="20" stroke-dasharray="1000"/>
+      <path id="pp_y" d="${SAN.d0}" pathLength="1000" class="rline" stroke="#FF2DAA" stroke-width="11" stroke-dasharray="1000"/>
+      <circle id="pp_d" r="17" fill="#fff" stroke="#0A1230" stroke-width="8"/>
+    </svg>
+    <div class="ptag"><span class="emo">🌿</span>santai</div>
+    <div class="pemo" id="pp_e"><span class="emo" id="pp_et">☕</span></div>
+  </div>`);
+  const RTP = [[$('rt_o'), $('rt_y')], [$('st_o'), $('st_y')]];
+  RTP.flat().forEach(p => { p.style.strokeDasharray = '1000'; });
   function placeAt(id, x, y, ax, ay, dx = 0, dy = 0) {
     const el = $(id);
     el.style.left = clamp(x - el.offsetWidth * ax + dx, 14, 1066 - el.offsetWidth).toFixed(1) + 'px';
     el.style.top = (y - el.offsetHeight * ay + dy).toFixed(1) + 'px';
   }
-  // S5: the loop is drawn as she says 'ikut je arah ni ... 1 km lebih', then the dot laps it again on 'boleh repeat' (×2, ×3, ×4)
+  // S5: the running loop is drawn as she says 'ikut je arah ni ... 1 km lebih', then the dot laps it again on 'boleh repeat' (×2, ×3, ×4)
   const LD0 = WS(74) - 0.1, LD1 = WS(83) + 0.1;
   const LAP0 = WS(85) - 0.05, LAPD = (S6 - 0.25 - LAP0) / 3;
   const LAPS = [0, 1, 2].map(k => LAP0 + LAPD * (k + 1));      // time each repeat lap completes (SFX + counter)
-  const YD0 = YP + 0.15, YD1 = WS(249);                          // YP: the whole route drawn to FINISH
+  const SD0 = S6 + 0.12, SD1 = C1 - 0.2;                        // S6: route santai drawn from Richiamo, past the green point, back to the entrance
+  const YD0 = YP + 0.15, YD1 = WS(249);                          // YP: the santai loop drawn again to FINISH
   function renderMap(t) {
     const m = $('lm');
-    const sc = (t >= S5 - 0.02 && t < S6) ? 1 : (t >= YP - 0.02 && t < SS) ? 2 : 0;
+    const sc = (t >= S5 - 0.02 && t < S6 - 0.02) ? 1 : (t >= S6 - 0.02 && t < C1) ? 3 : (t >= YP - 0.02 && t < SS) ? 2 : 0;
     if (!sc) { m.style.display = 'none'; return; }
     m.style.display = '';
-    let f, dotF;
+    const R = sc === 1 ? RUN : SAN;
+    let u, du;
     if (sc === 1) {
-      f = LOOP * E.inOut(P(t, LD0, LD1 - LD0)); dotF = f;
-      if (t >= LAP0) { const u = ((t - LAP0) / LAPD); dotF = t < LAPS[2] ? LOOP * (u - Math.floor(u)) : LOOP; }
-    } else { f = RN * E.inOut(P(t, YD0, YD1 - YD0)); dotF = f; }
-    const off = RTL * (1 - lenAt(f) / LENS[RN]);
-    RT.forEach(p => { p.style.strokeDashoffset = off.toFixed(1); });
+      u = E.inOut(P(t, LD0, LD1 - LD0)); du = u;
+      if (t >= LAP0) { const w = (t - LAP0) / LAPD; du = t < LAPS[2] ? w - Math.floor(w) : 1; }
+    } else { u = E.inOut(sc === 3 ? P(t, SD0, SD1 - SD0) : P(t, YD0, YD1 - YD0)); du = u; }
+    RTP[0].forEach(p => { p.style.display = sc === 1 ? '' : 'none'; p.style.strokeDashoffset = (1000 * (1 - u)).toFixed(2); });
+    RTP[1].forEach(p => { p.style.display = sc === 1 ? 'none' : ''; p.style.strokeDashoffset = (1000 * (1 - u)).toFixed(2); });
+    $('rb_run').style.opacity = (sc === 1 ? 0.2 : 0.22).toFixed(2);              // santai scenes: the running loop stays faint underneath
+    $('rb_san').style.opacity = (sc === 1 ? 0 : 0.3).toFixed(2);
     $('lp_g').style.opacity = (sc === 1 ? 0.8 * E.outCubic(P(t, LAP0, 0.3)) : 0).toFixed(3);
-    const d = ptAtI(dotF);
+    const d = R.at(du);
     const dt = $('mD'); dt.style.left = d[0].toFixed(1) + 'px'; dt.style.top = d[1].toFixed(1) + 'px';
     dt.style.transform = `scale(${(1 + 0.12 * Math.sin(t * 8)).toFixed(3)})`;
-    const ms = $('mS');                                    // START sits on the red pin; each new lap starts there (pulse)
-    if (pop(ms, t, sc === 1 ? S5 + 0.15 : YP + 0.05, sc === 1 ? { from: 0.2, d: 0.4 } : { from: 0.2, d: 0.4, tout: YD1 - 0.12, dout: 0.12 })) {
-      placeAt('mS', RP[0][0], RP[0][1], 1, 0.5, -30, 0);           // pill just left of the pin (the line runs above and below it)
+    STOPS.forEach((s, i) => {                                       // santai stops pop in as the line reaches them
+      const el = $('ms' + i), t0 = sc === 1 || i === 0 || i === STOPS.length - 1 ? 1e9 : sc === 3 ? SD0 + (SD1 - SD0) * invInOut(s[1]) : YD0 + (YD1 - YD0) * invInOut(s[1]);
+      if (pop(el, t, t0 - 0.05, { from: 0.2, d: 0.3 })) { const q = SAN.at(s[1]); el.style.left = (q[0] - 30).toFixed(1) + 'px'; el.style.top = (q[1] - 30).toFixed(1) + 'px'; }
+    });
+    const ms = $('mS');                                    // START on the red pin (Richiamo); each running lap starts there (pulse)
+    if (pop(ms, t, sc === 1 ? S5 + 0.15 : sc === 3 ? S6 + 0.05 : YP + 0.05, sc === 2 ? { from: 0.2, d: 0.4, tout: YD1 - 0.12, dout: 0.12 } : { from: 0.2, d: 0.4 })) {
+      placeAt('mS', RUN.p[0][0], RUN.p[0][1], 1, 0.5, -30, 0);      // pill just left of the pin (the line runs above and below it)
       if (sc === 1) ms.style.transform += ` scale(${(1 + 0.16 * LAPS.reduce((a, x) => a + bell(P(t, x - 0.08, 0.32)), 0)).toFixed(3)})`;
     }
-    if (pop($('mF'), t, sc === 1 ? 1e9 : YD1 - 0.05, { from: 0.2, d: 0.4 })) placeAt('mF', RP[0][0], RP[0][1], 1, 0.5, -30, 0);   // back at the pin: FINISH
+    if (pop($('mF'), t, sc === 2 ? YD1 - 0.05 : 1e9, { from: 0.2, d: 0.4 })) placeAt('mF', RUN.p[0][0], RUN.p[0][1], 1, 0.5, -22, 0);   // back at the pin: FINISH
+    const gt = sc === 3 ? SD0 + (SD1 - SD0) * invInOut(UG) : 1e9;   // S6: label the green point = the viral scone cafe
+    if (pop($('mG'), t, gt - 0.05, { from: 0.3, d: 0.35 })) placeAt('mG', GD[0], GD[1] + MAPY, 1, 0.5, -34, 0);
     const lp = $('m_loop');
     if (pop(lp, t, sc === 1 ? WS(82) - 0.1 : 1e9, { from: 0.3, d: 0.4, rot: -6 })) { lp.style.left = ((1080 - lp.offsetWidth) / 2).toFixed(1) + 'px'; lp.style.transform += ' rotate(-2deg)'; }
     const rp = $('m_rep');
@@ -210,8 +251,31 @@
       $('m_rn').textContent = n;
       rp.style.transform += ` scale(${(1 + 0.18 * LAPS.reduce((a, x) => a + bell(P(t, x - 0.05, 0.3)), 0)).toFixed(3)})`;
     }
-    const to = $('m_tot');
-    if (pop(to, t, 1e9, { from: 0.3, d: 0.4, rot: 6 })) { to.style.left = ((1080 - to.offsetWidth) / 2).toFixed(1) + 'px'; to.style.transform += ' rotate(1.5deg)'; }
+  }
+  // inverse of E.inOut on [0,1] (bisection), so a stop pops exactly when the drawn line reaches it
+  function invInOut(y) { let lo = 0, hi = 1; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (E.inOut(m) < y) lo = m; else hi = m; } return (lo + hi) / 2; }
+  // PiP: [time the dot leaves, time it arrives, stop index]; the emoji above the dot switches as she names the next place
+  const PMOV = [[C2 - 0.45, C2 + 0.55, 1], [C3 - 0.25, C3 + 0.55, 2], [S7 + 0.05, S7 + 0.9, 3], [GY + 0.0, GY + 0.75, 4],
+    [KD + 0.0, KD + 0.75, 5], [PD + 0.0, PD + 0.75, 6], [MP + 0.0, MP + 0.8, 7], [BK + 0.3, WS(234) + 0.1, 8]];
+  const PIP0 = C1 + 0.02, PIP1 = YP - 0.12;
+  function renderPip(t) {
+    const el = $('pip');
+    const a = E.outBack(P(t, PIP0, 0.4)), z = 1 - E.inCubic(P(t, PIP1, 0.14));
+    if (!show(el, t >= PIP0 && t < PIP1 + 0.14 ? clamp(P(t, PIP0, 0.2)) * z : 0)) return;
+    el.style.transform = `scale(${(0.6 + 0.4 * a).toFixed(4)})`;
+    let u = 0, cur = 0, hop = 0;
+    for (const [m0, m1, k] of PMOV) {
+      if (t >= m0) { const w = E.inOut(P(t, m0, m1 - m0)); u = STOPS[k - 1][1] + (STOPS[k][1] - STOPS[k - 1][1]) * w; cur = k; hop = P(t, m0, 0.35); }
+    }
+    const off = (1000 * (1 - u)).toFixed(2);
+    $('pp_o').style.strokeDashoffset = off; $('pp_y').style.strokeDashoffset = off;
+    const q = SAN.at(u), qx = q[0], qy = q[1] - MAPY;
+    const dd = $('pp_d'); dd.setAttribute('cx', qx.toFixed(1)); dd.setAttribute('cy', qy.toFixed(1));
+    $('pp_et').textContent = STOPS[cur][0];
+    const pe = $('pp_e'), sx = (qx - PV[0]) * PS, sy = (qy - PV[1]) * PS;
+    pe.style.left = clamp(sx - 29, 4, PW - 62).toFixed(1) + 'px';
+    pe.style.top = clamp(sy - 70, 4, PH - 60).toFixed(1) + 'px';
+    pe.style.transform = `scale(${(0.5 + 0.5 * E.outBack(clamp(hop * 1.0))).toFixed(3)}) translateY(${(-4 * Math.abs(Math.sin(t * 5))).toFixed(1)}px)`;
   }
 
   // =====================================================================
@@ -328,6 +392,7 @@
 
   function renderBody(t) {
     renderMap(t);
+    renderPip(t);
     if (t < S2 - 0.3) {                              // hook: only the top scrim behind 'the best WEEKEND MORNING' (reset every frame: render workers)
       $('body11').style.display = 'none';
       $('topg').style.opacity = (E.outCubic(P(t, HF - 0.05, 0.25)) * (1 - E.inCubic(P(t, R0 - 0.15, 0.15)))).toFixed(3);
@@ -335,7 +400,7 @@
     }
     $('body11').style.display = '';
     const tg = (a, b) => E.outCubic(P(t, a, 0.25)) * (1 - E.inCubic(P(t, b - 0.2, 0.2)));
-    $('topg').style.opacity = Math.max(tg(S2, S5), tg(S6, YP), tg(SS, END + 1)).toFixed(3);
+    $('topg').style.opacity = Math.max(tg(S2, S5), tg(C1, YP), tg(SS, END + 1)).toFixed(3);
     // ---- S2 semua lapisan masyarakat (people pop in one by one), jangan terkejut!, glow up
     const o2 = WS(26) - 0.12;
     ee($('s2_k'), t, S2 + 0.05, o2, { dy: 16, dout: 0.12 });
@@ -379,7 +444,7 @@
     ee($('s6_t'), t, WS(100) - 0.08, o6, { dy: 20, dout: 0.12 });
     [0, 1, 2].forEach(i => pop($('cu' + i), t, WS(101) - 0.12 + 0.15 * i, { from: 0.2, d: 0.34, rot: -10, tout: o6, dout: 0.12 }));
     const cf = $('cf');
-    if (ee(cf, t, o6, S7 - 0.12, { dy: 30, dout: 0.14 })) {
+    if (ee(cf, t, C1 + 0.02, S7 - 0.12, { dy: 30, dout: 0.14 })) {
       const cur = CAFE.reduce((c, x, i) => (t >= x - 0.1 ? i : c), 0);
       const sl = cur === 0 ? 0 : lerp(cur - 1, cur, E.inOut(P(t, CAFE[cur] - 0.1, 0.42)));
       $('cfl').style.transform = `translateY(${(-118 * sl).toFixed(1)}px)`;
