@@ -23,7 +23,7 @@
   T.sc = { HF, R0, S1, S2, S3, S4, S5, S6, C1, C2, C3, S7, GY, KD, PD, MP, BK, GM, YP, SS, CT };
 
   // ---------------------------------------------------------------- B-roll (her clips, all at normal speed; rate 0 = still frame)
-  br(0, HF, 'IMG_6587', 2.0);                      // HOOK: her smile at the camera on the bamboo path — text behind her
+  br(0, HF, 'IMG_6587', 7.6);                      // HOOK (client: 'masa i tgh buat cmni'): she turns and shades her eyes, looking out for runners; text behind her
   br(HF, WS(8) - 0.06, 'IMG_6556', 3.15);          // 'Meh I spill': her wide selfie at Gimnasium Maju Johor, the morning crowd behind
   br(WS(8) - 0.06, R0, 'IMG_6565', 1.0);           // 'the best weekend morning route in JB': a runner on the tree-lined path
   br(R0, S2, 'IMG_6554', 6.6);                     // 'Route TAMAN MERDEKA!': the Taman Merdeka sign at the entrance
@@ -66,14 +66,14 @@
   // =====================================================================
   // HOOK
   // =====================================================================
-  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:120px;height:640px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 35%,rgba(6,10,28,.42) 70%,rgba(6,10,28,0) 100%)"></div>`);
+  add(`<div id="topgB" class="behindonly" style="position:absolute;left:0;right:0;top:40px;height:600px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 35%,rgba(6,10,28,.42) 70%,rgba(6,10,28,0) 100%)"></div>`);
   add(`<div id="topg" style="position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(6,10,28,.6) 0%,rgba(6,10,28,.36) 48%,rgba(6,10,28,0) 100%);opacity:0"></div>`);
   add(`<div id="botg" style="position:absolute;left:0;right:0;bottom:0;height:980px;background:linear-gradient(0deg,rgba(6,10,28,.72) 0%,rgba(6,10,28,.42) 50%,rgba(6,10,28,0) 100%);opacity:0"></div>`);
-  // one statement that reads as a question, in the 'behind' pass (between the footage and her cut-out); 'DEKAT JB?' tucks behind her hijab
+  // one statement that reads as a question, in the 'behind' pass (between the footage and her cut-out); the bottom of 'DEKAT JB?' tucks behind her hijab
   add(`<div id="hk1" class="behindonly">
-    ${center(`<span class="ke" style="position:relative;font-size:66px" id="h_kor">korang</span>`, 345, 'h_kor_w')}
-    ${center(`<span class="kb" style="position:relative;font-size:104px" id="h_run">RUNNERS BARU</span>`, 417, 'h_run_w')}
-    ${center(`<span class="kb l" style="position:relative;font-size:146px" id="h_jb">DEKAT JB<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 525, 'h_jb_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:66px" id="h_kor">korang</span>`, 200, 'h_kor_w')}
+    ${center(`<span class="kb" style="position:relative;font-size:104px" id="h_run">RUNNERS BARU</span>`, 272, 'h_run_w')}
+    ${center(`<span class="kb l" style="position:relative;font-size:146px" id="h_jb">DEKAT JB<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 380, 'h_jb_w')}
   </div>`);
   add(`<div id="hk2" style="position:absolute;inset:0;z-index:20">
     ${center(`<span class="stk dark" style="position:relative" id="k_spill">Meh I spill <span class="emo">🤫</span></span>`, 250, 'k_spill_w')}
