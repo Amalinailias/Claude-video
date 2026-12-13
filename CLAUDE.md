@@ -33,6 +33,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
    style set on every frame (reset it when the section is off). Video 10's bottom caption gradient kept a different leftover
    opacity in each worker and the whole video "blinked" (she asked "why the video blinks, not stable the color"). Before a full
    render, render ~60 random times forward on 4 workers and reversed on 1 worker and compare the PNGs.
+   Even with every style set per frame, Chromium can keep an old raster of **scaled + rotated text** (Video 11's bouncing "?" on
+   "DEKAT JB?" came out at a different pose in 11 of 255 frames). Mark such elements `data-rr="<display>"`:
+   `edit-taman-merdeka/render.js` hides them for one repaint before each frame so they are redrawn, then waits two repaints.
 
 ## Style
 - Fonts: Plus Jakarta Sans + Instrument Serif (the AIA-rider video look). No pixel/game fonts.

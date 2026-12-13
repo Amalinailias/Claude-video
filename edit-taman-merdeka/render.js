@@ -47,7 +47,14 @@ const fs = require('fs');
       const j = next++;
       if (j >= jobs.length) break;
       const { t, f } = jobs[j];
-      await p.evaluate(tt => window.renderAt(tt), t);
+      await p.evaluate(async tt => {
+        // [data-rr] elements (scaled + rotated text) keep a cached raster from earlier frames, so the same time looked different
+        // on each worker: hide them for one repaint so they are drawn from scratch, then render and wait two repaints
+        const rr = document.querySelectorAll('[data-rr]');
+        if (rr.length) { rr.forEach(e => { e.style.display = 'none'; }); void document.body.offsetHeight; await new Promise(r => requestAnimationFrame(r)); rr.forEach(e => { e.style.display = e.dataset.rr; }); }
+        window.renderAt(tt);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }, t);
       await p.screenshot({ path: f, omitBackground: true, type: 'png' });
       done++;
       if (done % 300 === 0) console.log(`${done}/${jobs.length} ${((Date.now() - t0) / 1000).toFixed(0)}s`);

@@ -73,7 +73,7 @@
   add(`<div id="hk1" class="behindonly">
     ${center(`<span class="ke" style="position:relative;font-size:66px" id="h_kor">korang</span>`, 200, 'h_kor_w')}
     ${center(`<span class="kb" style="position:relative;font-size:104px" id="h_run">RUNNERS BARU</span>`, 272, 'h_run_w')}
-    ${center(`<span class="kb l" style="position:relative;font-size:146px" id="h_jb">DEKAT JB<span id="h_q" style="display:inline-block;color:#fff">?</span></span>`, 380, 'h_jb_w')}
+    ${center(`<span class="kb l" style="position:relative;font-size:146px" id="h_jb">DEKAT JB<span id="h_q" data-rr="inline-block" style="display:inline-block;color:#fff">?</span></span>`, 380, 'h_jb_w')}
   </div>`);
   add(`<div id="hk2" style="position:absolute;inset:0;z-index:20">
     ${center(`<span class="stk dark" style="position:relative" id="k_spill">Meh I spill <span class="emo">🤫</span></span>`, 250, 'k_spill_w')}
