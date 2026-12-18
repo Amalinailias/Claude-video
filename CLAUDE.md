@@ -124,11 +124,16 @@ These are standing preferences from the owner of this repo. Follow them for ever
   each one transcribed on its own. On her clean phone recording (noise floor −57 dB), DeepFilterNet + the VOICE_CLEAN=2 compressor/EQ
   chain blurred "equipment" into "kriman"; a light `afftdn=nr=6` + the same polish kept every word, so re-transcribe the processed voice.
   Video 12 v2 feedback: "All view wide" (full-frame shots, no crops, no push-in: `PUSHIN=0`), but after seeing it she said
-  **"Xyh la wide kan. Balik ori"**: keep the original framing (hook as a 1.4x crop with the 1.07 settle-in zoom, slow push-in on every
-  shot, a soft zoom pulse on each cut, 2x crops in the overview tiles); `compose8.py` pushes in by default again.
+  **"Xyh la wide kan. Balik ori"**. I first read that as "back to the v1 framing" (hook as a 1.4x crop, slow push-in on every shot, zoom
+  pulses on cuts), but that was wrong: see "I want the phone's view" below. (`compose8.py` still defaults to `PUSHIN=1`; pass `PUSHIN=0`.)
   **"Nk nmpk effect kurus"**: `SLIM=0.15` slims her ~9 % with a horizontal-only remap per shot, centred on her person matte (vertical
   lines such as the pole stay straight, and the field is constant per shot so nothing wobbles); use a lighter 0.10 on close shots where
-  her face is big (`T.slim` per clip; check with `tools/slim_test.py`). Pick the steadiest rep (least sideways jitter in the body track):
+  her face is big (`T.slim` per clip; check with `tools/slim_test.py`). **But she then rejected it**: after v3 she asked "Are u sure? The
+  framing was original?" and sent a screenshot of her raw clip from Photos, then **"I want the phone's view. No change"**. So "ori" =
+  **exactly what her phone shows**: full frame on every shot (hook too, no 1.4x crop), no slow push-in (`PUSHIN=0`), no zoom pulses or
+  shakes (`T.bumps = []`, `T.shakes = []`), no slim (`SLIM=0`, the default). Move the titles instead of zooming the footage (full-frame
+  hook: her head top is at y ≈ 1095, so the lowest title ends by ~1060). When she says something doesn't look "ori", compare against
+  the raw clip as her phone shows it, not only against an earlier preview. Pick the steadiest rep (least sideways jitter in the body track):
   she called a lunge "wobble", then the single-leg squat (the 0:21.7 rep had the most sideways sway; 0:41.65 replaced it). She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
   **"More animated, sound effects, motivations theme"**: a sticker above her head on each move ("LET'S GO! 🔥", "POWER! ⚡", "LAST ONE! 🏆")
   with a `punch`, floating emojis beside her, a "PART 1 done! ✅" stamp + confetti + crowd `cheer`, a boxing `bell_box` into Part 1,

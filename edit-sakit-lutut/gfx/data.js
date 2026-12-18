@@ -1,8 +1,8 @@
 // Video 12 — Sakit Lutut: Recovery Training untuk Runners. Her voiceover, each move shown once with a ×8 badge.
-// Part 1: body weight only (anywhere). Part 2: any pole / tiang for support. Original framing (slow push-in on every shot).
+// Part 1: body weight only (anywhere). Part 2: any pole / tiang for support. Every shot as filmed (full frame, no push-in, no slim).
 // clip/src = source clip + in-point (s). Every time below is from her voiceover (pauses trimmed; 'Cossack squats' and
 // 'Skater squats' cut out at her request: 42.3 s of voice).
-// IMG_6833_inc = IMG_6833 from 177.9 s (2:58, she shakes out her legs and lifts her knee on 'sakit'), 1.4x crop 1544x2744 at (438, 1096).
+// IMG_6833_in = IMG_6833 from 177.9 s (2:58, she shakes out her legs and lifts her knee on 'sakit'), full frame.
 // IMG_6835_d = IMG_6835 from 41.0 s (single-leg squat: the steadiest rep, she called the 0:21.7 one wobbly).
 // IMG_6836_a/b/c/e are cut proxies of IMG_6836 starting at 0 / 58 / 161.5 / 204.6 s. IMG_6835_a starts at 21.3 s.
 // IMG_6835_s = IMG_6835 from 257.0 s (4:17; her side squats, she named 4:18), IMG_6835_g = IMG_6835 from 243.8 s (4:04: walks up,
@@ -40,7 +40,7 @@ window.DATA = {
     ex: [16.5, 18.39, 19.76, 21.08, 22.87, 24.74, 26.64, 29.38, 31.7, 33.63],   // 'Part 1, squats', each name, 'part 2'
     end: 35.28, cl2: 36.43, cl3: 37.17, cta: 38.38, sf: 39.33, nmt: 40.38, vend: 41.85, total: 43.4,
   },
-  knee: [603, 1374],                              // her raised knee on 'sakit' in IMG_6833_inc (the 1.4x hook crop)
+  knee: [650, 1530],                              // her raised knee on 'sakit' in IMG_6833_in (full frame)
   // her box per move in the full frame [x0, y0 (top of head), x1] (person matte, tools/person_box.py): stickers sit above her head
   box: [[580, 1110, 853], [538, 1187, 759], [259, 1072, 632], [500, 1283, 727], [430, 1099, 833], [526, 1128, 783],
         [491, 782, 797], [475, 956, 825], [346, 921, 775], [542, 1109, 1028]],
