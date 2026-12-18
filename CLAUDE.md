@@ -111,6 +111,14 @@ These are standing preferences from the owner of this repo. Follow them for ever
   `blur_sheet.py` sheet; backs of heads and tiny far figures need no blur.
 - Video 11 SFX added in `edit-taman-merdeka/sfx.py`: `coo` + `flutter` (pigeons), `sizzle` (shawarma), `zipline`, `clank` (gym),
   `kick` (football), `aircon` ("sejuk ber-aircond"), `teacup` ("ala-ala British").
+- **Exercise videos** (Video 12, `edit-sakit-lutut/`, "Sakit Lutut Recovery Training untuk Runners"): her camera audio had a festival
+  announcer and a copyrighted song, so it is muted, never used. She asked for a **~40-s cut**: each move shown once for ~2 s (its clearest
+  rep, found with `tools/body_track.py`), one persistent card (part kicker + one purpose line per part + progress bar) with the move's name
+  and a **"×8 kali" badge** ("darab 8 kali, for each"); Part 1 body weight, Part 2 at any pole (tiang); a closing line + one safety line
+  ("Sakit tajam? STOP & jumpa physio"). She records the voiceover afterwards to the preview's pacing, then everything is re-timed to her voice.
+  Use short **segment proxies** (~3 s around each window) from 4K iPhone HLG clips: full-length proxies take too long on 4 cores.
+  `compose8.py` there draws PiP tiles after the frosted mask (else they get blurred) and accepts opaque mask PNGs (saved without alpha).
+  Soleus raises: the rep is the bent-knee heel raise; check the feet by eye (the tracking box's widest point is the straight-leg moment).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

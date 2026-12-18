@@ -1,0 +1,61 @@
+"""Video 12 soundtrack (no voice): original song + synthesised SFX cue sheet, levelled to MIX_LUFS (default -12).
+
+The song is the bed (MUSIC_DB under the SFX), ducked a little under the loud hook hits so they punch through.
+usage: python3 mix12.py <meta.json> <music.wav> <out.wav>
+"""
+import json, os, subprocess, sys, wave
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sfx  # noqa
+
+meta_path, music_path, out = sys.argv[1:4]
+SR = 48000
+meta = json.load(open(meta_path))
+TOTAL = meta['total']
+
+
+def load(f):
+    w = wave.open(f)
+    x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    return x.reshape(-1, w.getnchannels())
+
+
+def save(f, x):
+    w = wave.open(f, 'wb')
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+    w.close()
+
+
+n = int(TOTAL * SR)
+fx = sfx.render_cues([tuple(c) for c in meta['cues']], TOTAL)[:n]
+fx = np.pad(fx, ((0, n - len(fx)), (0, 0)))
+mus = load(music_path)
+if mus.shape[1] == 1:
+    mus = np.repeat(mus, 2, axis=1)
+mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0)))[:n]
+# duck the song a little under loud SFX (fast attack, ~300 ms release)
+hop = 480
+lv = np.sqrt(np.convolve(np.mean(fx ** 2, axis=1), np.ones(hop) / hop, mode='same'))[::hop]
+act = np.clip((20 * np.log10(lv + 1e-6) + 30) / 14, 0, 1)
+sm = np.zeros_like(act)
+for i in range(1, len(act)):
+    k = 0.5 if act[i] > sm[i - 1] else 0.03
+    sm[i] = sm[i - 1] + k * (act[i] - sm[i - 1])
+duck = -float(os.environ.get('DUCK_DB', '4')) * np.interp(np.arange(n) / hop, np.arange(len(sm)), sm)
+music = mus * (10 ** ((float(os.environ.get('MUSIC_DB', '-7')) + duck) / 20))[:, None]
+mix = music + fx * (10 ** (float(os.environ.get('FX_DB', '0')) / 20))
+tmp = out + '.pre.wav'
+save(tmp, mix * 0.5)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=2.0,alimiter=limit=0.89:attack=2:release=60:level=disabled', '-ar', str(SR), out], check=True)
+os.remove(tmp)
+r = subprocess.run(['ffmpeg', '-v', 'info', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+I = float(r.rsplit('Integrated loudness:', 1)[1].split('I:', 1)[1].split('LUFS')[0])
+g = float(os.environ.get('MIX_LUFS', '-12')) - I
+tmp2 = out + '.loud.wav'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-af', f'volume={g:.2f}dB,alimiter=limit=0.89:attack=3:release=80:level=disabled', '-ar', str(SR), tmp2], check=True)
+os.replace(tmp2, out)
+x = load(out)
+print('mix', round(I, 1), '->', os.environ.get('MIX_LUFS', '-12'), 'LUFS; peak', round(float(np.max(np.abs(x))), 3), 'len', round(len(x) / SR, 2))
