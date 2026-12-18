@@ -58,8 +58,9 @@
   // Neon ORANGE + black-blue outline.
   // Hook: 'lepas lari, SAKIT LUTUT?' (pain flash on her knee) -> 'meh I spill' -> 'recovery training lutut PALING SIMPLE & BERKESAN'
   //       + 'tanpa equipment', the titles behind her (cut-out in front).
-  // Overview: 'senang je, ada 2 PART' with two video tiles (Part 1 body weight / Part 2 any pole) + '×8 setiap satu!'.
-  // Parts: one persistent card (kicker + purpose of the part, progress bar); each move slides in for ~2 s with a ×8 badge.
+  // Overview: 'ada 2 PART' with two video tiles (Part 1 body weight / Part 2 any pole) + '×8 kali each!'.
+  // Parts: one persistent card (kicker + purpose of the part, progress bar); each move slides in on its name with a ×8 badge.
+  // All times come from her voiceover (D.vo).
   // Closing: 'slow & steady, LUTUT HAPPY, LARI PUN HAPPY!' + safety line + save & share + name tag.
   // =====================================================================
   const T = {};
@@ -67,32 +68,32 @@
   const br = (t0, t1, clip, src, rate = 1) => BR.push([+t0.toFixed(3), +t1.toFixed(3), clip, +src.toFixed(3), +rate.toFixed(4)]);
   const center = (html, top, id) => `<div class="abs" style="left:0;right:0;top:${top}px;display:flex;justify-content:center"><div id="${id}" style="position:relative">${html}</div></div>`;
 
-  const HK = 5.6;                                  // hook ends (music drop) -> overview
-  const OVD = 4.2;                                 // overview: 2 PART tiles + ×8 (the hook clip proxy ends at 9.9 s)
-  const P1 = HK + OVD;                             // Part 1 starts
-  const X = D.ex;                                  // [{part, name, sub, clip, src, dur?}]
-  const DUR = X.map(x => x.dur || 2.0);
-  const EX = []; let acc = P1; X.forEach((_, i) => { EX.push(+acc.toFixed(3)); acc += DUR[i]; });
-  const END = +acc.toFixed(3);                     // closing line, safety line, save & share, name tag
+  const V = D.vo;                                  // timeline from her voiceover
+  const HK = V.hk;                                 // 'Ada 2 part' -> overview (music drop)
+  const P1 = V.ex[0];                              // 'Part 1, squats'
+  const X = D.ex;                                  // [{part, name, sub, clip, src}]
+  const EX = V.ex.slice();
+  const END = V.end;                               // 'slow dengan steady je' -> closing
+  const DUR = EX.map((e, i) => (i < EX.length - 1 ? EX[i + 1] : END) - e);
   const P2i = X.findIndex(x => x.part === 2), P2 = EX[P2i];
   const NP = [P2i, X.length - P2i];                // exercises per part
   const KI = X.map((x, i) => (x.part === 2 ? i - P2i : i));   // index inside its part
-  const SF = END + 1.5;                            // safety line
-  const CTA = END + 2.3;
-  const TOTAL = +(END + 4.8).toFixed(3);
+  const SF = V.sf;                                 // safety line
+  const CTA = V.cta;                               // 'save dan share'
+  const TOTAL = V.total;
   D.total = TOTAL;
 
   // ---- B-roll: hook = 1.4x crop from her 4K clip (src 44.6 s: looking down at her knee, then a deep squat); it keeps
   // running under the frosted overview. Tiles: native 4K crops of the squats (Part 1) and the pole wall sit (Part 2).
-  const TL = [HK + 0.15, HK + 1.7];                // tile pops: 'Part 1 …' / 'Part 2 …'
-  const X8 = HK + 2.9;                             // 'setiap satu, buat 8 kali!'
-  br(0, P1, 'IMG_6833_hk2', 1.1);
+  const TL = V.tl;                                 // tile pops: 'Part 1 …' / 'Part 2 …'
+  const X8 = V.x8;                                 // 'semua ni buat 8 kali each!'
+  br(0, P1, 'IMG_6833_hk3', 0.0);                  // knee look -> squat -> stands -> squat, then under the frosted overview
   X.forEach((x, i) => br(EX[i], EX[i] + DUR[i], x.clip, x.src));
   br(END, TOTAL, D.endClip, D.endSrc);
-  T.pip = [[TL[0], P1, 'IMG_6833_t1', 0.0, 66, 560, 440, 782, 'pop', 0, 0],
-           [TL[1], P1, 'IMG_6836_t2', 0.0, 574, 560, 440, 782, 'pop', 0, 0]];
+  T.pip = [[TL[0], P1, 'IMG_6833_t1b', 0.0, 66, 560, 440, 782, 'pop', 0, 0],
+           [TL[1], P1, 'IMG_6836_t2b', 0.0, 574, 560, 440, 782, 'pop', 0, 0]];
   T.fe = { t0: 0, t1: HK, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.07, d: 0.55 };   // text behind her (no frame)
-  const SL1 = 0.42, SL2 = 2.72;                    // 'SAKIT LUTUT?' slams on the pain stab; 'PALING SIMPLE' as she stands up
+  const SL1 = V.sl1, SL2 = V.sl2;                  // 'SAKIT LUTUT?' slams on 'sakit'; 'PALING SIMPLE' on 'paling'
   T.bumps = [[SL1, 0.035, 'g'], [SL2, 0.025, 'g'], [P1, 0.02, 'g']].concat(EX.slice(1).map(t => [t, 0.015, 'g']));
   T.shakes = [[SL1, 9, 0.38], [SL2, 6, 0.3]];
   T.broll = BR; T.hk = HK; T.p1 = P1; T.p2 = P2; T.ex = EX; T.end = END; T.cta = CTA;
@@ -120,50 +121,50 @@
     </div>
     <div class="bang" id="pn_b" style="left:340px;top:1250px">!!</div>
     <div class="stk white" id="h_sp" style="left:650px;top:850px">meh I spill <span class="emo">👇</span></div>
-    <div class="stk lime" id="h_eq" style="left:600px;top:1215px"><span class="emo">✅</span>tanpa equipment!</div>
+    <div class="stk lime" id="h_eq" style="left:236px;top:1215px"><span class="emo">✅</span>tak guna equipment langsung!</div>
   </div>`);
 
   function renderHook(t) {
     const on = t < HK + 0.3;
     $('hk').style.display = on ? '' : 'none'; $('hkB').style.display = on ? '' : 'none';
     if (!on) { $('topgB').style.opacity = '0'; return; }               // reset: frames render out of order on 4 workers
-    const OUT = HK - 0.22, AO = SL2 - 0.17;
+    const OUT = HK - 0.22, AO = V.rec - 0.12;
     $('topgB').style.opacity = (E.outCubic(P(t, 0, 0.35)) * (1 - E.inCubic(P(t, OUT, 0.22)))).toFixed(3);
     ee($('h_a1'), t, 0.06, AO, { dy: 26, blur: 10, din: 0.4, dout: 0.18 });
     pop($('h_a2'), t, SL1, { from: 1.9, d: 0.4, rot: -4, tout: AO, dout: 0.18 });
-    ee($('h_b1'), t, SL2 - 0.1, OUT, { dy: 26, blur: 10, din: 0.35, dout: 0.18 });
+    ee($('h_b1'), t, V.rec - 0.06, OUT, { dy: 26, blur: 10, din: 0.35, dout: 0.18 });
     pop($('h_b2'), t, SL2, { from: 1.9, d: 0.4, rot: -4, tout: OUT, dout: 0.18 });
-    pop($('h_b3'), t, SL2 + 0.12, { from: 1.9, d: 0.4, rot: 3, tout: OUT, dout: 0.18 });
-    // pain flash on the knee: heartbeat pulses, shock lines, '!!'
-    const pa = P(t, 0.02, 0.18), pb = E.inCubic(P(t, 1.05, 0.25));
+    pop($('h_b3'), t, V.berk, { from: 1.9, d: 0.4, rot: 3, tout: OUT, dout: 0.18 });
+    // pain flash on the knee (she is looking down at it): heartbeat pulses, shock lines, '!!'
+    const pa = P(t, SL1 - 0.4, 0.18), pb = E.inCubic(P(t, SL1 + 0.62, 0.25));
     const po = pa * (1 - pb);
     if (show($('pn'), po)) {
-      const beat = 0.5 * bell(P(t, 0.05, 0.32)) + 0.6 * bell(P(t, 0.42, 0.32)) + 0.35 * bell(P(t, 0.78, 0.3));
+      const beat = 0.5 * bell(P(t, SL1 - 0.37, 0.32)) + 0.6 * bell(P(t, SL1, 0.32)) + 0.35 * bell(P(t, SL1 + 0.36, 0.3));
       $('pn_g').style.transform = `scale(${(0.75 + 0.5 * beat).toFixed(3)})`;
       $('pn_g').style.opacity = (0.55 + 0.45 * beat).toFixed(3);
-      $('pn_r').style.transform = `scale(${(0.6 + 0.4 * E.outBack(P(t, 0.02, 0.3)) + 0.25 * beat).toFixed(3)})`;
-      $('pn_s').style.transform = `scale(${(0.7 + 0.3 * E.outBack(P(t, 0.05, 0.3)) + 0.12 * beat).toFixed(3)})`;
+      $('pn_r').style.transform = `scale(${(0.6 + 0.4 * E.outBack(P(t, SL1 - 0.4, 0.3)) + 0.25 * beat).toFixed(3)})`;
+      $('pn_s').style.transform = `scale(${(0.7 + 0.3 * E.outBack(P(t, SL1 - 0.37, 0.3)) + 0.12 * beat).toFixed(3)})`;
     }
-    pop($('pn_b'), t, 0.12, { from: 0.3, d: 0.3, rot: -18, tout: 1.05, dout: 0.22, base: 'rotate(-12deg)' });
-    pop($('h_sp'), t, 1.9, { from: 0.4, d: 0.38, rot: 10, tout: OUT, dout: 0.18, base: 'rotate(4deg)' });
-    pop($('h_eq'), t, 3.5, { from: 0.4, d: 0.38, rot: -10, tout: OUT, dout: 0.18, base: 'rotate(-3deg)' });
+    pop($('pn_b'), t, SL1 - 0.3, { from: 0.3, d: 0.3, rot: -18, tout: SL1 + 0.62, dout: 0.22, base: 'rotate(-12deg)' });
+    pop($('h_sp'), t, V.meh, { from: 0.4, d: 0.38, rot: 10, tout: OUT, dout: 0.18, base: 'rotate(4deg)' });
+    pop($('h_eq'), t, V.eqp, { from: 0.4, d: 0.38, rot: -10, tout: OUT, dout: 0.18, base: 'rotate(-3deg)' });
   }
 
   // =====================================================================
-  // OVERVIEW — 'senang je, ada 2 PART': frosted background, two video tiles (drawn by the compositor), labels, ×8
+  // OVERVIEW — 'ada 2 PART': frosted background, two video tiles (drawn by the compositor), labels, ×8
   // =====================================================================
   add(`<div id="ov" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div class="gl" id="ovbg" style="left:0;top:0;width:1080px;height:1920px;border-radius:0;border:0;padding:0;box-shadow:none;background:rgba(6,10,28,.34)"></div>
-    ${center(`<span class="ke" style="position:relative;font-size:84px" id="ov_t1">senang je, ada</span>`, 258, 'ov_t1_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:84px" id="ov_t1">ada</span>`, 258, 'ov_t1_w')}
     ${center(`<span class="kb l" style="position:relative;font-size:124px" id="ov_t2">2 PART <span class="emo" style="-webkit-text-stroke:0">👇</span></span>`, 356, 'ov_t2_w')}
-    ${[['PART 1', 'body weight je', '🙌', 'buat kat mana-mana'], ['PART 2', 'cari any tiang', '🧍‍♀️', 'sandar &amp; pegang untuk support']].map((l, k) => `
+    ${[['PART 1', 'body weight je', '🙌', 'buat dekat mana-mana'], ['PART 2', 'mana-mana tiang', '🧍‍♀️', 'sandar &amp; pegang untuk support']].map((l, k) => `
       <div class="abs ovl" id="ovl${k}" style="left:${59 + 508 * k}px;top:1380px;width:454px;text-align:center">
         <div class="xt2">${l[0]}</div>
         <div class="ovh">${l[1]} <span class="emo">${l[2]}</span></div>
         <div class="ovs">${l[3]}</div>
       </div>`).join('')}
     <div id="ov8" class="abs" style="left:0;right:0;top:1630px;display:flex;justify-content:center">
-      <div class="stk lime" id="ov8_p" data-rr="inline-flex" style="position:relative;font-size:46px"><b style="font-size:58px;letter-spacing:-.02em">×8</b><i style="font:italic 400 48px/1 'ISerif'">setiap satu!</i><span class="emo">💪</span></div></div>
+      <div class="stk lime" id="ov8_p" data-rr="inline-flex" style="position:relative;font-size:46px"><b style="font-size:58px;letter-spacing:-.02em">×8</b><i style="font:italic 400 48px/1 'ISerif'">kali each!</i><span class="emo">💪</span></div></div>
   </div>`);
   $('ov8').dataset.d = 'flex';
 
@@ -187,7 +188,7 @@
   add(`<div id="xc" class="gl" style="top:110px;padding:30px 40px 34px">
     <div class="xk" style="position:relative">
       <span id="xk1">PART 1 · <i>body weight je</i> <span class="emo" style="font-size:30px">🙌</span></span>
-      <span id="xk2" style="position:absolute;left:0;top:0">PART 2 · <i>cari any tiang</i> <span class="emo" style="font-size:30px">🧍‍♀️</span></span>
+      <span id="xk2" style="position:absolute;left:0;top:0">PART 2 · <i>mana-mana tiang</i> <span class="emo" style="font-size:30px">🧍‍♀️</span></span>
       <b id="xn">1/${NP[0]}</b></div>
     <div class="xw" style="position:relative">
       <span id="xw1"><span class="emo">🎯</span>${D.purpose[0]}</span>
@@ -202,7 +203,7 @@
     </div>
   </div>`);
   add(`<div id="p2s" class="abs" style="left:0;right:0;top:1250px;display:flex;justify-content:center">
-    <div class="stk lime" id="p2s_p" data-rr="inline-flex" style="position:relative;font-size:50px">PART 2 <i style="font-size:54px">· cari any tiang!</i><span class="emo">🧍‍♀️</span></div></div>`);
+    <div class="stk lime" id="p2s_p" data-rr="inline-flex" style="position:relative;font-size:50px">PART 2 <i style="font-size:54px">· cari mana-mana tiang!</i><span class="emo">🧍‍♀️</span></div></div>`);
   $('p2s').dataset.d = 'flex';
   let XH = null, XPAD = 0;
   function initCard() {                            // once, after the fonts are in: shrink long names to fit, measure the slides
@@ -271,14 +272,14 @@
   // =====================================================================
   add(`<div id="cl" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="clg" style="position:absolute;left:0;right:0;top:190px;height:640px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.45) 26%,rgba(6,10,28,.45) 78%,rgba(6,10,28,0) 100%)"></div>
-    ${center(`<span class="ke" style="position:relative;font-size:84px" id="cl1">buat slow &amp; steady,</span>`, 262, 'cl1_w')}
+    ${center(`<span class="ke" style="position:relative;font-size:84px" id="cl1">slow dengan steady je,</span>`, 262, 'cl1_w')}
     ${center(`<span class="kb l" style="position:relative;font-size:118px" id="cl2">LUTUT HAPPY,</span>`, 366, 'cl2_w')}
     ${center(`<span class="kb" style="position:relative;font-size:96px" id="cl3">LARI PUN HAPPY! <span class="emo" style="-webkit-text-stroke:0">🧡</span></span>`, 506, 'cl3_w')}
   </div>`);
   add(`<div id="sf" class="abs" style="left:0;right:0;top:668px;display:flex;justify-content:center">
     <div class="stk dark" id="sf_p" data-rr="inline-flex" style="position:relative;font-size:34px"><span class="emo" style="font-size:38px">⚠️</span>Sakit tajam? <b style="color:var(--lime)">STOP</b> &amp; jumpa physio</div></div>`);
   add(`<div id="cta" class="abs" style="left:0;right:0;top:1500px;display:flex;justify-content:center">
-    <div class="stk lime" id="cta_p" data-rr="inline-flex" style="position:relative"><span class="emo">🔖</span>save & share dengan geng run!</div></div>`);
+    <div class="stk lime" id="cta_p" data-rr="inline-flex" style="position:relative;font-size:36px"><span class="emo">🔖</span>save &amp; share dengan geng runners korang!</div></div>`);
   add(`<div id="nmt" class="abs" style="left:0;right:0;top:1620px;display:flex;justify-content:center"><div style="display:inline-flex;align-items:center;gap:14px;padding:14px 30px 14px 16px;border-radius:999px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)">
       <span style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FF7A00,#FFB15C);display:flex;align-items:center;justify-content:center;font-size:30px" class="emo">🏃‍♀️</span>
       <span style="font:800 40px/1 'PJS';color:#0A1230">Amalina Ilias</span></div></div>`);
@@ -290,13 +291,13 @@
     show($('cl'), 1);
     $('clg').style.opacity = E.outCubic(P(t, END, 0.35)).toFixed(3);
     ee($('cl1'), t, END + 0.08, 1e9, { dy: 26, blur: 10, din: 0.4 });
-    pop($('cl2'), t, END + 0.35, { from: 1.8, d: 0.4, rot: -4 });
-    pop($('cl3'), t, END + 0.75, { from: 1.8, d: 0.4, rot: 3 });
+    pop($('cl2'), t, V.cl2, { from: 1.8, d: 0.4, rot: -4 });
+    pop($('cl3'), t, V.cl3, { from: 1.8, d: 0.4, rot: 3 });
     show($('sf'), t >= SF - 0.05 ? 1 : 0);
     pop($('sf_p'), t, SF, { from: 0.5, d: 0.4, rot: -5 });
     show($('cta'), t >= CTA - 0.05 ? 1 : 0);
     pop($('cta_p'), t, CTA, { from: 0.4, d: 0.4, rot: -6, base: 'rotate(-2deg)' });
-    ee($('nmt'), t, CTA + 0.45, 1e9, { dy: 30, blur: 6, din: 0.45 });
+    ee($('nmt'), t, V.nmt, 1e9, { dy: 30, blur: 6, din: 0.45 });
   }
 
   function renderBody(t) { renderOverview(t); renderEx(t); renderEnd(t); }
@@ -308,32 +309,33 @@
   // =====================================================================
   const C = [];
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g]);
-  // ---- HOOK: lepas lari, SAKIT LUTUT? (pain on the knee) -> meh I spill -> PALING SIMPLE & BERKESAN -> tanpa equipment
-  q(0.0, 'heartbeat', -9); q(0.4, 'heartbeat', -9);
-  q(0.02, 'shock', -12); q(0.04, 'glitch', -15); q(0.08, 'whoosh_up', -18); q(0.12, 'pop', -13);
-  q(0.0, 'shock_big', -5);                                           // its stab lands on SAKIT LUTUT? (0.42)
+  // ---- HOOK: lepas lari, SAKIT LUTUT? (pain on the knee) -> meh I spill -> PALING SIMPLE & BERKESAN -> tak guna equipment
+  q(SL1 - 0.45, 'heartbeat', -10); q(SL1 - 0.05, 'heartbeat', -10);
+  q(SL1 - 0.4, 'shock', -13); q(SL1 - 0.38, 'glitch', -16); q(SL1 - 0.34, 'whoosh_up', -19); q(SL1 - 0.3, 'pop', -14);
+  q(SL1 - 0.42, 'shock_big', -5);                                    // its stab lands on SAKIT LUTUT?
   q(SL1 - 0.02, 'boom', -7); q(SL1, 'impact', -10);
-  q(1.9, 'pop', -12); q(1.92, 'swipe', -17);
-  q(SL2 - 0.18, 'whoosh', -14); q(SL2 - 0.02, 'boom', -6); q(SL2, 'impact', -9); q(SL2 + 0.12, 'pop', -14);
-  q(3.5, 'pop', -13); q(3.55, 'ding', -14);
-  q(HK - 0.3, 'whoosh_long', -14);
-  // ---- OVERVIEW: 2 PART -> tile 1, tile 2 -> ×8 setiap satu
+  q(V.meh, 'pop', -13); q(V.meh + 0.02, 'swipe', -18);
+  q(V.rec - 0.1, 'whoosh', -17);
+  q(SL2 - 0.18, 'whoosh', -15); q(SL2 - 0.02, 'boom', -7); q(SL2, 'impact', -10); q(V.berk, 'pop', -14);
+  q(V.eqp, 'pop', -13); q(V.eqp + 0.05, 'ding', -15);
+  q(HK - 0.3, 'whoosh_long', -15);
+  // ---- OVERVIEW: 2 PART -> tile 1, tile 2 -> ×8 kali each
   q(HK + 0.02, 'pop', -12);
   q(TL[0], 'count1', -9); q(TL[1], 'count2', -9);
   q(TL[0] + 0.25, 'pop_lo', -17); q(TL[1] + 0.25, 'pop_lo', -17);
-  q(X8, 'pop', -11); q(X8 + 0.04, 'cling4', -13);
+  q(X8, 'pop', -12); q(X8 + 0.04, 'cling4', -14);
   q(P1 - 0.25, 'whoosh', -15);
   // ---- PARTS: a rising level-up as each move lands (restarts for Part 2), a swipe as the card slides, a pop for the ×8 badge
   X.forEach((x, i) => {
     if (i > 0) q(EX[i] - 0.14, 'swipe', -17);
-    q(EX[i] + 0.05 - 0.22, 'part' + (KI[i] + 1), -9);
-    q(EX[i] + 0.14, 'pop_lo', -19);
+    q(EX[i] + 0.05 - 0.22, 'part' + (KI[i] + 1), -12);
+    q(EX[i] + 0.14, 'pop_lo', -21);
   });
   q(P2 + 0.06, 'tada', -12); q(P2 + 0.08, 'pop', -12);              // Part 2 stinger
   // ---- ENDING: closing line, safety line, save & share, name tag
-  q(END - 0.12, 'whoosh', -15); q(END + 0.35, 'pop', -12); q(END + 0.36, 'impact_soft', -14); q(END + 0.75, 'pop', -12); q(END + 0.8, 'sparkle_up', -14);
+  q(END - 0.12, 'whoosh', -16); q(V.cl2, 'pop', -13); q(V.cl2 + 0.01, 'impact_soft', -15); q(V.cl3, 'pop', -13); q(V.cl3 + 0.05, 'sparkle_up', -15);
   q(SF, 'notif', -14);
-  q(CTA - 0.02, 'pop', -11); q(CTA + 0.45, 'ding', -15); q(CTA + 0.7, 'jingle_end', -10);
+  q(CTA - 0.02, 'pop', -12); q(V.nmt, 'ding', -16); q(V.vend + 0.05, 'jingle_end', -11);
   window.CUES = C;
   window.TIMES = T;
 

@@ -119,6 +119,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Use short **segment proxies** (~3 s around each window) from 4K iPhone HLG clips: full-length proxies take too long on 4 cores.
   `compose8.py` there draws PiP tiles after the frosted mask (else they get blurred) and accepts opaque mask PNGs (saved without alpha).
   Soleus raises: the rep is the bent-knee heel raise; check the feet by eye (the tracking box's widest point is the straight-leg moment).
+  Her voiceover (49.6 s) → `tools/vo_edl.py` trims only pauses ≥ 0.3 s to 0.22 s (45.9 s; she chose natural speed over 1.1x for ~40 s).
+  Whisper word times drifted up to ~0.5 s in the list of names, so the clip cuts come from energy "speech bursts" of the trimmed voice,
+  each one transcribed on its own. On her clean phone recording (noise floor −57 dB), DeepFilterNet + the VOICE_CLEAN=2 compressor/EQ
+  chain blurred "equipment" into "kriman"; a light `afftdn=nr=6` + the same polish kept every word, so re-transcribe the processed voice.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
