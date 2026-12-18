@@ -1129,6 +1129,68 @@ def teacup():
 LIB.update({'coo': coo, 'flutter': flutter, 'sizzle': sizzle, 'zipline': zipline, 'clank': clank, 'kick': kick, 'aircon': aircon, 'teacup': teacup})
 
 
+
+# ---- Video 12 (motivational theme): crowd cheer, air horn, punch, boxing bell -------------------------------------------
+def cheer(d=2.2, n=70):
+    """stadium crowd 'yeaah!': many voiced 'ah' formants + a whistle or two"""
+    out = np.zeros((int((d + 0.8) * SR), 2))
+    for i in range(n):
+        st = _SEED.uniform(0, 0.35)
+        dd = _SEED.uniform(0.7, d - st)
+        tt = t_axis(dd)
+        f0 = _SEED.uniform(170, 330) * (1 + 0.12 * np.minimum(1, tt / 0.25))    # rising 'yeah'
+        f0 = f0 * (1 + 0.01 * np.sin(2 * np.pi * _SEED.uniform(4, 7) * tt))
+        ph = 2 * np.pi * np.cumsum(f0) / SR
+        x = sum(np.sin(k * ph) / k for k in range(1, 12))
+        x = 0.6 * norm(_bp(x, 600, 2600)) + 0.5 * norm(_bp(_SEED.standard_normal(len(tt)), 700, 4200))   # voiced + breathy
+        env = np.minimum(1, tt / 0.06) * np.minimum(1, (dd - tt) / 0.35) ** 1.5
+        c = stereo(x * env * _SEED.uniform(0.4, 1.0), _SEED.uniform(-0.9, 0.9))
+        o = int(st * SR); out[o:o + len(c)] += c[: len(out) - o]
+    for st in (0.25, 0.7):                     # two-finger whistles
+        tt = t_axis(0.5)
+        f = 2400 + 700 * np.sin(np.pi * tt / 0.5)
+        w = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.5) ** 0.5
+        o = int(st * SR); out[o:o + len(w)] += stereo(w * 0.35, _SEED.uniform(-0.6, 0.6))
+    out = reverb(norm(out) * 0.8, decay=1.6, mix=0.35, bright=5000)
+    return out / (np.max(np.abs(out)) + 1e-9) * 0.8
+
+
+def airhorn(d=0.95):
+    """stadium air horn 'BWAAAP' (three bursts)"""
+    out = np.zeros(int((d + 0.5) * SR))
+    for st, dd in ((0.0, 0.16), (0.2, 0.16), (0.4, d - 0.4)):
+        tt = t_axis(dd)
+        f = 466.16 * (1 - 0.03 * np.exp(-tt * 30))
+        x = sum(signal.sawtooth(2 * np.pi * f * det * tt + _SEED.uniform(0, 6)) for det in (0.995, 1.0, 1.006, 1.5, 1.503))
+        x = np.tanh(2.2 * _lp(x, 3400)) * np.minimum(1, tt / 0.012) * np.minimum(1, (dd - tt) / 0.03)
+        o = int(st * SR); out[o:o + len(x)] += x
+    return reverb(stereo(norm(out) * 0.7), decay=0.9, mix=0.22)
+
+
+def punch():
+    """boxing punch 'thwack' (body hit + slap), for the motivational stickers"""
+    d = 0.5
+    tt = t_axis(d)
+    body = np.sin(2 * np.pi * np.cumsum(110 + 120 * np.exp(-tt * 40)) / SR) * np.exp(-tt * 16)
+    slap = _bp(_SEED.standard_normal(len(tt)), 700, 5000) * np.exp(-tt * 55)
+    x = np.tanh(1.8 * (norm(body) * 0.9 + norm(slap) * 0.6))
+    return reverb(stereo(norm(x) * 0.8), decay=0.35, mix=0.12)
+
+
+def bell_box(d=1.6):
+    """boxing ring bell: ding-ding"""
+    out = np.zeros(int((d + 0.4) * SR))
+    for st in (0.0, 0.22):
+        tt = t_axis(d)
+        x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * k) for f, a, k in ((1180, 1.0, 2.6), (2950, 0.5, 4.0), (4410, 0.3, 6.0), (590, 0.3, 3.0)))
+        x *= np.minimum(1, tt / 0.002)
+        o = int(st * SR); out[o:o + len(x)] += x[: len(out) - o]
+    return reverb(stereo(norm(out) * 0.6), decay=1.0, mix=0.2)
+
+
+LIB.update({'cheer': cheer, 'airhorn': airhorn, 'punch': punch, 'bell_box': bell_box})
+
+
 def render_cues(cues, total):
     """cues: list of (time, name, gain_db). Returns stereo mix."""
     out = np.zeros((int((total + 3) * SR), 2))

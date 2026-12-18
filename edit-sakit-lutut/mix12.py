@@ -2,7 +2,7 @@
 
 Without a voice the song is the bed (MUSIC_DB under the SFX). With VOICE=<processed voice wav> the song sits MUSIC_UNDER dB
 (default 7) under the voice's loudness and ducks MUSIC_DUCK_DB (default 5) more while she speaks: ~12 dB under her voice.
-The song also ducks a little under loud SFX so the hook hits punch through.
+The song also ducks a little under loud SFX so the hook hits punch through. OUTRO_DB lifts it after her last word.
 usage: [VOICE=voice.wav] python3 mix12.py <meta.json> <music.wav> <out.wav>
 """
 import json, os, subprocess, sys, wave
@@ -73,6 +73,11 @@ if os.environ.get('VOICE'):
         k = 0.45 if va[i] > vs[i - 1] else 0.022
         vs[i] = vs[i - 1] + k * (va[i] - vs[i - 1])
     duck = duck - float(os.environ.get('MUSIC_DUCK_DB', '5')) * np.interp(np.arange(n) / hop, np.arange(len(vs)), vs)
+    od = float(os.environ.get('OUTRO_DB', '0'))                     # v12 v2: the song lifts after her last word ('you got THIS!')
+    if od and (va > 0.5).any():
+        te = (np.flatnonzero(va > 0.5)[-1] + 1) * hop / SR
+        duck = duck + od * np.clip((np.arange(n) / SR - te) / 0.25, 0, 1)
+        print('outro lift from', round(te, 2), 's', flush=True)
     music = mus * (10 ** ((base + duck) / 20))[:, None]
 else:
     music = mus * (10 ** ((float(os.environ.get('MUSIC_DB', '-7')) + duck) / 20))[:, None]

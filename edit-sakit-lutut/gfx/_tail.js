@@ -2,6 +2,7 @@
   // SFX cue sheet (time, name, gain dB) — all synthesised, copyright-free, on top of the original song.
   // Hook: heartbeat + pain stab on the knee, a loud swell-stab and boom on SAKIT LUTUT?, a second boom on PALING SIMPLE.
   // Overview: count1/count2 as the two part tiles pop, a cling on ×8. Parts: a rising level-up per move, a swipe per slide.
+// Motivational theme (v2): boxing bell into Part 1, a punch per sticker, stamp + crowd cheer at Part 2, air horn + cheer at the end.
   // 'name:arg' sets a sound's length.
   // =====================================================================
   const C = [];
@@ -28,9 +29,18 @@
     q(EX[i] + 0.05 - 0.22, 'part' + (KI[i] + 1), -12);
     q(EX[i] + 0.14, 'pop_lo', -21);
   });
-  q(P2 + 0.06, 'tada', -12); q(P2 + 0.08, 'pop', -12);              // Part 2 stinger
+  // ---- MOTIVATION: a boxing bell as Part 1 starts ('round 1'), a punch for every sticker, PART 1 DONE stamp + cheer + confetti,
+  // a coach's whistle on the Part 2 stinger
+  q(P1 - 0.55, 'bell_box', -17);
+  X.forEach((x, i) => { if (x.mot) q(EX[i] + 0.45, 'punch', -15); });
+  q(P2 - 0.02, 'stamp', -11); q(P2, 'cheer', -19); q(P2 + 0.03, 'sparkle_up', -18);
+  q(P2 + 1.0, 'pop', -13); q(P2 + 0.98, 'coach_whistle', -19);      // Part 2 stinger
   // ---- ENDING: closing line, safety line, save & share, name tag
   q(END - 0.12, 'whoosh', -16); q(V.cl2, 'pop', -13); q(V.cl2 + 0.01, 'impact_soft', -15); q(V.cl3, 'pop', -13); q(V.cl3 + 0.05, 'sparkle_up', -15);
+  q(V.cl2 + 0.04, 'cling3', -16);                                     // her thumbs-up
+  q(V.cl3 - 0.08, 'swipe', -18);                                      // cut back to the pole shot
+  q(V.cl3, 'cheer', -21);                                             // confetti
+  q(V.vend + 0.03, 'whoosh', -15); q(V.vend + 0.15, 'boom', -11); q(V.vend + 0.12, 'airhorn', -17); q(V.vend + 0.1, 'cheer', -15);   // you got THIS!
   q(SF, 'notif', -14);
   q(CTA - 0.02, 'pop', -12); q(V.nmt, 'ding', -16); q(V.vend + 0.05, 'jingle_end', -11);
   window.CUES = C;

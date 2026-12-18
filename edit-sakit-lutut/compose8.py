@@ -3,6 +3,10 @@
 
 usage: python3 compose7.py <clips_dir> <ovl> <audio.wav> <out.mp4> [--preview] [--mask <dir>] [--behind <dir>]
 env: LIMIT=<s> START=<s>
+     SLIM=<a> (video 12 v2): slims her a little: a horizontal-only remap per B-roll item, x_src = x + a(x-cx)exp(-((x-cx)/R)^2),
+     centred on her (person matte of 5 frames of the item, R = 1.6 x her half-width). It depends on x only, so vertical lines
+     (the pole) stay straight, and it is constant over each item, so the background never wobbles. 0.15 -> ~9 % narrower.
+     PUSHIN=1 restores the old slow push-in on every shot (v12 v2: all views wide, no push-in).
 """
 import json, math, os, subprocess, sys
 import numpy as np, cv2
@@ -25,6 +29,7 @@ BR = T['broll']
 BUMPS = [tuple(b) for b in T.get('bumps', [])]
 SHAKES = [tuple(x) for x in T.get('shakes', [])]
 FE = T.get('fe')                                   # frame-escape window: video in a rounded frame, her cut-out on top
+FES = [f for f in (T.get('fe'), T.get('fe2')) if f]   # v12 v2: a second text-behind window (closing thumbs-up shot)
 SEG = os.environ.get('SEG_MODEL', '/tmp/claude-0/-home-user-Claude-video/f3d34ded-851e-55f4-b712-958fd8422b45/scratchpad/models/selfie_multiclass.tflite')
 _seg, _prev = None, {'m': None, 'n': -9}
 
@@ -58,12 +63,13 @@ def rrect(x0, y0, x1, y1, r):
     return cv2.GaussianBlur(m, (3, 3), 0).astype(np.float32)[..., None] / 255
 
 
-def text_behind(base, t, n, beh):
+def text_behind(base, t, n, beh, fe=None):
     """full-frame shot, zoomed up from the bottom so her head reaches the text; text (behind pass) sits under her cut-out"""
-    a = min(1.0, max(0.0, (t - FE['t0']) / FE['d'])); c1, c3 = 1.70158, 2.70158
+    fe = fe or FE
+    a = min(1.0, max(0.0, (t - fe['t0']) / fe['d'])); c1, c3 = 1.70158, 2.70158
     eb = 1 + c3 * (a - 1) ** 3 + c1 * (a - 1) ** 2
-    z = (FE['from'] + (FE['zoom'] - FE['from']) * eb) * bump(t)          # v8: punch-ins / shakes also apply on the hook shot
-    ax, ay = FE['anchor']
+    z = (fe['from'] + (fe['zoom'] - fe['from']) * eb) * bump(t)          # v8: punch-ins / shakes also apply on the hook shot
+    ax, ay = fe['anchor']
     dx, dy = shake(t)
     M = np.float32([[z, 0, ax - z * ax + dx], [0, z, ay - z * ay + dy]])
     out = cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -160,6 +166,53 @@ class Reader:
 
     def close(self):
         self.p.stdout.close(); self.p.wait()
+
+
+SLIM = float(os.environ.get('SLIM', '0'))
+PUSHIN = os.environ.get('PUSHIN', '0') == '1'
+_slim = {}
+
+
+def slim_field(item):
+    """(map_x, map_y) for one B-roll item, or None; her x range from the person matte of 5 frames across the item"""
+    key = f'{item[2]}:{item[3]:.3f}:{item[1] - item[0]:.3f}'
+    if key in _slim:
+        return _slim[key]
+    import mediapipe as mp
+    from mediapipe.tasks import python as mpt
+    from mediapipe.tasks.python import vision
+    seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=mpt.BaseOptions(model_asset_path=SEG), output_confidence_masks=True))
+    VF = 'zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=pc,format=rgb24'
+    xs0, xs1, cxs = [], [], []
+    dur = (item[1] - item[0]) * (item[4] or 0)
+    a, f0 = (T.get('slim') or {}).get(item[2], [SLIM, 0.05])        # per-clip strength + where to start sampling (e.g. after a walk-in)
+    for k in range(5):
+        st = item[3] + dur * (f0 + (0.95 - f0) * k / 4)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{st:.3f}', '-i', os.path.join(clips, item[2] + '.mov'), '-frames:v', '1', '-vf', VF,
+                              '-f', 'rawvideo', '-'], capture_output=True).stdout
+        if len(raw) < W * H * 3:
+            continue
+        img = np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+        m = 1 - np.squeeze(seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(img))).confidence_masks[0].numpy_view())
+        kk, lab, stt, _ = cv2.connectedComponentsWithStats((m > 0.5).astype(np.uint8))
+        if kk < 2:
+            continue
+        big = 1 + np.argmax(stt[1:, cv2.CC_STAT_AREA])
+        ys, xs = np.nonzero(lab == big)
+        if len(xs) < 800:
+            continue
+        xs0.append(np.percentile(xs, 2)); xs1.append(np.percentile(xs, 98)); cxs.append(np.median(xs))
+    seg.close()
+    if not cxs:
+        _slim[key] = None; return None
+    x0, x1 = min(xs0), max(xs1)
+    cx, R = (x0 + x1) / 2, 1.6 * max(60.0, (x1 - x0) / 2)
+    x = np.arange(W, dtype=np.float32)
+    u = (x - cx) / R
+    mx = np.clip(x + a * (x - cx) * np.exp(-u * u), 0, W - 1).astype(np.float32)
+    _slim[key] = (np.ascontiguousarray(np.broadcast_to(mx, (H, W))), np.ascontiguousarray(np.broadcast_to(np.arange(H, dtype=np.float32)[:, None], (H, W))))
+    print(f'slim {key}: a {a} x {x0:.0f}-{x1:.0f} cx {cx:.0f} R {R:.0f}', flush=True)
+    return _slim[key]
 
 
 def place(img, z, dx, dy):
@@ -304,17 +357,23 @@ for n in range(N0, N):
             base = black
         if item[2] in BLURS:
             base = blur_boxes(base, item[2], item[3] + (t - item[0]) * (item[4] or 0))
+        if SLIM and not item[2].startswith('REC_'):
+            fld = slim_field(item)
+            if fld is not None:
+                base = cv2.remap(base, fld[0], fld[1], cv2.INTER_LINEAR)
         prog = (t - item[0]) / max(0.01, item[1] - item[0])
         dx, dy = shake(t)
         if item[2].startswith('REC_'):                                          # screen recordings stay pixel-locked (labels sit on them)
             frame = base.copy()
         else:
-            frame = place(base, (1.04 + 0.03 * prog) * bump(t), dx, dy).copy()     # slow push-in on every shot
+            z = (1.04 + 0.03 * prog) if PUSHIN else 1.0                         # v12 v2: all views wide (no push-in)
+            frame = place(base, z * bump(t), dx, dy).copy()
     else:
         frame = black.copy()
     o, mk, beh = pending.pop(n).result()
-    if FE and FE['t0'] - 1e-6 <= t < FE['t1'] and item is not None:
-        frame = frame_escape(base, t, n, beh) if FE.get('frame', True) else text_behind(base, t, n, beh)
+    fe = next((f for f in FES if f['t0'] - 1e-6 <= t < f['t1']), None)
+    if fe and item is not None:
+        frame = frame_escape(base, t, n, beh) if fe.get('frame', True) else text_behind(base, t, n, beh, fe)
     if n + 12 < N:
         pending[n + 12] = pool.submit(load, n + 12)
     if mk is not None and mk.ndim == 3 and mk.shape[2] == 3:                   # v12: a fully opaque mask frame is saved without alpha

@@ -5,7 +5,7 @@ muffled pulse under the hook -> stop + reverse swell -> DROP as Part A starts ->
 
 usage: python3 music12.py <meta.json> <out.wav>
 """
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 from scipy import signal
 
@@ -16,7 +16,7 @@ out_path = sys.argv[2]
 TOTAL = meta['total']
 T = meta['times']
 
-BPM = 122.0
+BPM = float(os.environ.get('BPM', '122'))           # v2 (motivational): 128
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 DROP = T['hk']
@@ -148,6 +148,34 @@ def riser(d):
     return (x * 0.5 + tone) * k ** 2
 
 
+def supersaw(notes, length):
+    """anthem chord: 7 detuned saws per note (the motivational 'big room' layer)"""
+    key = ('ss', tuple(notes), round(length, 3))
+    if key not in _cache:
+        tt = np.arange(int((length + 0.3) * SR)) / SR
+        x = np.zeros(len(tt))
+        for m in notes:
+            for det in (-0.21, -0.13, -0.06, 0.0, 0.06, 0.13, 0.21):
+                x += signal.sawtooth(2 * np.pi * mtof(m + det) * tt + rng.uniform(0, 6.28))
+        env = np.minimum(1, tt / 0.015) * np.clip((length + 0.25 - tt) / 0.25, 0, 1)
+        _cache[key] = signal.sosfilt(sos('low', 3400), x) * env / (len(notes) * 7)
+    return _cache[key]
+
+
+def stomp():
+    tt = np.arange(int(0.35 * SR)) / SR
+    x = np.sin(2 * np.pi * np.cumsum(58 + 60 * np.exp(-tt * 28)) / SR) * np.exp(-tt * 9)
+    x += 0.55 * signal.sosfilt(sos('band', [180, 1400]), rng.standard_normal(len(tt))) * np.exp(-tt * 28)
+    return np.tanh(1.5 * x)
+
+
+def tom(f):
+    tt = np.arange(int(0.32 * SR)) / SR
+    x = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.45 * np.exp(-tt * 30))) / SR) * np.exp(-tt * 9)
+    x += 0.18 * signal.sosfilt(sos('band', [400, 5000]), rng.standard_normal(len(tt))) * np.exp(-tt * 45)
+    return np.tanh(1.4 * x)
+
+
 def reverse_swell(d):
     return crash()[: int(d * SR)][::-1] * 1.2
 
@@ -156,6 +184,8 @@ def reverse_swell(d):
 # beat grid re-anchored at the drop (Part A) and at save & share so both land exactly on the edit
 STOP = DROP - 0.85                                         # hook music cuts dead here, reverse swell into the drop
 EXT = T['ex']; END = T['end']; CTA = T['cta']
+P1 = T.get('p1', EXT[0]); P2 = T.get('p2', EXT[0])
+ANTHEM = os.environ.get('ANTHEM', '0') == '1'                # v2: supersaw anthem + stomps under the exercises, tom fills
 ANCH = [T0, DROP, CTA, TOTAL + 2 * BAR]
 CH = [  # (bass midi, stab voicing)  Am - F - C - G
     (45, [57, 60, 64, 69]),
@@ -171,8 +201,9 @@ MEL = [  # per bar: (beat, midi, length beats)
 ]
 STAB = [0, 0.75, 1.5, 2.5, 3.25]
 
-drums = np.zeros(N); bassb = np.zeros(N); stabs = np.zeros(N); leadb = np.zeros(N); padb = np.zeros(N); fxb = np.zeros(N)
+anth = np.zeros(N); drums = np.zeros(N); bassb = np.zeros(N); stabs = np.zeros(N); leadb = np.zeros(N); padb = np.zeros(N); fxb = np.zeros(N)
 K, CL, HC, HO, SN = kick(), clap(), hat(), hat(True), snare()
+ST = stomp()
 
 for si in range(len(ANCH) - 1):
     a, end = ANCH[si], ANCH[si + 1]
@@ -206,10 +237,23 @@ for si in range(len(ANCH) - 1):
                 P_(leadb, lead(m, ln * BEAT), tb + bb * BEAT, 0.5)
         if brk or hook:
             P_(padb, pad(voic, BAR), tb, 0.8)
+        if ANTHEM and ((si == 1 and tb >= P1 - BAR + 1e-6 and not brk) or si == 2):
+            P_(anth, supersaw(voic, BAR - 0.02), tb, 1.0)
+            for b in range(4):
+                if b in (0, 2):
+                    P_(drums, ST, tb + b * BEAT, 0.5)
+                else:
+                    P_(drums, CL, tb + b * BEAT + 0.012, 0.35)   # doubled 'stadium' clap
         tb += BAR
         bi += 1
 
 place(fxb, riser(1.2), CTA - 1.2, 0.5)
+if ANTHEM:                                                   # tom fill into Part 1, Part 2 and save & share (on the beat grid)
+    for tgt in (P1, P2, CTA):
+        a0 = max(x for x in ANCH if x <= tgt + 1e-6)
+        sn = a0 + round((tgt - a0) / BEAT) * BEAT
+        for k, fq in enumerate((196, 175, 147, 131, 110, 98)):
+            place(drums, tom(fq), sn - (6 - k) * BEAT / 4, 0.55 + 0.06 * k)
 for tm in [DROP] + list(EXT[1:]) + [CTA]:
     place(fxb, crash(), tm, 0.8)
 pre = np.zeros(N)                                            # riser + reverse swell into the drop (not cut by the stop)
@@ -239,7 +283,8 @@ padb = verb(padb, 2.4, 0.35)
 bassb = signal.sosfilt(sos('low', 900), bassb)
 drums = verb(drums, 0.8, 0.12)
 
-mono = drums * 0.85 + bassb * pump * 0.75 + stabs * pump * 0.6 + padb * pump * 0.4 + fxb * 0.45
+anth = verb(signal.sosfilt(sos('high', 250), anth), 1.5, 0.3)
+mono = drums * 0.85 + bassb * pump * 0.75 + stabs * pump * 0.6 + padb * pump * 0.4 + fxb * 0.45 + anth * pump * 0.5
 L = mono + leadL * 0.42; R = mono + leadR * 0.42
 
 # hook: muffled (low-pass opening up), stops dead before the drop, reverse swell + riser into it

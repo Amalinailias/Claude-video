@@ -123,6 +123,20 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Whisper word times drifted up to ~0.5 s in the list of names, so the clip cuts come from energy "speech bursts" of the trimmed voice,
   each one transcribed on its own. On her clean phone recording (noise floor −57 dB), DeepFilterNet + the VOICE_CLEAN=2 compressor/EQ
   chain blurred "equipment" into "kriman"; a light `afftdn=nr=6` + the same polish kept every word, so re-transcribe the processed voice.
+  Video 12 v2 feedback: **"All view wide"**: full-frame shots, no crops and no slow push-in (`compose8.py` default; `PUSHIN=1` restores it).
+  **"Nk nmpk effect kurus"**: `SLIM=0.15` slims her ~9 % with a horizontal-only remap per shot, centred on her person matte (vertical
+  lines such as the pole stay straight, and the field is constant per shot so nothing wobbles); use a lighter 0.10 on close shots where
+  her face is big (`T.slim` per clip; check with `tools/slim_test.py`). Pick the steadiest rep (least sideways jitter in the body track):
+  she called a lunge "wobble". She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
+  **"More animated, sound effects, motivations theme"**: a sticker above her head on each move ("LET'S GO! 🔥", "POWER! ⚡", "LAST ONE! 🏆")
+  with a `punch`, floating emojis beside her, a "PART 1 done! ✅" stamp + confetti + crowd `cheer`, a boxing `bell_box` into Part 1,
+  "you got THIS! 💪" + `airhorn` + confetti after her last word, and the song with a supersaw anthem layer + stomps + tom fills
+  (`BPM=128 ANTHEM=1 music12.py`), lifted after her last word (`OUTRO_DB=5 mix12.py`). `.ke`/`.kb` titles must be inline-blocks, or
+  their pops never scale (inline boxes ignore transforms); then mark every popped/eased title and the confetti pieces `data-rr`.
+  She also asked for **the benefit of each training** (one ✅ line under each move's name on the card, no "dijamin" wording; it replaced the
+  per-part purpose line and the how-to cue), side squats from IMG_6835 4:18 (rep at 4:20.9), and her **thumbs-up** (IMG_6835 4:05.5, she
+  walks up smiling; she turns away at 4:06.3, so stop before) on "LUTUT HAPPY". That shot is close (her head is where the top titles sit),
+  so its titles go to the lower third over her top, then back to the top on the cut. Use a lighter slim (0.06) on that close shot.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
