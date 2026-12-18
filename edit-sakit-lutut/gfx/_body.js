@@ -34,7 +34,8 @@
   // the frosted overview. Tiles: wide (1.33x) crops of the squats (Part 1) and the pole wall sit (Part 2).
   const TL = V.tl;                                 // tile pops: 'Part 1 …' / 'Part 2 …'
   const X8 = V.x8;                                 // 'semua ni buat 8 kali each!'
-  br(0, P1, 'IMG_6833_in', 0.1);                   // IMG_6833 2:58 onwards, full frame
+  br(0, V.meh, 'IMG_6833_in', 0.1);               // IMG_6833 2:58 onwards, full frame (up to 'meh')
+  br(V.meh, P1, 'IMG_6834_sp', 0.0);              // from 'meh I spill': IMG_6834 at 1:38 (her pick), full frame, under the overview too
   X.forEach((x, i) => br(EX[i], EX[i] + DUR[i], x.clip, x.src));
   const TH = D.thumbs;                             // closing: her thumbs-up (IMG_6835 4:05) on 'LUTUT HAPPY', back to the pole shot on 'LARI PUN HAPPY'
   br(END, V.cl3, TH.clip, TH.at - (V.cl2 - END));
@@ -70,7 +71,7 @@
       </svg>
     </div>
     <div class="bang" id="pn_b" style="left:462px;top:1400px;font-size:80px">!!</div>
-    <div class="stk white" id="h_sp" style="left:772px;top:1296px">meh I spill <span class="emo">👇</span></div>
+    <div class="stk white" id="h_sp" style="left:605px;top:950px">meh I spill <span class="emo">👇</span></div>
     <div class="stk lime" id="h_eq" style="left:26px;top:1452px;white-space:normal;width:330px;line-height:1.12;font-size:36px;align-items:flex-start"><span class="emo" style="font-size:40px">✅</span><span>tak guna equipment langsung!</span></div>
   </div>`);
 
