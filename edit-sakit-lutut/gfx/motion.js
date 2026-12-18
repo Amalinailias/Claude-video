@@ -276,7 +276,7 @@
     ${center(`<span class="kb l" style="position:relative;font-size:118px" id="cl2">LUTUT HAPPY,</span>`, 366, 'cl2_w')}
     ${center(`<span class="kb" style="position:relative;font-size:96px" id="cl3">LARI PUN HAPPY! <span class="emo" style="-webkit-text-stroke:0">🧡</span></span>`, 506, 'cl3_w')}
   </div>`);
-  add(`<div id="sf" class="abs" style="left:0;right:0;top:668px;display:flex;justify-content:center">
+  add(`<div id="sf" class="abs" style="left:0;right:0;top:1392px;display:flex;justify-content:center">
     <div class="stk dark" id="sf_p" data-rr="inline-flex" style="position:relative;font-size:34px"><span class="emo" style="font-size:38px">⚠️</span>Sakit tajam? <b style="color:var(--lime)">STOP</b> &amp; jumpa physio</div></div>`);
   add(`<div id="cta" class="abs" style="left:0;right:0;top:1500px;display:flex;justify-content:center">
     <div class="stk lime" id="cta_p" data-rr="inline-flex" style="position:relative;font-size:36px"><span class="emo">🔖</span>save &amp; share dengan geng runners korang!</div></div>`);
