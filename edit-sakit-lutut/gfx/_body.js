@@ -54,12 +54,12 @@
   const KN = D.knee;                               // her raised knee on 'sakit' (full frame: the flash is drawn at 0.68x)
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="hkB" class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
-      <div id="topgB" style="position:absolute;left:0;right:0;top:660px;height:520px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 32%,rgba(6,10,28,.42) 74%,rgba(6,10,28,0) 100%)"></div>
-      ${center(`<span class="ke" style="position:relative;font-size:96px" id="h_a1" data-rr="inline-block">lepas lari,</span>`, 802, 'h_a1_w')}
-      ${center(`<span class="kb l" style="position:relative;font-size:122px" id="h_a2" data-rr="inline-block">SAKIT LUTUT?</span>`, 910, 'h_a2_w')}
-      ${center(`<span class="ke" style="position:relative;font-size:84px" id="h_b1" data-rr="inline-block">recovery training lutut</span>`, 716, 'h_b1_w')}
-      ${center(`<span class="kb l" style="position:relative;font-size:114px" id="h_b2" data-rr="inline-block">PALING SIMPLE</span>`, 814, 'h_b2_w')}
-      ${center(`<span class="kb" style="position:relative;font-size:114px" id="h_b3" data-rr="inline-block">&amp; BERKESAN</span>`, 944, 'h_b3_w')}
+      <div id="topgB" style="position:absolute;left:0;right:0;top:200px;height:560px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 32%,rgba(6,10,28,.42) 74%,rgba(6,10,28,0) 100%)"></div>
+      ${center(`<span class="ke" style="position:relative;font-size:96px" id="h_a1" data-rr="inline-block">lepas lari,</span>`, 330, 'h_a1_w')}
+      ${center(`<span class="kb l" style="position:relative;font-size:122px" id="h_a2" data-rr="inline-block">SAKIT LUTUT?</span>`, 438, 'h_a2_w')}
+      ${center(`<span class="ke" style="position:relative;font-size:84px" id="h_b1" data-rr="inline-block">recovery training lutut</span>`, 300, 'h_b1_w')}
+      ${center(`<span class="kb l" style="position:relative;font-size:114px" id="h_b2" data-rr="inline-block">PALING SIMPLE</span>`, 398, 'h_b2_w')}
+      ${center(`<span class="kb" style="position:relative;font-size:114px" id="h_b3" data-rr="inline-block">&amp; BERKESAN</span>`, 528, 'h_b3_w')}
     </div>
     <div class="pain" id="pn" style="left:${KN[0]}px;top:${KN[1]}px;transform:scale(.68)">
       <div class="gw" id="pn_g"></div><div class="rg" id="pn_r"></div>

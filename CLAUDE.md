@@ -132,7 +132,7 @@ These are standing preferences from the owner of this repo. Follow them for ever
   framing was original?" and sent a screenshot of her raw clip from Photos, then **"I want the phone's view. No change"**. So "ori" =
   **exactly what her phone shows**: full frame on every shot (hook too, no 1.4x crop), no slow push-in (`PUSHIN=0`), no zoom pulses or
   shakes (`T.bumps = []`, `T.shakes = []`), no slim (`SLIM=0`, the default). Move the titles instead of zooming the footage (full-frame
-  hook: her head top is at y ≈ 1095, so the lowest title ends by ~1060). When she says something doesn't look "ori", compare against
+  hook: her head top is at y ≈ 1095, she then asked "Title atas lagi": the hook titles sit in the dark sky, tops 300-528). When she says something doesn't look "ori", compare against
   the raw clip as her phone shows it, not only against an earlier preview. Pick the steadiest rep (least sideways jitter in the body track):
   she called a lunge "wobble", then the single-leg squat (the 0:21.7 rep had the most sideways sway; 0:41.65 replaced it). She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
   **"More animated, sound effects, motivations theme"**: a sticker above her head on each move ("LET'S GO! 🔥", "POWER! ⚡", "LAST ONE! 🏆")
