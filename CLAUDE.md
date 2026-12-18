@@ -148,6 +148,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   per-part purpose line and the how-to cue), side squats from IMG_6835 4:18 (rep at 4:20.9), and her **thumbs-up** (IMG_6835 4:05.5, she
   walks up smiling; she turns away at 4:06.3, so stop before) on "LUTUT HAPPY". That shot is close (her head is where the top titles sit),
   so its titles go to the lower third over her top, then back to the top on the cut. Use a lighter slim (0.06) on that close shot.
+  **Music she can hear** (Video 12): she asked "Motivational inspiration background music xde?" and, after a new motivational song at the usual
+  level, "Xdgr pun" (can't hear it at all). On a phone speaker the bass doesn't come through, and the bed measured 21 dB under her voice
+  in the 300-5000 Hz band while she spoke, though it was ~12 dB under in LUFS. Check the level in that band (`STEM=<wav>` in `mix12.py` saves the
+  music bed) and aim for about 7-9 dB under her voice there: `MUSIC_EQ='lowshelf=f=160:g=-4,equalizer=f=2800:t=q:w=1.2:g=-2,highpass=f=45'
+  MUSIC_UNDER=-3 MUSIC_DUCK_DB=3`. Motivational song: `music12_insp.py` (D major piano ostinato, strings, glockenspiel hook, big drums, 120 BPM).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

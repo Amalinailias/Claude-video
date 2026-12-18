@@ -60,7 +60,7 @@ if os.environ.get('VOICE'):
     voice = np.pad(v, (0, max(0, n - len(v))))[:n]
     # voice space in the song: dip the presence band, then level the bed against her voice
     meq = out + '.meq.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', music_path, '-af', 'equalizer=f=2800:t=q:w=1.2:g=-4,equalizer=f=1000:t=q:w=1.0:g=-2,highpass=f=45',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', music_path, '-af', os.environ.get('MUSIC_EQ', 'equalizer=f=2800:t=q:w=1.2:g=-4,equalizer=f=1000:t=q:w=1.0:g=-2,highpass=f=45'),
                     '-ar', str(SR), meq], check=True)
     mus = load(meq); os.remove(meq)
     mus = np.repeat(mus, 2, axis=1) if mus.shape[1] == 1 else mus
@@ -82,6 +82,8 @@ if os.environ.get('VOICE'):
 else:
     music = mus * (10 ** ((float(os.environ.get('MUSIC_DB', '-7')) + duck) / 20))[:, None]
 mix = music + fx * (10 ** (float(os.environ.get('FX_DB', '0')) / 20)) + voice[:, None]
+if os.environ.get('STEM'):                                          # debug: the levelled music bed alone (for level checks)
+    save(os.environ['STEM'], music)
 tmp = out + '.pre.wav'
 save(tmp, mix * 0.5)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=2.0,alimiter=limit=0.89:attack=2:release=60:level=disabled', '-ar', str(SR), out], check=True)
