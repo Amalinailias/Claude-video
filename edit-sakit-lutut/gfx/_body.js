@@ -35,14 +35,15 @@
   const TL = V.tl;                                 // tile pops: 'Part 1 …' / 'Part 2 …'
   const X8 = V.x8;                                 // 'semua ni buat 8 kali each!'
   br(0, V.meh, 'IMG_6833_in', 0.1);               // IMG_6833 2:58 onwards, full frame (up to 'meh')
-  br(V.meh, P1, 'IMG_6834_sp', 0.0);              // from 'meh I spill': IMG_6834 at 1:38 (her pick), full frame, under the overview too
+  br(V.meh, P1, 'IMG_6836_w', 0.0);               // from 'meh I spill': IMG_6836 at 3:38, wiping her face then hands on hips (her pick; 6834 1:38 was 'wobble')
   X.forEach((x, i) => br(EX[i], EX[i] + DUR[i], x.clip, x.src));
   const TH = D.thumbs;                             // closing: her thumbs-up (IMG_6835 4:05) on 'LUTUT HAPPY', back to the pole shot on 'LARI PUN HAPPY'
   br(END, V.cl3, TH.clip, TH.at - (V.cl2 - END));
   br(V.cl3, TOTAL, D.endClip, D.endSrc + (V.cl3 - END));
   T.pip = [[TL[0], P1, 'IMG_6833_t1w', 0.0, 66, 560, 440, 782, 'pop', 0, 0],
            [TL[1], P1, 'IMG_6836_t2w', 0.0, 574, 560, 440, 782, 'pop', 0, 0]];
-  T.fe = { t0: 0, t1: HK, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.0, d: 0.55 };    // text behind her (no frame, no zoom)
+  T.fe = { t0: 0, t1: V.meh, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.0, d: 0.55 };    // text behind her (no frame, no zoom)
+  T.fe2 = { t0: V.meh, t1: HK, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.0, d: 0.01, front: true };   // close-up from 'meh': titles in front so her head never hides them
   const SL1 = V.sl1, SL2 = V.sl2;                  // 'SAKIT LUTUT?' slams on 'sakit'; 'PALING SIMPLE' on 'paling'
   T.bumps = [];                                    // no zoom pulses: every view stays exactly as filmed ('I want the phone's view. No change')
   T.shakes = [];                                   // no camera shake either
@@ -71,7 +72,7 @@
       </svg>
     </div>
     <div class="bang" id="pn_b" style="left:462px;top:1400px;font-size:80px">!!</div>
-    <div class="stk white" id="h_sp" style="left:605px;top:950px">meh I spill <span class="emo">👇</span></div>
+    <div class="stk white" id="h_sp" style="left:790px;top:1230px">meh I spill <span class="emo">👇</span></div>
     <div class="stk lime" id="h_eq" style="left:26px;top:1452px;white-space:normal;width:330px;line-height:1.12;font-size:36px;align-items:flex-start"><span class="emo" style="font-size:40px">✅</span><span>tak guna equipment langsung!</span></div>
   </div>`);
 
@@ -79,7 +80,7 @@
     const on = t < HK + 0.3;
     $('hk').style.display = on ? '' : 'none'; $('hkB').style.display = on ? '' : 'none';
     if (!on) { $('topgB').style.opacity = '0'; return; }               // reset: frames render out of order on 4 workers
-    const OUT = HK - 0.22, AO = V.rec - 0.12;
+    const OUT = HK - 0.22, AO = V.meh - 0.15;   // 'lepas lari, SAKIT LUTUT?' fades out on the cut to her close-up
     $('topgB').style.opacity = (E.outCubic(P(t, 0, 0.35)) * (1 - E.inCubic(P(t, OUT, 0.22)))).toFixed(3);
     ee($('h_a1'), t, 0.06, AO, { dy: 26, blur: 10, din: 0.4, dout: 0.18 });
     pop($('h_a2'), t, SL1, { from: 1.5, d: 0.4, rot: -4, tout: AO, dout: 0.18 });

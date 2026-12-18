@@ -79,6 +79,8 @@ def text_behind(base, t, n, beh, fe=None):
     if beh is not None and beh.ndim == 3 and beh.shape[2] == 4 and beh[:, :, 3].any():
         af = beh[:, :, 3:4].astype(np.float32) / 255
         out = sdr2hlg(np.ascontiguousarray(beh[:, :, :3])) * af + out * (1 - af)
+    if fe.get('front'):                                                 # v12: a close-up where her head would hide the titles -> text in front
+        return out
     return content * pm + out * (1 - pm)
 
 
