@@ -90,7 +90,8 @@
   const TL = V.tl;                                 // tile pops: 'Part 1 …' / 'Part 2 …'
   const X8 = V.x8;                                 // 'semua ni buat 8 kali each!'
   br(0, V.meh, 'IMG_6833_in', 0.1);               // IMG_6833 2:58 onwards, full frame (up to 'meh')
-  br(V.meh, P1, 'IMG_6836_w', 0.0);               // from 'meh I spill': IMG_6836 at 3:38, wiping her face then hands on hips (her pick; 6834 1:38 was 'wobble')
+  br(V.meh, V.dan, 'IMG_6836_w', 0.0);            // from 'meh I spill': IMG_6836 at 3:38, wiping her face then hands on hips (her pick; 6834 1:38 was 'wobble')
+  br(V.dan, P1, 'IMG_6833', 20.6);                // from 'dan berkesan': her steadiest lunge rep (0:20.6, down on 'berkesan', up on 'langsung'), on under the overview
   X.forEach((x, i) => br(EX[i], EX[i] + DUR[i], x.clip, x.src));
   const TH = D.thumbs;                             // closing: her thumbs-up (IMG_6835 4:05) on 'LUTUT HAPPY', back to the pole shot on 'LARI PUN HAPPY'
   br(END, V.cl3, TH.clip, TH.at - (V.cl2 - END));
@@ -153,7 +154,7 @@
       $('pn_s').style.transform = `scale(${(0.7 + 0.3 * E.outBack(P(t, SL1 - 0.37, 0.3)) + 0.12 * beat).toFixed(3)})`;
     }
     pop($('pn_b'), t, SL1 - 0.3, { from: 0.3, d: 0.3, rot: -18, tout: SL1 + 0.62, dout: 0.22, base: 'rotate(-12deg)' });
-    pop($('h_sp'), t, V.meh, { from: 0.4, d: 0.38, rot: 10, tout: OUT, dout: 0.18, base: 'rotate(4deg)' });
+    pop($('h_sp'), t, V.meh, { from: 0.4, d: 0.38, rot: 10, tout: V.dan - 0.18, dout: 0.18, base: 'rotate(4deg)' });   // out before the cut to the lunge (her fists reach its spot)
     pop($('h_eq'), t, V.eqp, { from: 0.4, d: 0.38, rot: -10, tout: OUT, dout: 0.18, base: 'rotate(-3deg)' });
   }
 

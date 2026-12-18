@@ -35,7 +35,7 @@ window.DATA = {
   thumbs: { clip: 'IMG_6835_g', at: 1.7 },          // her thumbs-up (proxy time) lands on 'LUTUT HAPPY'; the shot runs to 'LARI PUN HAPPY'
   endClip: 'IMG_6836_e', endSrc: 0.3,             // raw 204.9: walks from the pole, then stands facing the camera (head below the titles)
   vo: {
-    sl1: 0.94, meh: 1.99, rec: 3.17, sl2: 4.91, berk: 6.0, eqp: 6.6,     // 'sakit', 'Meh I spill', 'recovery', 'paling', 'berkesan', 'tak guna'
+    sl1: 0.94, meh: 1.99, rec: 3.17, sl2: 4.91, dan: 5.72, berk: 6.0, eqp: 6.6,     // 'sakit', 'Meh I spill', 'recovery', 'paling', 'berkesan', 'tak guna'
     hk: 8.78, tl: [9.77, 12.5], x8: 15.04,                                // 'Ada 2 part', 'Part 1', 'Part 2', 'buat 8 kali'
     ex: [16.5, 18.39, 19.76, 21.08, 22.87, 24.74, 26.64, 29.38, 31.7, 33.63],   // 'Part 1, squats', each name, 'part 2'
     end: 35.28, cl2: 36.43, cl3: 37.17, cta: 38.38, sf: 39.33, nmt: 40.38, vend: 41.85, total: 43.4,

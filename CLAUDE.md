@@ -136,7 +136,7 @@ These are standing preferences from the owner of this repo. Follow them for ever
   then IMG_6836 from 3:38 (her pick: wiping her face close to the camera, then hands on hips). She first picked IMG_6834 1:38 (single-leg
   balance) but then said **"non wobble. I dah pening"**: swaying balance moves make her dizzy, so avoid them as filler B-roll. Because she
   starts close (head top y ≈ 206), "SAKIT LUTUT?" fades out on the cut and the titles after it sit in front of her (`T.fe2` with
-  `front: true` in `compose8.py`) instead of behind her head; the "meh I spill 👇" sticker sits on the road to her right. When she says something doesn't look "ori", compare against
+  `front: true` in `compose8.py`) instead of behind her head; the "meh I spill 👇" sticker sits on the road to her right and pops out before the next cut. Then on "dan berkesan, tak guna apa-apa equipment langsung" she asked for a non-wobble lunge: IMG_6833 0:20.6 (the steadiest rep by sideways jitter in `track_6833.json`), cut at 5.72 s in the pause before "dan". When she says something doesn't look "ori", compare against
   the raw clip as her phone shows it, not only against an earlier preview. Pick the steadiest rep (least sideways jitter in the body track):
   she called a lunge "wobble", then the single-leg squat (the 0:21.7 rep had the most sideways sway; 0:41.65 replaced it). She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
   **"More animated, sound effects, motivations theme"**: a sticker above her head on each move ("LET'S GO! 🔥", "POWER! ⚡", "LAST ONE! 🏆")
