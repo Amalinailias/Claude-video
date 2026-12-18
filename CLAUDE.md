@@ -123,11 +123,13 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Whisper word times drifted up to ~0.5 s in the list of names, so the clip cuts come from energy "speech bursts" of the trimmed voice,
   each one transcribed on its own. On her clean phone recording (noise floor −57 dB), DeepFilterNet + the VOICE_CLEAN=2 compressor/EQ
   chain blurred "equipment" into "kriman"; a light `afftdn=nr=6` + the same polish kept every word, so re-transcribe the processed voice.
-  Video 12 v2 feedback: **"All view wide"**: full-frame shots, no crops and no slow push-in (`compose8.py` default; `PUSHIN=1` restores it).
+  Video 12 v2 feedback: "All view wide" (full-frame shots, no crops, no push-in: `PUSHIN=0`), but after seeing it she said
+  **"Xyh la wide kan. Balik ori"**: keep the original framing (hook as a 1.4x crop with the 1.07 settle-in zoom, slow push-in on every
+  shot, a soft zoom pulse on each cut, 2x crops in the overview tiles); `compose8.py` pushes in by default again.
   **"Nk nmpk effect kurus"**: `SLIM=0.15` slims her ~9 % with a horizontal-only remap per shot, centred on her person matte (vertical
   lines such as the pole stay straight, and the field is constant per shot so nothing wobbles); use a lighter 0.10 on close shots where
   her face is big (`T.slim` per clip; check with `tools/slim_test.py`). Pick the steadiest rep (least sideways jitter in the body track):
-  she called a lunge "wobble". She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
+  she called a lunge "wobble", then the single-leg squat (the 0:21.7 rep had the most sideways sway; 0:41.65 replaced it). She dropped Cossack and Skater squats: cut a move from the voice too (fades at the silence, re-transcribe).
   **"More animated, sound effects, motivations theme"**: a sticker above her head on each move ("LET'S GO! 🔥", "POWER! ⚡", "LAST ONE! 🏆")
   with a `punch`, floating emojis beside her, a "PART 1 done! ✅" stamp + confetti + crowd `cheer`, a boxing `bell_box` into Part 1,
   "you got THIS! 💪" + `airhorn` + confetti after her last word, and the song with a supersaw anthem layer + stomps + tom fills

@@ -6,7 +6,7 @@ env: LIMIT=<s> START=<s>
      SLIM=<a> (video 12 v2): slims her a little: a horizontal-only remap per B-roll item, x_src = x + a(x-cx)exp(-((x-cx)/R)^2),
      centred on her (person matte of 5 frames of the item, R = 1.6 x her half-width). It depends on x only, so vertical lines
      (the pole) stay straight, and it is constant over each item, so the background never wobbles. 0.15 -> ~9 % narrower.
-     PUSHIN=1 restores the old slow push-in on every shot (v12 v2: all views wide, no push-in).
+     PUSHIN=0 drops the slow push-in on every shot (v12 v2 tried all views wide; she then asked for the original framing back).
 """
 import json, math, os, subprocess, sys
 import numpy as np, cv2
@@ -169,7 +169,7 @@ class Reader:
 
 
 SLIM = float(os.environ.get('SLIM', '0'))
-PUSHIN = os.environ.get('PUSHIN', '0') == '1'
+PUSHIN = os.environ.get('PUSHIN', '1') == '1'
 _slim = {}
 
 
@@ -366,7 +366,7 @@ for n in range(N0, N):
         if item[2].startswith('REC_'):                                          # screen recordings stay pixel-locked (labels sit on them)
             frame = base.copy()
         else:
-            z = (1.04 + 0.03 * prog) if PUSHIN else 1.0                         # v12 v2: all views wide (no push-in)
+            z = (1.04 + 0.03 * prog) if PUSHIN else 1.0                         # slow push-in on every shot (PUSHIN=0: wide)
             frame = place(base, z * bump(t), dx, dy).copy()
     else:
         frame = black.copy()

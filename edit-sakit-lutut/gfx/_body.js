@@ -1,6 +1,7 @@
   // =====================================================================
   // VIDEO 12 — Sakit Lutut: Recovery Training untuk Runners. ~43-s cut on her voiceover: her exercise clips + text + song + SFX.
-  // Neon ORANGE + black-blue outline. All views full-frame wide (no crops, no push-in); the compositor slims her a little (SLIM).
+  // Neon ORANGE + black-blue outline. Original framing (she asked to go back from the wide views): the hook is a 1.4x crop, every
+  // shot has the slow push-in (PUSHIN=1) and a soft zoom pulse on each cut; the compositor slims her a little (SLIM).
   // Motivational theme: a sticker on every move ('LET'S GO!', 'POWER!' …), 'PART 1 DONE ✅' + confetti, 'YOU GOT THIS!' at the end.
   // Hook: 'lepas lari, SAKIT LUTUT?' (pain flash on her knee) -> 'meh I spill' -> 'recovery training lutut PALING SIMPLE & BERKESAN'
   //       + 'tak guna equipment langsung', the titles behind her (cut-out in front).
@@ -29,20 +30,20 @@
   const TOTAL = V.total;
   D.total = TOTAL;
 
-  // ---- B-roll: hook = her clip from 2:58, full frame (shakes out her legs, lifts her knee on 'sakit'); it keeps running under
-  // the frosted overview. Tiles: wide (1.33x) crops of the squats (Part 1) and the pole wall sit (Part 2).
+  // ---- B-roll: hook = 1.4x crop of her clip from 2:58 (shakes out her legs, lifts her knee on 'sakit'); it keeps running under
+  // the frosted overview. Tiles: 2x crops of the squats (Part 1) and the pole wall sit (Part 2).
   const TL = V.tl;                                 // tile pops: 'Part 1 …' / 'Part 2 …'
   const X8 = V.x8;                                 // 'semua ni buat 8 kali each!'
-  br(0, P1, 'IMG_6833_in', 0.1);                   // IMG_6833 2:58 onwards
+  br(0, P1, 'IMG_6833_inc', 0.1);                  // IMG_6833 2:58 onwards, crop 1544x2744 at (438, 1096)
   X.forEach((x, i) => br(EX[i], EX[i] + DUR[i], x.clip, x.src));
   const TH = D.thumbs;                             // closing: her thumbs-up (IMG_6835 4:05) on 'LUTUT HAPPY', back to the pole shot on 'LARI PUN HAPPY'
   br(END, V.cl3, TH.clip, TH.at - (V.cl2 - END));
   br(V.cl3, TOTAL, D.endClip, D.endSrc + (V.cl3 - END));
-  T.pip = [[TL[0], P1, 'IMG_6833_t1w', 0.0, 66, 560, 440, 782, 'pop', 0, 0],
-           [TL[1], P1, 'IMG_6836_t2w', 0.0, 574, 560, 440, 782, 'pop', 0, 0]];
-  T.fe = { t0: 0, t1: HK, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.0, d: 0.55 };    // text behind her (no frame, no zoom)
+  T.pip = [[TL[0], P1, 'IMG_6833_t1b', 0.0, 66, 560, 440, 782, 'pop', 0, 0],
+           [TL[1], P1, 'IMG_6836_t2b', 0.0, 574, 560, 440, 782, 'pop', 0, 0]];
+  T.fe = { t0: 0, t1: HK, frame: false, zoom: 1.0, anchor: [540, 1900], from: 1.07, d: 0.55 };   // text behind her (no frame)
   const SL1 = V.sl1, SL2 = V.sl2;                  // 'SAKIT LUTUT?' slams on 'sakit'; 'PALING SIMPLE' on 'paling'
-  T.bumps = [[SL1, 0.03, 'g'], [SL2, 0.02, 'g']];  // impact pulses on the two slams only (views stay wide)
+  T.bumps = [[SL1, 0.035, 'g'], [SL2, 0.025, 'g'], [P1, 0.02, 'g']].concat(EX.slice(1).map(t => [t, 0.015, 'g']));   // smooth zoom on each cut
   T.shakes = [[SL1, 9, 0.38], [SL2, 6, 0.3]];
   T.slim = { IMG_6836_e: [0.10, 0.05], IMG_6835_g: [0.06, 0.05] };   // close shots (face big) -> lighter slim            // closing shot: she is close to the camera (face big) -> lighter slim, fit after her walk-in
   T.broll = BR; T.hk = HK; T.p1 = P1; T.p2 = P2; T.ex = EX; T.end = END; T.cta = CTA;
@@ -50,17 +51,17 @@
   // =====================================================================
   // HOOK
   // =====================================================================
-  const KN = D.knee;                               // her raised knee on 'sakit' (wide view: the flash is drawn at 0.68x)
+  const KN = D.knee;                               // her raised knee on 'sakit' (in the hook crop)
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="hkB" class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
-      <div id="topgB" style="position:absolute;left:0;right:0;top:720px;height:520px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 32%,rgba(6,10,28,.42) 74%,rgba(6,10,28,0) 100%)"></div>
-      ${center(`<span class="ke" style="position:relative;font-size:96px" id="h_a1" data-rr="inline-block">lepas lari,</span>`, 852, 'h_a1_w')}
-      ${center(`<span class="kb l" style="position:relative;font-size:122px" id="h_a2" data-rr="inline-block">SAKIT LUTUT?</span>`, 960, 'h_a2_w')}
-      ${center(`<span class="ke" style="position:relative;font-size:84px" id="h_b1" data-rr="inline-block">recovery training lutut</span>`, 776, 'h_b1_w')}
-      ${center(`<span class="kb l" style="position:relative;font-size:114px" id="h_b2" data-rr="inline-block">PALING SIMPLE</span>`, 874, 'h_b2_w')}
-      ${center(`<span class="kb" style="position:relative;font-size:114px" id="h_b3" data-rr="inline-block">&amp; BERKESAN</span>`, 1004, 'h_b3_w')}
+      <div id="topgB" style="position:absolute;left:0;right:0;top:355px;height:520px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 32%,rgba(6,10,28,.42) 74%,rgba(6,10,28,0) 100%)"></div>
+      ${center(`<span class="ke" style="position:relative;font-size:96px" id="h_a1" data-rr="inline-block">lepas lari,</span>`, 502, 'h_a1_w')}
+      ${center(`<span class="kb l" style="position:relative;font-size:122px" id="h_a2" data-rr="inline-block">SAKIT LUTUT?</span>`, 610, 'h_a2_w')}
+      ${center(`<span class="ke" style="position:relative;font-size:84px" id="h_b1" data-rr="inline-block">recovery training lutut</span>`, 407, 'h_b1_w')}
+      ${center(`<span class="kb l" style="position:relative;font-size:114px" id="h_b2" data-rr="inline-block">PALING SIMPLE</span>`, 505, 'h_b2_w')}
+      ${center(`<span class="kb" style="position:relative;font-size:114px" id="h_b3" data-rr="inline-block">&amp; BERKESAN</span>`, 635, 'h_b3_w')}
     </div>
-    <div class="pain" id="pn" style="left:${KN[0]}px;top:${KN[1]}px;transform:scale(.68)">
+    <div class="pain" id="pn" style="left:${KN[0]}px;top:${KN[1]}px">
       <div class="gw" id="pn_g"></div><div class="rg" id="pn_r"></div>
       <svg width="300" height="300" viewBox="-150 -150 300 300" id="pn_s">
         ${[-150, -110, -70, 110, 150, 30].map((a, k) => { const r = Math.PI * a / 180, r0 = 78, r1 = 128 + (k % 2) * 16;
@@ -68,9 +69,9 @@
                   <path d="M${(r0 * Math.cos(r)).toFixed(1)},${(r0 * Math.sin(r)).toFixed(1)} L${(r1 * Math.cos(r)).toFixed(1)},${(r1 * Math.sin(r)).toFixed(1)}" stroke="#FF3B3B" stroke-width="8" stroke-linecap="round"/>`; }).join('')}
       </svg>
     </div>
-    <div class="bang" id="pn_b" style="left:462px;top:1400px;font-size:80px">!!</div>
-    <div class="stk white" id="h_sp" style="left:772px;top:1296px">meh I spill <span class="emo">👇</span></div>
-    <div class="stk lime" id="h_eq" style="left:26px;top:1452px;white-space:normal;width:330px;line-height:1.12;font-size:36px;align-items:flex-start"><span class="emo" style="font-size:40px">✅</span><span>tak guna equipment langsung!</span></div>
+    <div class="bang" id="pn_b" style="left:340px;top:1192px">!!</div>
+    <div class="stk white" id="h_sp" style="left:720px;top:880px">meh I spill <span class="emo">👇</span></div>
+    <div class="stk lime" id="h_eq" style="left:30px;top:1290px;white-space:normal;width:330px;line-height:1.12;font-size:36px;align-items:flex-start"><span class="emo" style="font-size:40px">✅</span><span>tak guna equipment langsung!</span></div>
   </div>`);
 
   function renderHook(t) {
