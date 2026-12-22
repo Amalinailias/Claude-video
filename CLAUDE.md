@@ -109,6 +109,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   pixelate+gaussian ellipse into the HLG proxy (her own selfie face is dropped by size; keep the unblurred proxies). Plates: `plate_track.py`
   (CSRT from one hand-placed box, cut the track when the plate leaves the frame) + `blur_proxy2.py`. Check every used range on a
   `blur_sheet.py` sheet; backs of heads and tiny far figures need no blur.
+  Video 13 rule from her: **"Blur if 2-3, but if in group no need"**: blur faces when only a few people (2-3) are in the shot;
+  a group (the group photo, a pack of runners from her run) stays unblurred. `edit-route-bando/tools/faces_prox.py` scans the
+  1080x1920 proxies (2x upscale for small faces), then `face_tracks.py` + `blur_proxy.py` as above.
 - Video 11 SFX added in `edit-taman-merdeka/sfx.py`: `coo` + `flutter` (pigeons), `sizzle` (shawarma), `zipline`, `clank` (gym),
   `kick` (football), `aircon` ("sejuk ber-aircond"), `teacup` ("ala-ala British").
 - **Exercise videos** (Video 12, `edit-sakit-lutut/`, "Sakit Lutut Recovery Training untuk Runners"): her camera audio had a festival
