@@ -14,3 +14,8 @@ and the dataran (no clip: map only), 7267 + 7268 finish.
 | 48-60 s OUTRO | 7267/7268 | So guys, siapa cakap running kena guna route boring? Kan Route Bando ada! Korang comment, next nak route apa? Route Kapak? Route Adda Heights? Route UTM? Or any suggestion. Drop now!! |
 
 About 160 words, about 60 s at her normal pace.
+
+On screen: her Strava total **7.3 km** (km counter landing on "Dah sampai!"). Maps: her Route Bando map (km 1-6) for "Ni route dia",
+then her Strava line (start green dot -> seafront -> left road up past the zoo -> down the right side -> Jalan Ayer Molek -> east);
+the part cut off on the right of her screenshot is drawn only as "+ extra km" with a U-turn arrow (no guessed roads).
+She doesn't want to be asked for more material ("Dont command me"): work with what she sends.
