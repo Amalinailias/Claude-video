@@ -8,6 +8,8 @@ def keep(tr):
     t0, t1, ks = tr
     s = max(k[3] for k in ks)
     if clip in ('IMG_7250', 'IMG_7265', 'IMG_7261', 'IMG_7268') and s >= 300: return False   # her own selfie face stays sharp (v13)
+    cx = np.mean([k[1] for k in ks]); cy = np.mean([k[2] for k in ks])
+    if clip == 'IMG_7263' and abs(cx - 1082) < 120 and abs(cy - 2478) < 120: return False   # her (seated, red jersey) in the group photo
     return True
 tracks = [t for t in tracks if keep(t)]
 print(clip, 'tracks', len(tracks))
