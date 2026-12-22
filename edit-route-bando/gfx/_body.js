@@ -325,6 +325,7 @@
   // =====================================================================
   const OPTS = [['🪓', 'Route Kapak', 'kapak'], ['⛰️', 'Adda Heights', 'adda'], ['🎓', 'UTM', 'utm']];
   add(`<div id="ou" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="o_scr" class="abs" style="left:${CARD[0]}px;top:${CARD[1]}px;width:${CARD[2]}px;height:${CARD[3]}px;border-radius:34px;box-shadow:0 0 0 2400px rgba(6,10,28,.62)"></div>
     ${center(`<span class="ke" style="font-size:80px" id="o_a1" data-rr="inline-block">siapa cakap running</span>`, 250, 'o_a1w')}
     ${center(`<span class="kb" style="font-size:96px" id="o_a2" data-rr="inline-block">kena guna route</span>`, 350, 'o_a2w')}
     ${center(`<span class="kb l" style="font-size:118px" id="o_a3" data-rr="inline-block">BORING? <span class="emo" style="-webkit-text-stroke:0">😴</span></span>`, 460, 'o_a3w')}
@@ -343,6 +344,7 @@
     const on = t >= CUT('o1');
     $('ou').style.display = on ? '' : 'none';
     if (!on) return;
+    show($('o_scr'), E.outCubic(P(t, CUT('o1'), 0.3)));                // dark scrim around the card: her blurred fill is bright
     ee($('o_a1'), t, LS('o1') + 0.05, OB - 0.12, { dy: 24, din: 0.35, dout: 0.16 });
     ee($('o_a2'), t, WF('o1', 'kena') - 0.05, OB - 0.12, { dy: 24, din: 0.35, dout: 0.16 });
     pop($('o_a3'), t, WF('o1', 'boring'), { from: 1.6, d: 0.38, rot: -5, tout: OB - 0.12, dout: 0.16 });
