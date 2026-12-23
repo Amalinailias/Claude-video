@@ -26,7 +26,9 @@
 
   // ---------------------------------------------------------------- B-roll plan
   const MAP0 = LS('h4') - 0.08;                                        // 'Route Bando!' -> the map
-  br(0, MAP0, 'IMG_7248', 0.0);                                        // the big crowd at the start
+  const HC = CUT('h2');                                                // opening: her face (IMG_7268 9-11 s, her pick), landscape card
+  br(0, HC, 'IMG_7268_bg', 9.0);
+  br(HC, MAP0, 'IMG_7248', 0.0);                                      // the big crowd from 'Meh I spill…'
   br(MAP0, CUT('str'), 'IMG_7246', 0.0);                               // frosted under the map card
   br(CUT('str'), CUT('opp'), 'IMG_7233', 0.5);                         // her warm-up
   br(CUT('opp'), CUT('rain'), 'OPPO', 0.0);                            // her Oppo clip: the 'oppo | RUN TOGETHER' towel (introduces Oppo)
@@ -49,7 +51,9 @@
   br(CUT('fin') + 1.5, CUT('o1'), 'IMG_7267', 6.5);
   br(CUT('o1'), TOTAL, 'IMG_7268_bg', 2.25);                            // outro: her at the finish (landscape card)
   const CARD = [40, 640, 1000, 563];                                   // landscape card (x, y, w, h)
-  T.pip = [[CUT('o1'), TOTAL, 'IMG_7268_sq', 2.25, ...CARD, 'pop', 0, 0]];
+  const HCARD = [40, 760, 1000, 563];
+  T.pip = [[-0.42, HC, 'IMG_7268_sq', 8.58, ...HCARD, 'pop', 0, 0],    // already in at t = 0
+           [CUT('o1'), TOTAL, 'IMG_7268_sq', 2.25, ...CARD, 'pop', 0, 0]];
   T.bumps = []; T.shakes = [];                                         // phone's view: no zoom pulses, no shakes
   T.broll = BR; T.lines = L;
 
@@ -67,10 +71,11 @@
   // =====================================================================
   const H1 = 0.12, SP = WF('h2', 'meh'), ICO = WF('h2', 'iconic'), NM = LS('h3');
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="h_scr" class="abs" style="left:${HCARD[0]}px;top:${HCARD[1]}px;width:${HCARD[2]}px;height:${HCARD[3]}px;border-radius:34px;box-shadow:0 0 0 2400px rgba(6,10,28,.6)"></div>
     <div id="topg" style="position:absolute;left:0;right:0;top:140px;height:720px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.45) 30%,rgba(6,10,28,.45) 72%,rgba(6,10,28,0) 100%)"></div>
-    ${center(`<span class="ke" style="font-size:96px" id="h_a1" data-rr="inline-block">korang</span>`, 300, 'h_a1w')}
-    ${center(`<span class="kb l" style="font-size:132px" id="h_a2" data-rr="inline-block">RUNNER BARU</span>`, 404, 'h_a2w')}
-    ${center(`<span class="kb" style="font-size:132px" id="h_a3" data-rr="inline-block">KAT JB?</span>`, 548, 'h_a3w')}
+    ${center(`<span class="ke" style="font-size:96px" id="h_a1" data-rr="inline-block">korang</span>`, 290, 'h_a1w')}
+    ${center(`<span class="kb l" style="font-size:132px" id="h_a2" data-rr="inline-block">RUNNER BARU</span>`, 392, 'h_a2w')}
+    ${center(`<span class="kb" style="font-size:132px" id="h_a3" data-rr="inline-block">KAT JB?</span>`, 534, 'h_a3w')}
     ${center(`<span class="ke" style="font-size:92px" id="h_b1" data-rr="inline-block">JB's iconic</span>`, 330, 'h_b1w')}
     ${center(`<span class="kb l" style="font-size:136px" id="h_b2" data-rr="inline-block">NIGHT RUN <span class="emo" style="-webkit-text-stroke:0">🌙</span></span>`, 438, 'h_b2w')}
     ${center(`<span class="ke" style="font-size:104px" id="h_c1" data-rr="inline-block">nama dia<b id="h_dots" style="font-weight:400"></b></span>`, 640, 'h_c1w')}
@@ -80,8 +85,9 @@
     const on = t < MAP0 + 0.05;
     $('hk').style.display = on ? '' : 'none';
     if (!on) return;
+    show($('h_scr'), t < HC - 0.2 ? 1 : 1 - P(t, HC - 0.2, 0.2));      // dark scrim around the opening card (bright blurred fill)
     $('topg').style.opacity = (E.outCubic(P(t, 0, 0.3)) * (1 - P(t, MAP0 - 0.15, 0.15))).toFixed(3);
-    const A_OUT = ICO - 0.25;
+    const A_OUT = HC - 0.2;
     ee($('h_a1'), t, H1, A_OUT, { dy: 26, din: 0.4, dout: 0.2 });
     pop($('h_a2'), t, H1 + 0.12, { from: 1.45, d: 0.42, rot: -4, tout: A_OUT, dout: 0.2 });
     pop($('h_a3'), t, H1 + 0.3, { from: 1.45, d: 0.42, rot: 3, tout: A_OUT, dout: 0.2 });
