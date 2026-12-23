@@ -1,8 +1,8 @@
   // =====================================================================
   // VIDEO 13 — Route Bando: JB's iconic night run. Neon YELLOW #FFE600 + black-blue outline (matches the yellow route line on her map).
-  // Every shot exactly as filmed (full frame, no zoom, no push-in, no shake). Times come from the script's word timeline (WORDS),
-  // re-timed to her voiceover later.
-  // Hook: 'korang RUNNER BARU KAT JB?' (one statement) -> 'meh I spill' -> 'JB's iconic NIGHT RUN' -> 'nama dia…' (drumroll) ->
+  // Every shot exactly as filmed (full frame, no zoom, no push-in, no shake). Times come from her voiceover's word timeline (WORDS,
+  // tools/vo13.py).
+  // Hook: 'korang RUNNER BARU KAT JB?' (one statement) -> 'meh I spill' -> 'JB's iconic NIGHT RUN' (drumroll) ->
   //       ROUTE BANDO! slams over her Route Bando map (frosted), a dot runs the loop and lights the km markers.
   // Intro: stretching, Oppo goodies (landscape card), rain, 'NO JOKE!' stamp. Route: a PiP mini-map follows the dot to each place
   // she names, a pill per place; her Strava card for the extra km; U-turn; group photo flash; JOTIC card (covers her top);
@@ -29,10 +29,10 @@
   const HC = CUT('h2');                                                // opening: her face (IMG_7268 9-11 s, her pick), landscape card
   br(0, HC, 'IMG_7268_bg', 9.0);
   br(HC, MAP0, 'IMG_7248', 0.0);                                      // the big crowd from 'Meh I spill…'
-  br(MAP0, CUT('str'), 'IMG_7246', 0.0);                               // frosted under the map card
+  br(MAP0, CUT('str'), 'IMG_7257', 11.0);                              // frosted under the map card (street lights)
   br(CUT('str'), CUT('opp'), 'IMG_7233', 0.5);                         // her warm-up
   br(CUT('opp'), CUT('rain'), 'OPPO', 0.0);                            // her Oppo clip: the 'oppo | RUN TOGETHER' towel (introduces Oppo)
-  br(CUT('rain'), CUT('r2'), 'IMG_7246', 3.55);                        // rain, the crowd, off they go from the dataran
+  br(CUT('rain'), CUT('r2'), 'IMG_7246', 1.6);                         // 'Hujan?' looking up into the rain, then the crowd, off they go from the dataran
   br(CUT('r2'), CUT('r3'), 'IMG_7249', 0.3);                           // tepi hospital
   br(CUT('r3'), CUT('r4'), 'IMG_7250', 4.6);                           // Masjid Sultan Abu Bakar (her selfie)
   br(CUT('r4'), CUT('r5'), 'IMG_7251', 0.3);                           // tepi zoo
@@ -49,11 +49,13 @@
   br(LS('r15') - 0.12, CUT('fin'), 'IMG_7251', 2.0);                  // frosted under the map: same lane back to the zoo
   br(CUT('fin'), CUT('fin') + 1.5, 'IMG_7267', 0.0);                 // dah sampai: the clock tower at the dataran
   br(CUT('fin') + 1.5, CUT('o1'), 'IMG_7267', 6.5);
-  br(CUT('o1'), TOTAL, 'IMG_7268_bg', 2.25);                            // outro: her at the finish (landscape card)
+  const OSRC = 0.3, PEND = Math.min(TOTAL, CUT('o1') + 14.08 - OSRC); // outro: her at the finish (landscape card) until the clip ends,
+  br(CUT('o1'), PEND, 'IMG_7268_bg', OSRC);                            // then the end card on the dark scrim (blurred fill held still)
+  if (PEND < TOTAL) br(PEND, TOTAL, 'IMG_7268_bg', 14.0, 0);
   const CARD = [40, 640, 1000, 563];                                   // landscape card (x, y, w, h)
   const HCARD = [40, 760, 1000, 563];
   T.pip = [[-0.42, HC, 'IMG_7268_sq', 8.58, ...HCARD, 'pop', 0, 0],    // already in at t = 0
-           [CUT('o1'), TOTAL, 'IMG_7268_sq', 2.25, ...CARD, 'pop', 0, 0]];
+           [CUT('o1'), PEND, 'IMG_7268_sq', OSRC, ...CARD, 'pop', 0, 0]];
   T.bumps = []; T.shakes = [];                                         // phone's view: no zoom pulses, no shakes
   T.broll = BR; T.lines = L;
 
@@ -69,7 +71,7 @@
   // =====================================================================
   // HOOK — 'korang RUNNER BARU KAT JB?' then 'meh I spill' / 'JB's iconic NIGHT RUN' / 'nama dia…'
   // =====================================================================
-  const H1 = 0.12, SP = WF('h2', 'meh'), ICO = WF('h2', 'iconic'), NM = LS('h3');
+  const H1 = 0.12, SP = WF('h2', 'meh'), ICO = WF('h2', 'iconic'), NM = WF('h2', 'run');
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="h_scr" class="abs" style="left:${HCARD[0]}px;top:${HCARD[1]}px;width:${HCARD[2]}px;height:${HCARD[3]}px;border-radius:34px;box-shadow:0 0 0 2400px rgba(6,10,28,.6)"></div>
     <div id="topg" style="position:absolute;left:0;right:0;top:140px;height:720px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.45) 30%,rgba(6,10,28,.45) 72%,rgba(6,10,28,0) 100%)"></div>
@@ -78,7 +80,6 @@
     ${center(`<span class="kb" style="font-size:132px" id="h_a3" data-rr="inline-block">KAT JB?</span>`, 534, 'h_a3w')}
     ${center(`<span class="ke" style="font-size:92px" id="h_b1" data-rr="inline-block">JB's iconic</span>`, 330, 'h_b1w')}
     ${center(`<span class="kb l" style="font-size:136px" id="h_b2" data-rr="inline-block">NIGHT RUN <span class="emo" style="-webkit-text-stroke:0">🌙</span></span>`, 438, 'h_b2w')}
-    ${center(`<span class="ke" style="font-size:104px" id="h_c1" data-rr="inline-block">nama dia<b id="h_dots" style="font-weight:400"></b></span>`, 640, 'h_c1w')}
     <div class="stk white" id="h_sp" data-rr="inline-flex" style="left:610px;top:760px">meh I spill <span class="emo">👇</span></div>
   </div>`);
   function renderHook(t) {
@@ -94,9 +95,6 @@
     pop($('h_sp'), t, SP, { from: 0.4, d: 0.36, rot: 10, tout: ICO - 0.1, dout: 0.18, base: 'rotate(4deg)' });
     ee($('h_b1'), t, ICO - 0.05, MAP0 - 0.18, { dy: 26, din: 0.35, dout: 0.18 });
     pop($('h_b2'), t, WF('h2', 'night'), { from: 1.5, d: 0.4, rot: -4, tout: MAP0 - 0.18, dout: 0.18 });
-    ee($('h_c1'), t, NM - 0.02, MAP0 - 0.12, { dy: 20, din: 0.3, dout: 0.12 });
-    const nd = t < NM ? 0 : Math.min(3, 1 + Math.floor((t - NM) / 0.28));
-    $('h_dots').textContent = '.'.repeat(nd);
   }
 
   // =====================================================================
@@ -205,7 +203,7 @@
   // =====================================================================
   const STK = [                                                        // [id, html, class, x, y, t_in, t_out, rot]
     ['s_str', 'stretching dulu <span class="emo">🧘‍♀️</span>', 'white', 70, 560, WF('str', 'stretching'), CUT('opp') - 0.15, -4],
-    ['s_bon', '<span class="emo">🎁</span> BONUS malam tu!', 'white', 70, 150, LS('opp'), CUT('rain') - 0.15, -3],
+    ['s_bon', '<span class="emo">🎁</span> BONUS malam ni!', 'white', 70, 150, LS('opp'), CUT('rain') - 0.15, -3],
     ['s_opp', 'free goodies by team OPPO <span class="emo">💚</span>', 'lime', 60, 590, WF('opp', 'free'), CUT('rain') - 0.15, 2],
     ['s_rain', 'hujan? <span class="emo">🌧️</span>', 'white', 80, 400, WF('rain', 'hujan'), CUT('com') - 0.15, -5],
     ['s_sem', 'tetap SEMANGAT! <span class="emo">🔥</span>', 'lime', 330, 560, WF('rain', 'semangat'), CUT('com') - 0.15, 3],
@@ -214,7 +212,7 @@
     ['s_mas', '<span class="emo">🕌</span> Masjid Sultan Abu Bakar', 'white', 40, 170, LS('r3'), CUT('r4') - 0.08, -2],
     ['s_zoo', '<span class="emo">🦁</span> tepi zoo', 'white', 40, 170, LS('r4'), CUT('r5') - 0.08, 2],
     ['s_buk', '<span class="emo">⛰️</span> bukit sikit tau!', 'white', 40, 170, WF('r5', 'bukit'), CUT('r6') - 0.1, -2],
-    ['s_bet', 'betis ready? <span class="emo">🦵</span>', 'lime', 300, 560, WF('r5', 'betis'), CUT('r6') - 0.1, 4],
+    ['s_bet', 'calf ready? <span class="emo">🦵</span>', 'lime', 300, 560, WF('r5', 'calf'), CUT('r6') - 0.1, 4],
     ['s_aym', '<span class="emo">🏛️</span> Jalan Ayer Molek', 'white', 40, 170, LS('r6'), CUT('r7') - 0.08, -2],
     ['s_gov', 'deretan bangunan kerajaan', 'dark', 40, 290, WF('r6', 'deretan'), CUT('r7') - 0.1, 0],
     ['s_ct', 'city tour pulak! <span class="emo">📸</span>', 'lime', 300, 560, WF('r6', 'city'), CUT('r7') - 0.1, 4],
@@ -343,6 +341,7 @@
       ${OPTS.map((o, k) => `<div style="flex:1;display:flex"><div class="opt" id="o_o${k}" data-rr="flex"><span class="emo">${o[0]}</span><b>${o[1]}</b></div></div>`).join('')}
     </div>
     <div class="abs" style="left:0;right:0;top:1452px;display:flex;justify-content:center"><div class="stk lime" id="o_cm" data-rr="inline-flex" style="position:relative;font-size:46px"><span class="emo">💬</span>drop kat comment now! <span class="emo">👇</span></div></div>
+    <div class="stk white" id="o_bye" data-rr="inline-flex" style="left:600px;top:1090px;font-size:52px">bye-bye! <span class="emo">👋</span></div>
     <div class="abs" style="left:0;right:0;top:1770px;display:flex;justify-content:center"><div class="stk dark" id="o_nm" data-rr="inline-flex" style="position:relative;font-size:38px"><span class="emo">🏃‍♀️</span>Amalina Ilias</div></div>
   </div>`);
   const OB = LS('o2'), OC = LS('o3');
@@ -351,6 +350,7 @@
     $('ou').style.display = on ? '' : 'none';
     if (!on) return;
     show($('o_scr'), E.outCubic(P(t, CUT('o1'), 0.3)));                // dark scrim around the card: her blurred fill is bright
+    $('o_scr').style.background = `rgba(6,10,28,${(0.62 * E.inOut(P(t, PEND - 0.24, 0.24))).toFixed(3)})`;   // fills in as the card leaves
     ee($('o_a1'), t, LS('o1') + 0.05, OB - 0.12, { dy: 24, din: 0.35, dout: 0.16 });
     ee($('o_a2'), t, WF('o1', 'kena') - 0.05, OB - 0.12, { dy: 24, din: 0.35, dout: 0.16 });
     pop($('o_a3'), t, WF('o1', 'boring'), { from: 1.6, d: 0.38, rot: -5, tout: OB - 0.12, dout: 0.16 });
@@ -365,6 +365,7 @@
     });
     pop($('o_cm'), t, WF('o5', 'drop'), { from: 0.4, d: 0.36, rot: -8, base: 'rotate(-2deg)' });
     ee($('o_nm'), t, LE('o5') - 0.1, 1e9, { dy: 24, din: 0.4 });
+    pop($('o_bye'), t, WF('bye', 'bye'), { from: 0.4, d: 0.36, rot: 10, base: 'rotate(5deg)' });
   }
 
   // confetti (DAH SAMPAI and the end)
@@ -397,7 +398,7 @@
   // ---------------------------------------------------------------- captions (word by word; position per section)
   const cap = add(`<div id="cap"></div>`);
   const CAPOFF = [[0, MAP0 + 0.0], [MAP0, CUT('str')]];               // hook + map title: kinetic text instead
-  const capTop = l => (l === 'opp' ? 1700 : l === 'r14' ? 1760 : ['o3', 'o4', 'o5'].includes(l) ? 1590 : ['r15'].includes(l) ? 1300 : 1400);
+  const capTop = l => (l === 'opp' ? 1700 : l === 'r14' ? 1760 : ['o3', 'o4', 'o5', 'bye'].includes(l) ? 1590 : ['r15'].includes(l) ? 1300 : 1400);
   let curChunk = -1, spans = [];
   function renderCaps(t) {
     const off = CAPOFF.some(([a, b]) => t >= a && t < b);

@@ -156,6 +156,15 @@ These are standing preferences from the owner of this repo. Follow them for ever
   in the 300-5000 Hz band while she spoke, though it was ~12 dB under in LUFS. Check the level in that band (`STEM=<wav>` in `mix12.py` saves the
   music bed) and aim for about 7-9 dB under her voice there: `MUSIC_EQ='lowshelf=f=160:g=-4,equalizer=f=2800:t=q:w=1.2:g=-2,highpass=f=45'
   MUSIC_UNDER=-3 MUSIC_DUCK_DB=3`. Motivational song: `music12_insp.py` (D major piano ostinato, strings, glockenspiel hook, big drums, 120 BPM).
+  Video 13 ("More beats. Youthfull"): `edit-route-bando/music13_youth.py` (140 BPM, 808 kicks, claps, pluck stabs, vocal chops). Its
+  energy is mostly sub-bass, so at the usual settings it sat 21-28 dB under her voice in the 300-5000 Hz band; `tools/band_check.py <voice> <stem>`
+  measures it. 8.8 dB under: `MUSIC_EQ='lowshelf=f=200:g=-10,equalizer=f=1200:t=q:w=1.0:g=2,equalizer=f=3000:t=q:w=1.2:g=-2,highpass=f=40'
+  MUSIC_UNDER=-9 MUSIC_DUCK_DB=3`.
+- **Voiceover recorded to a preview** (Video 13): `edit-route-bando/tools/vo13.py` cleans her phone recording (light FFT denoise chain, -14 LUFS),
+  inserts short holds where the graphics need time (1.2 s after "Ini route dia." for the map loop, a beat before the title), aligns the script
+  lines as she actually said them to Whisper's words, and snaps word starts past pauses (Whisper starts a word right after the previous one).
+  `tools/line_check.py` then transcribes every line cut on its own to check each cut lands in a pause. She may skip or change words
+  ("nama dia…" dropped, "betis" → "calf"): change the stickers to match what she says, and drop titles for words she didn't say.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
