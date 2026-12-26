@@ -184,6 +184,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   she re-records a part, swap that part only and keep the rest of her voiceover as it was. On the new line she asked **"Amek clip 7410 yg tgh lari"**
   and "Tnjuk buln buat apa ek" (why the moon?): filler scenery that only fills a gap (the moon) reads as random to her; use footage
   of the run itself (IMG_7410 5.2 s, the thanks line picks the same run up at 9.5 s).
+- **Graphics-only explainer** (Video 15, `edit-half-marathon/`, her script "Did you know… loop berapa kali = Half Marathon"): the
+  footage of her older routes (Taman Merdeka, Orang Lidi, Route Kucing) is no longer in her Drive folder, so those parts are animated
+  cards only (no look-alike clips, no maps); Dataran Mahkota uses her real footage under a scrim. One persistent card slides between
+  the routes (route dots, a stadium lap track where the runner does the real number of laps, a counter landing on the number word,
+  a bar to the 🏅 medal), each route in the colour it had in its own video. Pre-voiceover word times come from `gen_data.py`.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
