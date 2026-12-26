@@ -170,6 +170,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   (`tools/vo14.py`). She speaks fast with few pauses: snap word starts on the **raw** recording's envelope (the compressor fills the pauses),
   only past real pauses (150 ms+), and put each line's first word after the dip between sentences; check the hook, FINISH and every cut by ear/envelope.
   She dropped "I pinned dekat comment", so that sticker went too.
+  v2 feedback **"Buat cpt sikit"**: 1.15x after the hook with `atempo` in pieces cut in pauses (`PIECES` in `vo14.py`); "kejar PB tu"
+  blurred at 1.15x ("kecapi B2"), so that sentence stays 1.0x. **"Intro hook muka gelap. Cari muka cerah"**: the IMG_7436 selfie was
+  side-lit and dark. She then sent IMG_7438 and picked its last seconds (arm out, she spins round, then smiles at the camera under
+  the lamp), so the hook is IMG_7438 7.1-10.1 s. For her face, pick a shot where the light falls on it from the front.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

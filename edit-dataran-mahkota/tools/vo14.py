@@ -14,6 +14,10 @@ HEAD = 0.0
 LEAD = 0.15                                   # silence before her first word
 GAPS = [(6.84, 0.25), (63.10, 0.55), (67.85, 0.35)]   # (raw time inside a pause, seconds of silence added)
 TAIL = 116.95
+SPEED = float(__import__('os').environ.get('SPEED', '1.15'))   # v2 'buat cpt sikit': 1.15x after the hook (atempo, pitch kept)
+# pieces on the pre-speed video timeline, cut in pauses: the hook stays 1.0x; 'This is downhill … kejar PB tu.' stays 1.0x
+# (at 1.15x Whisper heard 'kejar PB tu' as 'kecapi B2')
+PIECES = [(0.0, 10.30, 1.0), (10.30, 44.45, SPEED), (44.45, 48.42, 1.0), (48.42, 1e9, SPEED)]
 LINES = [
     ('h1', "Korang runners baru dekat JB?"),
     ('h2', "Kali ni kita lain sikit tau."),
@@ -97,8 +101,26 @@ def m(t):                                      # raw time -> video time
     for g0, add in GAPS:
         if t >= g0: o += add
     return o
+def m2(tv):                                     # pre-speed video time -> final video time
+    o = 0.0
+    for a_, b_, sp in PIECES:
+        if tv <= a_: break
+        o += (min(tv, b_) - a_) / sp
+    return o
+outs = []
+for a_, b_, sp in PIECES:
+    seg = y[int(a_ * SR):int(min(b_, len(y) / SR) * SR)]
+    if sp != 1.0 and len(seg):
+        tl = vout + '.t.wav'; tf = vout + '.f.wav'
+        wt_ = wave.open(tl, 'wb'); wt_.setnchannels(1); wt_.setsampwidth(2); wt_.setframerate(SR)
+        wt_.writeframes((np.clip(seg, -1, 1) * 32767).astype(np.int16).tobytes()); wt_.close()
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tl, '-af', f'atempo={sp}', '-ar', str(SR), '-ac', '1', tf], check=True)
+        w1 = wave.open(tf); seg = np.frombuffer(w1.readframes(w1.getnframes()), np.int16).astype(np.float32) / 32768; w1.close()
+        subprocess.run(['rm', '-f', tl, tf])
+    outs.append(seg)
+yo = np.concatenate(outs)
 ww = wave.open(vout, 'wb'); ww.setnchannels(1); ww.setsampwidth(2); ww.setframerate(SR)
-ww.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes()); ww.close()
+ww.writeframes((np.clip(yo, -1, 1) * 32767).astype(np.int16).tobytes()); ww.close()
 subprocess.run(['rm', '-f', tmp])
 
 # 3) align her lines to Whisper's words
@@ -181,6 +203,8 @@ for lid, i in first.items():
             if i + 1 < len(words) and words[i + 1]['s'] <= ns: words[i + 1]['s'] = ns + 0.12
 for i in range(1, len(words)):                    # keep order
     words[i]['s'] = max(words[i]['s'], words[i - 1]['s'] + 0.04)
+for v in words:                                  # v2: onto the sped-up timeline
+    v['s'], v['e'] = round(m2(v['s']), 3), round(m2(v['e']), 3)
 lines = {}
 for lid, _ in LINES:
     ws = [v for v in words if v['l'] == lid]; lines[lid] = [ws[0]['s'], ws[-1]['e'] + 0.05]
@@ -198,6 +222,6 @@ for i, v in enumerate(words):
         cur = []
 open(dout, 'w').write('window.WORDS = ' + json.dumps({'words': words, 'lines': lines, 'chunks': chunks, 'total': TOTAL}) + ';\n')
 print('MOVED >0.15:', [v for v in MOV if abs(v[3] - v[2]) > 0.15])
-print(f'voice {len(y) / SR:.2f} s (level {li:.1f} -> -14 LUFS), TOTAL {TOTAL}')
+print(f'voice {len(yo) / SR:.2f} s (pieces {PIECES[1:]}) (level {li:.1f} -> -14 LUFS), TOTAL {TOTAL}')
 for lid in ids:
     print(f"{lid:5s} {lines[lid][0]:6.2f} {lines[lid][1]:6.2f}  " + ' '.join(f"{v['t']}@{v['s']:.2f}" for v in words if v['l'] == lid))

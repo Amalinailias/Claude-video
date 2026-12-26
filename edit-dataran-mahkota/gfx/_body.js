@@ -32,9 +32,9 @@
 
   // ---------------------------------------------------------------- B-roll plan (clip, in-point = raw time)
   const HC = CUT('h2');
-  br(0, HC, 'IMG_7436', 5.0);                                          // her selfie, the clock tower behind (titles behind her)
-  br(HC, CUT('h3'), 'IMG_7403', 0.4);                                  // the dataran: the crown arch, kids skating
-  br(CUT('h3'), CUT('h4'), 'IMG_7408', 0.3);                           // runners gathering
+  const HK1 = Math.min(CUT('h3'), 3.0);                                // v2 'muka cerah': IMG_7438, her pick: arm out, she spins round, then smiles at the camera, bright
+  br(0, HK1, 'IMG_7438', 7.1);                                         // (7.1 -> 10.1: the spin on 'Korang runners baru dekat JB?', her smile on 'Kali ni…')
+  br(HK1, CUT('h4'), 'IMG_7408', 0.0);                                 // runners gathering
   br(CUT('h4'), CUT('i1'), 'IMG_7410', 0.1);                           // the 'Dataran Mahkota @Pasir Gudang' sign
   br(CUT('i1'), CUT('i2'), 'IMG_7407', 0.0);                           // full moon over the park
   br(CUT('i2'), CUT('i3'), 'IMG_7407', 2.2);                           // her phone zooms into the moon
@@ -52,8 +52,9 @@
   br(CUT('r13'), CUT('r14'), 'IMG_7416', 0.0);                         // dah sampai: the arch
   br(CUT('r14'), CUT('r15'), 'IMG_7416', 2.0);                         // runners at the dataran
   br(CUT('r15'), CUT('fin'), 'IMG_7413', 5.8);                         // frosted under the map: 2 more loops
-  br(CUT('fin'), CUT('fin') + 2.85, 'IMG_7417', 18.65);                // FINISH: her smile (the phone swings away at 21.6)
-  br(CUT('fin') + 2.85, CUT('a2'), 'IMG_7419', 0.73);                 // cooldown together
+  br(CUT('fin'), Math.min(CUT('a1'), CUT('fin') + 2.85), 'IMG_7417', 18.6);   // FINISH: her smile (eyes open from 18.4; the phone swings away at 21.6)
+  br(CUT('fin') + 2.85, CUT('a1'), 'IMG_7419', 0.15);
+  br(CUT('a1'), CUT('a2'), 'IMG_7419', 1.0);                           // cooldown together
   br(CUT('a2'), CUT('p1'), 'IMG_7424_bg', 0.0);                        // group selfie (landscape card on its blurred fill)
   seq(CUT('p1'), CUT('p2'), [['IMG_7432', 0.0, 3.4], ['IMG_7437', 6.9]]);    // the clock tower
   const KM_ = WN('p3', 'main', 0), KF_ = WN('p3', 'main', 1), KK_ = WF('p3', 'kids');
@@ -92,9 +93,9 @@
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="topg" style="position:absolute;left:0;right:0;top:120px;height:640px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 30%,rgba(6,10,28,.42) 72%,rgba(6,10,28,0) 100%)"></div>
     <div class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
-      ${center(`<span class="ke" style="font-size:92px" id="h_a1" data-rr="inline-block">korang</span>`, 100, 'h_a1w')}
-      ${center(`<span class="kb l" style="font-size:132px" id="h_a2" data-rr="inline-block">RUNNER BARU</span>`, 190, 'h_a2w')}
-      ${center(`<span class="kb" style="font-size:132px" id="h_a3" data-rr="inline-block">KAT JB?</span>`, 318, 'h_a3w')}
+      ${center(`<span class="ke" style="font-size:92px" id="h_a1" data-rr="inline-block">korang</span>`, 140, 'h_a1w')}
+      ${center(`<span class="kb l" style="font-size:132px" id="h_a2" data-rr="inline-block">RUNNER BARU</span>`, 236, 'h_a2w')}
+      ${center(`<span class="kb" style="font-size:132px" id="h_a3" data-rr="inline-block">KAT JB?</span>`, 366, 'h_a3w')}
     </div>
     ${center(`<span class="ke" style="font-size:92px" id="h_b1" data-rr="inline-block">kali ni</span>`, 300, 'h_b1w')}
     ${center(`<span class="kb l" style="font-size:130px" id="h_b2" data-rr="inline-block">LAIN SIKIT! <span class="emo" style="-webkit-text-stroke:0">😎</span></span>`, 400, 'h_b2w')}
@@ -110,7 +111,7 @@
     const on = t < CUT('i1') + 0.05;
     $('hk').style.display = on ? '' : 'none';
     if (!on) return;
-    $('topg').style.opacity = (E.outCubic(P(t, HC, 0.3)) * (1 - P(t, CUT('i1') - 0.15, 0.15))).toFixed(3);   // not over her face
+    $('topg').style.opacity = (E.outCubic(P(t, HK1, 0.3)) * (1 - P(t, CUT('i1') - 0.15, 0.15))).toFixed(3);   // not over her face
     const A_OUT = HC - 0.2;
     ee($('h_a1'), t, H1, A_OUT, { dy: 26, din: 0.4, dout: 0.2 });
     pop($('h_a2'), t, H1 + 0.12, { from: 1.45, d: 0.42, rot: -4, tout: A_OUT, dout: 0.2 });
