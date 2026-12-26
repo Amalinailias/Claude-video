@@ -2,9 +2,10 @@
   // VIDEO 14 — Dataran Mahkota, Pasir Gudang: a night-run route review (her own script). Neon PURPLE #D17BFF + black-blue outline
   // (her purple jersey, the arch's purple lights). Every shot exactly as filmed (full frame, no zoom, no push-in, no shake).
   // Times come from the word timeline (WORDS: gen_data.py before her voiceover, her voice after).
-  // Hook: 'korang RUNNER BARU KAT JB?' (behind her, on her selfie) -> 'kali ni LAIN SIKIT!' -> 'meh I spill' / 'famous route di
-  //       PASIR GUDANG' (drumroll) -> 'route DATARAN MAHKOTA! 👑' slams on the 'Dataran Mahkota @Pasir Gudang' sign.
-  // Intro: first time, so EXCITED, thanks to @theknightrunners. Route: location card (Waze / Google Maps, pinned in the comments),
+  // Hook (v5: her re-recorded hook): 'korang RUNNER BARU KAT JB?' (behind her, on her selfie) -> 'kali ni LAIN SIKIT!' (IMG_7410 with
+  //       its own 'huiyooo!!!') -> 'sebab I TAK PERNAH lari route ni langsung!' -> 'meh I spill' / 'famous route di PASIR GUDANG'
+  //       (drumroll) -> 'route DATARAN MAHKOTA! 👑' slams on the 'Dataran Mahkota @Pasir Gudang' sign.
+  // Intro: thanks to @theknightrunners ('first time… so excited' dropped in v5). Route: location card (Waze / Google Maps, pinned in the comments),
   //       FREE parking, her Strava loop (2 km, dot runs it, PR medals light up), then a PiP mini-map follows the dot to each place she
   //       names; DAH SAMPAI + LOOP 1, '2 more?! 😭', the dot runs 2 more loops, FINISH + 6.0 KM. After: cooldown, group photo.
   // Review: 8.5/10 card, 'bukan untuk runners je' checklist (picnic / kite / football / kasut roda), food truck, BREEZY, safety card
@@ -34,11 +35,11 @@
   const HC = CUT('h2');
   const HK1 = HC;                                                      // v2 'muka cerah': IMG_7438, her pick: arm out, she spins round, then smiles at the camera, bright
   br(0, HC, 'IMG_7438', 7.1);                                          // the spin on 'Korang runners baru dekat JB?'
-  br(HC, CUT('h3'), 'IMG_7410', 2.2);                                  // v3 her pick for 'Kali ni lain sikit tau': IMG_7410 ~3 s, its own 'huiyooo!!!' heard (add_clip_audio.py)
+  br(HC, CUT('hx'), 'IMG_7410', 2.2);                                  // v3 her pick for 'Kali ni lain sikit tau': IMG_7410 ~3 s, its own 'huiyooo!!!' heard (add_clip_audio.py)
+                                                                       // (ends by src 3.8: a driver's face shows from ~4.2)
+  br(CUT('hx'), CUT('h3'), 'IMG_7407', 0.0);                           // v5 'sebab I tak pernah lari route ni langsung': the arch, then the full moon
   br(CUT('h3'), CUT('h4'), 'IMG_7408', 0.3);                           // runners gathering
-  seq(CUT('h4'), CUT('i1'), [['IMG_7410', 0.1, 2.0], ['IMG_7403', 0.4]]);   // the 'Dataran Mahkota @Pasir Gudang' sign (0-2 s; h2 has 2.2+), then the arch
-  br(CUT('i1'), CUT('i2'), 'IMG_7407', 0.0);                           // full moon over the park
-  br(CUT('i2'), CUT('i3'), 'IMG_7407', 2.2);                           // her phone zooms into the moon
+  seq(CUT('h4'), CUT('i3'), [['IMG_7410', 0.1, 2.0], ['IMG_7403', 0.4]]);   // the 'Dataran Mahkota @Pasir Gudang' sign (0-2 s; h2 has 2.2+), then the arch
   br(CUT('i3'), CUT('r1'), 'IMG_7410', 7.6);                           // The Knight Runners jerseys
   br(CUT('r1'), CUT('r2'), 'IMG_7402', 0.2);                           // walking in from the car park (clock tower)
   br(CUT('r2'), CUT('r3'), 'IMG_7402', 5.8);                           // the car park; her finger points on FREE!
@@ -90,7 +91,7 @@
   // =====================================================================
   // HOOK
   // =====================================================================
-  const H1 = 0.12, LN = WF('h2', 'lain'), SP = WF('h3', 'meh'), FAM = WF('h3', 'famous'), PG = WF('h3', 'pasir'), H4 = LS('h4');
+  const H1 = 0.12, LN = WF('h2', 'lain'), TK = WF('hx', 'tak'), SP = WF('h3', 'meh'), FAM = WF('h3', 'famous'), PG = WF('h3', 'pasir'), H4 = LS('h4');
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div id="topg" style="position:absolute;left:0;right:0;top:120px;height:640px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.42) 30%,rgba(6,10,28,.42) 72%,rgba(6,10,28,0) 100%)"></div>
     <div class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
@@ -100,6 +101,9 @@
     </div>
     ${center(`<span class="ke" style="font-size:92px" id="h_b1" data-rr="inline-block">kali ni</span>`, 300, 'h_b1w')}
     ${center(`<span class="kb l" style="font-size:130px" id="h_b2" data-rr="inline-block">LAIN SIKIT! <span class="emo" style="-webkit-text-stroke:0">😎</span></span>`, 400, 'h_b2w')}
+    ${center(`<span class="ke" style="font-size:88px" id="h_x1" data-rr="inline-block">sebab I</span>`, 300, 'h_x1w')}
+    ${center(`<span class="kb l" style="font-size:130px" id="h_x2" data-rr="inline-block">TAK PERNAH</span>`, 396, 'h_x2w')}
+    ${center(`<span class="ke" style="font-size:84px" id="h_x3" data-rr="inline-block">lari route ni langsung! <span class="emo">🙈</span></span>`, 548, 'h_x3w')}
     ${center(`<span class="ke" style="font-size:88px" id="h_c1" data-rr="inline-block">famous route di</span>`, 300, 'h_c1w')}
     ${center(`<span class="kb" style="font-size:120px" id="h_c2" data-rr="inline-block">PASIR GUDANG <span class="emo" style="-webkit-text-stroke:0">📍</span></span>`, 402, 'h_c2w')}
     <div class="stk white" id="h_sp" data-rr="inline-flex" style="left:600px;top:600px">meh I spill <span class="emo">👇</span></div>
@@ -109,31 +113,33 @@
     <div class="stk dark" id="h_pg" data-rr="inline-flex" style="left:330px;top:690px;font-size:36px"><span class="emo">📍</span>Pasir Gudang, Johor</div>
   </div>`);
   function renderHook(t) {
-    const on = t < CUT('i1') + 0.05;
+    const on = t < CUT('i3') + 0.05;
     $('hk').style.display = on ? '' : 'none';
     if (!on) return;
-    $('topg').style.opacity = (E.outCubic(P(t, HK1, 0.3)) * (1 - P(t, CUT('i1') - 0.15, 0.15))).toFixed(3);   // not over her face
+    $('topg').style.opacity = (E.outCubic(P(t, HK1, 0.3)) * (1 - P(t, CUT('i3') - 0.15, 0.15))).toFixed(3);   // not over her face
     const A_OUT = HC - 0.2;
     ee($('h_a1'), t, H1, A_OUT, { dy: 26, din: 0.4, dout: 0.2 });
     pop($('h_a2'), t, H1 + 0.12, { from: 1.45, d: 0.42, rot: -4, tout: A_OUT, dout: 0.2 });
     pop($('h_a3'), t, WF('h1', 'jb') - 0.1, { from: 1.45, d: 0.42, rot: 3, tout: A_OUT, dout: 0.2 });
-    ee($('h_b1'), t, LS('h2'), CUT('h3') - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
-    pop($('h_b2'), t, LN, { from: 1.6, d: 0.4, rot: -6, tout: CUT('h3') - 0.16, dout: 0.16 });
+    ee($('h_b1'), t, LS('h2'), CUT('hx') - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
+    pop($('h_b2'), t, LN, { from: 1.6, d: 0.4, rot: -6, tout: CUT('hx') - 0.16, dout: 0.16 });
+    ee($('h_x1'), t, LS('hx'), CUT('h3') - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
+    pop($('h_x2'), t, TK, { from: 1.6, d: 0.4, rot: -5, tout: CUT('h3') - 0.16, dout: 0.16 });
+    ee($('h_x3'), t, WF('hx', 'lari') - 0.05, CUT('h3') - 0.16, { dy: 24, din: 0.35, dout: 0.16 });
     pop($('h_sp'), t, SP, { from: 0.4, d: 0.36, rot: 10, tout: CUT('h4') - 0.16, dout: 0.16, base: 'rotate(4deg)' });
     ee($('h_c1'), t, FAM - 0.05, CUT('h4') - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
     pop($('h_c2'), t, PG, { from: 1.5, d: 0.4, rot: -4, tout: CUT('h4') - 0.16, dout: 0.16 });
-    ee($('h_d1'), t, H4, CUT('i1') - 0.18, { dy: 24, din: 0.3, dout: 0.18 });
-    pop($('h_d2'), t, WF('h4', 'dataran'), { from: 1.9, d: 0.42, rot: -5, tout: CUT('i1') - 0.18, dout: 0.18 });
-    pop($('h_d3'), t, WF('h4', 'mahkota'), { from: 1.9, d: 0.42, rot: 4, tout: CUT('i1') - 0.18, dout: 0.18 });
-    pop($('h_pg'), t, WF('h4', 'pasir'), { from: 0.4, d: 0.36, rot: -8, tout: CUT('i1') - 0.18, dout: 0.16 });
+    ee($('h_d1'), t, H4, CUT('i3') - 0.18, { dy: 24, din: 0.3, dout: 0.18 });
+    pop($('h_d2'), t, WF('h4', 'dataran'), { from: 1.9, d: 0.42, rot: -5, tout: CUT('i3') - 0.18, dout: 0.18 });
+    pop($('h_d3'), t, WF('h4', 'mahkota'), { from: 1.9, d: 0.42, rot: 4, tout: CUT('i3') - 0.18, dout: 0.18 });
+    pop($('h_pg'), t, WF('h4', 'pasir'), { from: 0.4, d: 0.36, rot: -8, tout: CUT('i3') - 0.18, dout: 0.16 });
   }
 
   // =====================================================================
   // INTRO + ROUTE stickers / place pills
   // =====================================================================
   const STK = [                                                        // [id, html, class, x, y, t_in, t_out, rot]
-    ['s_ft', 'first time run sini! <span class="emo">✨</span>', 'white', 70, 560, WF('i1', 'first'), CUT('i2') - 0.15, -4],
-    ['s_th', 'organize run malam ni <span class="emo">🌙</span>', 'white', 300, 600, WF('i3', 'organize'), CUT('r1') - 0.15, 3],
+    ['s_th', 'organized run! <span class="emo">🙌</span>', 'white', 300, 600, WF('i3', 'organize'), CUT('r1') - 0.15, 3],
     ['s_pk', '<span class="emo">🅿️</span> park your vehicles', 'white', 70, 380, LS('r2'), CUT('r3') - 0.15, -3],
     ['s_ev', 'elevation? <span class="emo">🤷‍♀️</span>', 'white', 80, 1470, WF('r4', 'elevation'), CUT('r5') - 0.15, -4],
     ['s_ez', 'easy pace je <span class="emo">🐢</span>', 'lime', 520, 1490, WF('r4', 'easy'), CUT('r5') - 0.15, 3],
@@ -162,19 +168,15 @@
     STK.forEach(s => pop($(s[0]), t, s[5], { from: 0.45, d: 0.36, rot: s[7] * 2.5, tout: s[6], dout: 0.16, base: `rotate(${s[7]}deg)` }));
   }
 
-  // 'so EXCITED!' and 'thanks to @theknightrunners'
+  // 'thanks to @theknightrunners'
   add(`<div id="it" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    ${center(`<span class="ke" style="font-size:84px" id="i_a1" data-rr="inline-block">nak review route ni,</span>`, 300, 'i_a1w')}
-    ${center(`<span class="kb l" style="font-size:124px" id="i_a2" data-rr="inline-block">so EXCITED! <span class="emo" style="-webkit-text-stroke:0">🤩</span></span>`, 400, 'i_a2w')}
     ${center(`<span class="ke" style="font-size:84px" id="i_b1" data-rr="inline-block">thanks to</span>`, 300, 'i_b1w')}
     <div class="abs" style="left:0;right:0;top:400px;display:flex;justify-content:center"><div class="stk lime mot" id="i_b2" data-rr="inline-flex" style="position:relative;font-size:56px"><span class="emo" style="font-size:58px">🛡️</span>@theknightrunners</div></div>
   </div>`);
   function renderIntro(t) {
-    const on = t >= CUT('i2') && t < CUT('r1');
+    const on = t >= CUT('i3') && t < CUT('r1');
     $('it').style.display = on ? '' : 'none';
     if (!on) return;
-    ee($('i_a1'), t, LS('i2') + 0.05, CUT('i3') - 0.15, { dy: 24, din: 0.35, dout: 0.15 });
-    pop($('i_a2'), t, WF('i2', 'excited'), { from: 1.6, d: 0.4, rot: -5, tout: CUT('i3') - 0.15, dout: 0.15 });
     ee($('i_b1'), t, LS('i3') + 0.02, CUT('r1') - 0.15, { dy: 24, din: 0.35, dout: 0.15 });
     pop($('i_b2'), t, WF('i3', 'the'), { from: 0.5, d: 0.4, rot: -6, tout: CUT('r1') - 0.15, dout: 0.15, base: 'rotate(-2deg)' });
   }
@@ -553,7 +555,7 @@
 
   // ---------------------------------------------------------------- captions (word by word; position per section)
   const cap = add(`<div id="cap"></div>`);
-  const CAPOFF = [[0, CUT('i1')]];                                     // hook: kinetic text instead
+  const CAPOFF = [[0, CUT('i3')]];                                     // hook: kinetic text instead
   const capTop = l => (['r3', 'r4', 'r15'].includes(l) ? 1690 : l === 'a2' ? 1420 : ['p1'].includes(l) ? 1560 : ['p3'].includes(l) ? 1640
     : ['p6'].includes(l) ? 1660 : ['o2', 'o3'].includes(l) ? 1560 : l === 'r1' ? 1400 : 1400);
   let curChunk = -1, spans = [];

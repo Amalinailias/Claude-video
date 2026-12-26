@@ -177,6 +177,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   the clip's own crowd shout (2.3-4.4 s) is laid into the mix by `tools/add_clip_audio.py` (highpass + light denoise, its loud part
   3 dB under her voice, 0.3 s fade-out into the next line); the record scratch on "lain" was dropped so it doesn't fight the shout.
   When she asks for a clip "with volume", keep its camera sound there (check it has no music first).
+  v5: she re-recorded **only the hook** ("Change the hookvoiceover with this", "Synch dngn video") with a new line ("Sebab I tak pernah
+  lari route ni langsung") and the thanks line, and said **"Buang ayat 'Since this is my first time… so excited'"**: `tools/vo14b.py`
+  joins the new hook recording to the main voiceover from "First, Waze…" (each cleaned and levelled on its own, cut in pauses, speed
+  pieces kept on each recording's own times), and every hook graphic, B-roll cut, SFX and the clip shout are re-synced to it. When
+  she re-records a part, swap that part only and keep the rest of her voiceover as it was.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
