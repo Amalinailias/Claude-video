@@ -10,3 +10,6 @@ edit-orang-lidi/gfx/assets/
 edit-route-crown/gfx/assets/
 # video 11: COROS route map, traced route and number-plate tracks stay out of the repo (personal location data)
 edit-taman-merdeka/gfx/assets/
+# video 14: Strava screenshot crop and the traced loop stay out of the repo (personal location data)
+edit-dataran-mahkota/gfx/assets/
+edit-dataran-mahkota/gfx/data.js

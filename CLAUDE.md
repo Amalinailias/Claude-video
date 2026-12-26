@@ -102,7 +102,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   When she names a clip for a place ("zipline 6584", "playground 6566"), fetch it from her Drive folder, proxy it, blur faces, use it.
 - Accent colour is her call and may change per video: Video 8 ended on **neon red**, Video 9 on **neon orange**, Video 10 on **neon yellow** `#FFE600`
   ("neon that matches the environment": her yellow-black club jersey and the yellow road lines; navy text on yellow pills), Video 11 on
-  **neon pink** `#FF2DAA` ("Same style. Neon pink", matching her pink outfit), all with a
+  **neon pink** `#FF2DAA` ("Same style. Neon pink", matching her pink outfit), Video 14 on **neon purple** `#D17BFF` (her purple jersey,
+  the arch's purple lights), all with a
   **black-blue outline** (after green and orange). Swap it everywhere (titles, stickers, caption highlights, map line, cards) when she asks.
 - **"Blur face"** (Video 11, B-roll of a public park): blur every other person's face, keep hers sharp, and blur readable number plates.
   `edit-taman-merdeka/tools`: `faces.py` (YuNet scan per clip) → `face_tracks.py` (tracks) → `blur_proxy.py` bakes a feathered
@@ -165,6 +166,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   lines as she actually said them to Whisper's words, and snaps word starts past pauses (Whisper starts a word right after the previous one).
   `tools/line_check.py` then transcribes every line cut on its own to check each cut lands in a pause. She may skip or change words
   ("nama dia…" dropped, "betis" → "calf"): change the stickers to match what she says, and drop titles for words she didn't say.
+  Video 14 (`edit-dataran-mahkota/`): she wrote her own script and sent the voiceover before any preview, so the whole edit is timed to it
+  (`tools/vo14.py`). She speaks fast with few pauses: snap word starts on the **raw** recording's envelope (the compressor fills the pauses),
+  only past real pauses (150 ms+), and put each line's first word after the dip between sentences; check the hook, FINISH and every cut by ear/envelope.
+  She dropped "I pinned dekat comment", so that sticker went too.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
