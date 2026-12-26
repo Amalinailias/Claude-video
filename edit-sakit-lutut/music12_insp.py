@@ -1,4 +1,4 @@
-"""Video 12 background song, "motivational inspiration" version (she asked "Motivational inspiration background music xde?").
+"""Video 12 background song (Video 15 elegant: P2 may come from times.p2), "motivational inspiration" version (she asked "Motivational inspiration background music xde?").
 Original uplifting cinematic-pop in D major (I-V-vi-IV: D A Bm G), fully synthesised in numpy so it is safe for IG/TikTok:
 bright piano 8th-note ostinato, glockenspiel melody, legato + staccato strings, big drums with roomy claps, toms and taiko.
 Not soft: the drums drive from Part 1. Arranged to the edit like music12.py:
@@ -27,7 +27,7 @@ N = int((TOTAL + 2) * SR)
 t = np.arange(N) / SR
 EXT = T['ex']; END = T['end']; CTA = T['cta']
 P1 = EXT[0]
-P2 = EXT[6] if len(EXT) > 6 else EXT[-1]           # 'Part 2, soleus raises'
+P2 = T['p2'] if 'p2' in T else (EXT[6] if len(EXT) > 6 else EXT[-1])   # 'Part 2, soleus raises' (Video 15: bigger from Orang Lidi)
 STOP = DROP - 0.85
 
 

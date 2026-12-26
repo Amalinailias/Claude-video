@@ -56,3 +56,28 @@ main pass, SDR output. A test only; the video stays in its own look unless she p
 Run: `python3 gen_data.py` → `cd gfx && cat _helpers.js _body.js _tail.js > motion.js` → `bash tools/render_all.sh` →
 `SHIFT=-1 HOOKSET=2 python3 music15.py <ovl>/meta.json music15.wav` → `python3 mix12.py <ovl>/meta.json music15.wav mix15.wav` →
 `SEG_MODEL=… FPS=30 SLIM=0 PUSHIN=0 python3 compose8.py <prox> <ovl> mix15.wav out.mp4 --preview --behind <ovl_beh>`.
+
+**v4, two versions to compare** ("Utk video tmn merdeka: tukar ke 6559. Dan utk marathon pakai video 5080. Kecikkan box map sikit.
+I nak u buat 2 version… One is casual. One is elegance. Professional like mahal." + "Use video 7312 utk intro. For both version"):
+- **Casual** (this folder): hook = IMG_7312 from 2.05 s (night park selfie, smiling at the camera; her head top at y ≈ 660-750, so
+  "did you / KNOW? 🤔" moved down to 380/484, just above her head); Taman Merdeka = IMG_6559 (her group walking away, backs only: no
+  blur); "you sebenarnya dah ENTITLED AS A MARATHONER!" = IMG_5080 from 1.75 s (a night run on the road); the whole card is scaled to
+  0.88 (smaller map box), the result lines and twist titles sit lower.
+- **Elegant** (`elegant/`): the same words and timing as a halftone poster collage in ink black / warm ivory paper / champagne gold,
+  one poster per spoken line, pushed sideways like a carousel (0.4 s, light motion blur, no whip). Instrument Serif display type
+  (word-by-word reveal from a mask line = the captions), Plus Jakarta Sans small-caps labels ("N°01 / 04", "JOHOR BAHRU"), hairline
+  rules, paper grain. Her clips are mono halftone photo prints with a paper border and a soft shadow (hook: her IMG_7312 cut-out with a
+  paper rim in front of a gold sun and a giant gold "know?"); her route pictures are toned map prints where a gold dot does the real
+  number of loops on her traced line and the trail draws in gold; a gold counter lands on the number word; a rotating "HALF MARATHON ·
+  21.1 KM" seal on each result, "FULL MARATHON · 42.2 KM" + gold flash + gold-leaf flecks on MARATHONER; the CTA shows her 4 route
+  prints with their loop counts; "Comment kat bawah!" ends on an "Amalina Ilias" signature. Refined SFX only (paper swipes, ticks /
+  clings per loop, ding, chime + sparkle on Half Marathon, shock + boom + harp on MARATHONER; no gags). Song: `edit-sakit-lutut/
+  music12_insp.py` (piano / strings / glockenspiel / big drums, 120 BPM; bigger from Orang Lidi via `times.p2`, breakdown on "But…",
+  the final chorus from MARATHONER). Clips: 6559 (TM), 7403 0.4 → 7410 5.2 (DM), 6021 1.0 (+ its held last frame), 5087 0.0 / 7.8 /
+  11.0 (RK), 5080 1.95 (twist). SDR output.
+  Run: `cd elegant && cp ../{render.js,package.json,sfx.py,mix12.py} . && cp -r ../gfx/{fonts,assets,_helpers.js,data_words.js} gfx/`,
+  `echo "window.DATA = { icons: {} };" > gfx/data.js`, `cd gfx && cat _helpers.js _body.js _tail.js > motion.js`, then
+  `node render.js <ovl> all 30 4` + `node render.js <beh> all 30 4 1 behind`, `BPM=120 python3 ../../edit-sakit-lutut/music12_insp.py
+  <ovl>/meta.json music.wav`, `python3 mix12.py <ovl>/meta.json music.wav mix.wav`,
+  `SEG_MODEL=<selfie_multiclass.tflite> python3 poster15e.py <prox> <ovl> <beh> mix.wav out.mp4 --w 720` (`RANGE=a,b` renders a part).
+  `render.js` takes `FROM=<s>` (with `LIMIT`) to render a range of frames.

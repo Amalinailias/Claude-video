@@ -35,7 +35,7 @@ const fs = require('fs');
     const fps = parseFloat(arg || '30');
     const n = Math.min(Math.ceil(meta.total * fps), process.env.LIMIT ? Math.ceil(parseFloat(process.env.LIMIT) * fps) : 1e9);
     jobs = [];
-    for (let i = 0; i < n; i++) jobs.push({ t: i / fps, f: path.join(outdir, `f_${String(i).padStart(5, '0')}.png`) });
+    for (let i = process.env.FROM ? Math.floor(parseFloat(process.env.FROM) * fps) : 0; i < n; i++) jobs.push({ t: i / fps, f: path.join(outdir, `f_${String(i).padStart(5, '0')}.png`) });
   }
   const W = Math.max(1, parseInt(workersArg || '4'));
   const pages = [first];

@@ -1,7 +1,7 @@
   // =====================================================================
   // VIDEO 15 — 'Did you know…': how many loops of her routes make a HALF MARATHON (her script). Pre-voiceover preview: word times
   // from gen_data.py (data_words.js); re-timed to her voice when she records it.
-  // Hook: her bright selfie (IMG_7438 2.0 s, Dataran Mahkota) with 'did you KNOW? 🤔' behind her.
+  // Hook: her bright selfie (v4: IMG_7312 2.05 s; v1-v3: IMG_7438) with 'did you KNOW? 🤔' just above / behind her head.
   // Then ONE persistent card whose content slides between the 4 routes: route dots 1-2-3-4, her route picture (v3; v1/v2: a stadium
   // track) where the runner does the real number of loops on her line (10.5 ends halfway round), a lap counter and a progress bar to the 🏅 medal, then 'HALF MARATHON! 🏅'.
   // Taman Merdeka 21x (pink), Dataran Mahkota 10.5x (purple, her real footage behind), Orang Lidi 4x (orange), Route Kucing 2x (lime).
@@ -59,15 +59,19 @@
 
   // ---------------------------------------------------------------- B-roll plan (clip, in-point = raw time)
   const HC = CUT('t1');
-  br(0, HC, 'IMG_7438', 2.0);                                          // her smile at the camera, eyes open (2.0-3.2; she squints at 3.4)
+  // v4: 'Use video 7312 utk intro' (night selfie under the lamp, phone's framing): 2.05 s = sharp, smiling at the camera
+  br(0, HC, 'IMG_7312', 2.05);
   // v2: her clip for each route ('Insert this video: 5087 route kucing, 6021 route org lidi, 6563 route taman merdeka')
-  br(R[0].t0, R[0].t1, 'IMG_6563', 0.0);                               // Taman Merdeka by day (the parked car's plate is blurred)
+  // v4: 'Utk video tmn merdeka: tukar ke 6559' (5.7 s long: its last frame is held to the cut, no slow motion; plates edge-on/far, backs only)
+  const TME = Math.min(R[0].t1, R[0].t0 + 5.68);
+  br(R[0].t0, TME, 'IMG_6559', 0.0); br(TME, R[0].t1, 'IMG_6559', 5.68, 0);
   seq(R[1].t0, R[1].t1, [['IMG_7403', 0.4, 2.7], ['IMG_7410', 5.2]]);  // Dataran Mahkota: the arch, then the run with the group
   const OLE = Math.min(R[2].t1, R[2].t0 + 6.05);                       // Orang Lidi at night: from 1.0 s (the camera swings before),
   br(R[2].t0, OLE, 'IMG_6021', 1.0); br(OLE, R[2].t1, 'IMG_6021', 7.05, 0);   // then its last frame held (no slow motion)
   seq(R[3].t0, R[3].t1, [['IMG_5087', 0.0, 3.6], ['IMG_5087', 7.6]]);  // Route Kucing JB skyline (4-7 s points at her shoes: skipped)
-  br(TW1, CUT('b2'), 'IMG_5087', 11.0);                                // 'kalau run loop Route Kucing 4 kali' (the punchline is graphics)
-  const FOOT = [[HC, TW0], [TW1, CUT('b2')]];                          // footage windows; the graphic background is on elsewhere
+  br(TW1, CUT('b2'), 'IMG_5087', 11.0);                                // 'kalau run loop Route Kucing 4 kali'
+  br(CUT('b2'), TW2, 'IMG_5080', 1.75);                                // v4 'utk marathon pakai video 5080': the night run (after her watch)
+  const FOOT = [[HC, TW0], [TW1, TW2]];                          // footage windows; the graphic background is on elsewhere
 
   // =====================================================================
   // BACKGROUND (graphics sections) + scrim over her footage
@@ -103,10 +107,10 @@
   // HOOK — 'did you KNOW? 🤔' behind her
   // =====================================================================
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    <div id="topg" style="position:absolute;left:0;right:0;top:110px;height:560px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.4) 30%,rgba(6,10,28,.4) 72%,rgba(6,10,28,0) 100%)"></div>
+    <div id="topg" style="position:absolute;left:0;right:0;top:300px;height:500px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.4) 30%,rgba(6,10,28,.4) 72%,rgba(6,10,28,0) 100%)"></div>
     <div class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
-      ${center(`<span class="ke" style="font-size:100px" id="h_a1" data-rr="inline-block">did you</span>`, 196, 'h_a1w')}
-      ${center(`<span class="kb l" style="font-size:156px" id="h_a2" data-rr="inline-block">KNOW? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 300, 'h_a2w')}
+      ${center(`<span class="ke" style="font-size:100px" id="h_a1" data-rr="inline-block">did you</span>`, 380, 'h_a1w')}
+      ${center(`<span class="kb l" style="font-size:156px" id="h_a2" data-rr="inline-block">KNOW? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 484, 'h_a2w')}
     </div>
   </div>`);
   function renderHook(t) {
@@ -126,8 +130,8 @@
     ${center(`<span class="ke" style="font-size:80px" id="r_k${r.id}" data-rr="inline-block">kalau you run loop</span>`, 236, `r_k${r.id}w`)}
     ${center(`<span class="kb" style="font-size:${nameFs(r.name)}px;color:${r.col};-webkit-text-stroke:5px ${NAVY}" id="r_n${r.id}" data-rr="inline-block">${r.name}</span>`, 334, `r_n${r.id}w`)}
     ${center(`<span class="plc" id="r_s${r.id}" data-rr="inline-flex"><span class="emo">📍</span>${r.sub}</span>`, 478, `r_s${r.id}w`)}
-    ${center(`<span class="ke" style="font-size:70px" id="r_r${r.id}" data-rr="inline-block">${r.res}</span>`, 1360, `r_r${r.id}w`)}
-    ${center(`<span class="res15" id="r_h${r.id}" data-rr="inline-flex" style="background:${r.col}">HALF MARATHON! <span class="emo">🏅</span></span>`, 1442, `r_h${r.id}w`)}`).join('')}
+    ${center(`<span class="ke" style="font-size:70px" id="r_r${r.id}" data-rr="inline-block">${r.res}</span>`, 1290, `r_r${r.id}w`)}
+    ${center(`<span class="res15" id="r_h${r.id}" data-rr="inline-flex" style="background:${r.col}">HALF MARATHON! <span class="emo">🏅</span></span>`, 1372, `r_h${r.id}w`)}`).join('')}
   </div>`);
   function renderRt(t) {
     const on = t >= R[0].t0 - 0.01 && t < TW0;
@@ -180,7 +184,8 @@
     if (!twist) { a = E.outCubic(P(t, r.t0, 0.35)); b = E.inCubic(P(t, r.t1 - 0.24, 0.24)); if (ri === 0) a = 1; if (ri === 3) b = 0; }
     const dim = twist ? 1 - 0.45 * bell(P(t, TW0, TW1 - TW0 + 0.2)) : 1;
     cd.style.opacity = (vis * dim).toFixed(3);
-    cd.style.transform = `translateY(${((1 - E.outCubic(P(t, R[0].t0, 0.4))) * 80).toFixed(1)}px)`;
+    cd.style.transformOrigin = '50% 0';                                 // v4 'kecikkan box map sikit': the card at 0.88
+    cd.style.transform = `translateY(${((1 - E.outCubic(P(t, R[0].t0, 0.4))) * 80).toFixed(1)}px) scale(0.88)`;
     const gold = twist && t >= MAR - 0.1;
     const col = gold ? GOLD : r.col;
     cd.style.setProperty('--rc', col);
@@ -265,9 +270,9 @@
     ${center(`<span class="ke" style="font-size:80px" id="w_k" data-rr="inline-block">kalau run loop</span>`, 236, 'w_kw')}
     ${center(`<span class="kb" style="font-size:${nameFs('ROUTE KUCING')}px;color:#C8FF3D;-webkit-text-stroke:5px ${NAVY}" id="w_n" data-rr="inline-block">ROUTE KUCING</span>`, 334, 'w_nw')}
     <div class="stk white" id="w_4" data-rr="inline-flex" style="left:640px;top:478px;font-size:44px">4 kali?! <span class="emo">😳</span></div>
-    ${center(`<span class="ke" style="font-size:72px" id="w_r1" data-rr="inline-block">you sebenarnya dah</span>`, 1372, 'w_r1w')}
-    ${center(`<span class="kb" style="font-size:92px" id="w_r2" data-rr="inline-block">ENTITLED AS A</span>`, 1462, 'w_r2w')}
-    ${center(`<span class="kb gold" style="font-size:100px;-webkit-text-stroke:4px ${NAVY}" id="w_r3" data-rr="inline-block">MARATHONER! <span class="emo" style="-webkit-text-stroke:0">🏆</span></span>`, 1568, 'w_r3w')}
+    ${center(`<span class="ke" style="font-size:72px" id="w_r1" data-rr="inline-block">you sebenarnya dah</span>`, 1300, 'w_r1w')}
+    ${center(`<span class="kb" style="font-size:92px" id="w_r2" data-rr="inline-block">ENTITLED AS A</span>`, 1390, 'w_r2w')}
+    ${center(`<span class="kb gold" style="font-size:100px;-webkit-text-stroke:4px ${NAVY}" id="w_r3" data-rr="inline-block">MARATHONER! <span class="emo" style="-webkit-text-stroke:0">🏆</span></span>`, 1496, 'w_r3w')}
     <div class="flash" id="w_fl"></div>
   </div>`);
   function renderTw(t) {

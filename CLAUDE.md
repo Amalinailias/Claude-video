@@ -195,6 +195,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   v3 **"Letak sekali gambar route utk gpx"** (with her route pictures): show her own route picture (GPX/Strava/map screenshot) for every
   route, here a map tile in the card where the runner does the loops on her traced line (`edit-half-marathon/tools/trace15.py`),
   in place of the generic stadium track. A loop count reads better on the real route than on an icon.
+  v4: she asked for **2 versions to compare, "one casual, one elegance… professional like mahal"** (after a halftone poster reel she liked):
+  the usual look, and `edit-half-marathon/elegant/` (ink black / ivory paper / champagne gold, Instrument Serif, one poster per line
+  pushed sideways, her clips as mono halftone prints, her route prints with a gold trail, refined SFX only, `music12_insp.py`).
+  When she asks for one edit "for both versions" ("Use video 7312 utk intro. For both version"), apply it to each.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Motion Layer — Video 15 elegant (halftone poster collage)</title>
+<style>
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'ISerif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:'ISerif';src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-style:normal}
+/* elegant palette: ink black, warm ivory paper, champagne gold */
+:root{--ink:#11100E;--ink2:#1C1A17;--ivory:#EEE6D6;--ivory2:#E4DAC6;--gold:#C9A664;--goldL:#EBD6A2;--goldD:#8E6B34;--mute:#8C8475}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'PJS';-webkit-font-smoothing:antialiased}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.pst{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.bgp{position:absolute;inset:0}
+.dark .bgp{background:radial-gradient(120% 75% at 50% 42%,#1E1C18 0%,#121110 55%,#0B0A09 100%)}
+.light .bgp{background:radial-gradient(130% 80% at 50% 40%,#F2EBDD 0%,#ECE3D1 60%,#E1D6C0 100%)}
+.grain{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.42;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .31 0 0 0 .2 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.dark .grain{mix-blend-mode:screen;opacity:.22}
+/* type */
+.lab{position:absolute;font:600 19px/1 'PJS';letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.dark .lab{color:rgba(238,230,214,.72)}.light .lab{color:rgba(17,16,14,.66)}
+.rule{position:absolute;height:1.5px;transform-origin:0 50%}
+.dark .rule{background:rgba(201,166,100,.55)}.light .rule{background:rgba(17,16,14,.35)}
+.it{font:italic 400 76px/1.02 'ISerif';letter-spacing:-.005em;white-space:nowrap}
+.sf{font:400 132px/0.96 'ISerif';letter-spacing:-.02em;white-space:nowrap}
+.big{font:400 230px/0.86 'ISerif';letter-spacing:-.03em;white-space:nowrap}
+.caps{font:600 34px/1 'PJS';letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.dark .it,.dark .sf,.dark .big,.dark .caps{color:var(--ivory)}
+.light .it,.light .sf,.light .big,.light .caps{color:var(--ink)}
+.gold{background:linear-gradient(100deg,#8A672F 0%,#E8D197 22%,#B98F48 42%,#F4E3B4 62%,#A57E3C 82%,#E2C98D 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent !important}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.wm>.w{display:inline-block}
+.sp{display:inline-block;width:.26em}
+.it .caps{font-size:50px;letter-spacing:.18em;vertical-align:.08em}
+/* map print (her route picture, toned to the poster) */
+.mapc{position:absolute;width:404px;height:484px;padding:12px;background:#F4EEE2;box-shadow:0 22px 46px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.2)}
+.mapc img{position:absolute;left:12px;top:12px;width:380px;height:460px;filter:grayscale(1) sepia(.22) contrast(1.06) brightness(1.03)}
+.mapc svg{position:absolute;left:12px;top:12px;overflow:visible}
+.mapc .ml{position:absolute;right:12px;bottom:-34px;font:600 15px/1 'PJS';letter-spacing:.3em;color:rgba(17,16,14,.6);white-space:nowrap}
+.dark .mapc .ml{color:rgba(238,230,214,.6)}
+.cnt{position:absolute;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+.cnt b{font:400 300px/0.8 'ISerif';letter-spacing:-.04em;font-weight:400}
+.cnt i{font:italic 400 84px/1 'ISerif'}
+.dark .cnt i{color:var(--ivory)}.light .cnt i{color:var(--ink)}
+.seal{position:absolute;width:340px;height:340px}
+.seal svg{position:absolute;left:0;top:0;overflow:visible}
+.seal .c{position:absolute;left:0;top:0;width:340px;height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seal .c b{font:400 120px/0.9 'ISerif';letter-spacing:-.03em}
+.seal .c span{font:600 17px/1 'PJS';letter-spacing:.3em;margin-top:8px}
+.dark .seal .c span{color:rgba(238,230,214,.75)}.light .seal .c span{color:rgba(17,16,14,.65)}
+.mini{position:absolute;width:310px}
+.mini .p{position:relative;width:310px;height:372px;padding:9px;background:#F4EEE2;box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.mini .p img{width:292px;height:354px;display:block;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.06)}
+.mini .p svg{position:absolute;left:9px;top:9px;overflow:visible}
+.mini .t{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.mini .t span{font:600 15px/1.2 'PJS';letter-spacing:.24em;color:rgba(17,16,14,.7);text-transform:uppercase}
+.mini .t b{font:400 54px/1 'ISerif'}
+.flk{position:absolute;left:0;top:0;width:10px;height:3px;border-radius:1px}
+.flash{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 55%,rgba(255,240,205,.95),rgba(255,240,205,0) 70%)}
+.behindonly{visibility:hidden}
+body.behind *{visibility:hidden !important}
+body.behind .behindonly, body.behind .behindonly *{visibility:visible !important}
+body.mask *{visibility:hidden !important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="data_words.js"></script>
+<script src="data.js"></script>
+<script src="assets/routes15.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
