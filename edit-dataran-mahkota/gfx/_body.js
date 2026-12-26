@@ -37,10 +37,11 @@
   br(0, HC, 'IMG_7438', 7.1);                                          // the spin on 'Korang runners baru dekat JB?'
   br(HC, CUT('hx'), 'IMG_7410', 2.2);                                  // v3 her pick for 'Kali ni lain sikit tau': IMG_7410 ~3 s, its own 'huiyooo!!!' heard (add_clip_audio.py)
                                                                        // (ends by src 3.8: a driver's face shows from ~4.2)
-  br(CUT('hx'), CUT('h3'), 'IMG_7407', 0.0);                           // v5 'sebab I tak pernah lari route ni langsung': the arch, then the full moon
+  br(CUT('hx'), CUT('h3'), 'IMG_7410', 5.2);                           // v6 her pick for 'sebab I tak pernah lari route ni langsung': IMG_7410
+                                                                       // 'yg tgh lari' (running with the group; not the moon)
   br(CUT('h3'), CUT('h4'), 'IMG_7408', 0.3);                           // runners gathering
   seq(CUT('h4'), CUT('i3'), [['IMG_7410', 0.1, 2.0], ['IMG_7403', 0.4]]);   // the 'Dataran Mahkota @Pasir Gudang' sign (0-2 s; h2 has 2.2+), then the arch
-  br(CUT('i3'), CUT('r1'), 'IMG_7410', 7.6);                           // The Knight Runners jerseys
+  br(CUT('i3'), CUT('r1'), 'IMG_7410', 9.5);                           // The Knight Runners jacket: the same run, picked up where hx left it
   br(CUT('r1'), CUT('r2'), 'IMG_7402', 0.2);                           // walking in from the car park (clock tower)
   br(CUT('r2'), CUT('r3'), 'IMG_7402', 5.8);                           // the car park; her finger points on FREE!
   br(CUT('r3'), CUT('r5'), 'IMG_7419', 0.5);                           // frosted under the map card

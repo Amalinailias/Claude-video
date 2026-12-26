@@ -181,7 +181,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   lari route ni langsung") and the thanks line, and said **"Buang ayat 'Since this is my first time… so excited'"**: `tools/vo14b.py`
   joins the new hook recording to the main voiceover from "First, Waze…" (each cleaned and levelled on its own, cut in pauses, speed
   pieces kept on each recording's own times), and every hook graphic, B-roll cut, SFX and the clip shout are re-synced to it. When
-  she re-records a part, swap that part only and keep the rest of her voiceover as it was.
+  she re-records a part, swap that part only and keep the rest of her voiceover as it was. On the new line she asked **"Amek clip 7410 yg tgh lari"**
+  and "Tnjuk buln buat apa ek" (why the moon?): filler scenery that only fills a gap (the moon) reads as random to her; use footage
+  of the run itself (IMG_7410 5.2 s, the thanks line picks the same run up at 9.5 s).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
