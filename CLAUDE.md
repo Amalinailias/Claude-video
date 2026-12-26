@@ -192,6 +192,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Then she sent a clip per route ("Insert this video: 5087 route kucing, 6021 route org lidi, 6563 route taman merdeka"): her footage now
   runs behind the card in every route part (under a scrim), and graphics stay only for the twist punchline and the CTA. When a part
   is graphics only for lack of footage, she may supply clips later: say which parts have no clip so she can.
+  v3 **"Letak sekali gambar route utk gpx"** (with her route pictures): show her own route picture (GPX/Strava/map screenshot) for every
+  route, here a map tile in the card where the runner does the loops on her traced line (`edit-half-marathon/tools/trace15.py`),
+  in place of the generic stadium track. A loop count reads better on the real route than on an icon.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

@@ -2,8 +2,8 @@
   // VIDEO 15 — 'Did you know…': how many loops of her routes make a HALF MARATHON (her script). Pre-voiceover preview: word times
   // from gen_data.py (data_words.js); re-timed to her voice when she records it.
   // Hook: her bright selfie (IMG_7438 2.0 s, Dataran Mahkota) with 'did you KNOW? 🤔' behind her.
-  // Then ONE persistent card whose content slides between the 4 routes: route dots 1-2-3-4, a stadium lap track where the runner does
-  // the real number of loops (10.5 ends halfway round), a lap counter and a progress bar to the 🏅 medal, then 'HALF MARATHON! 🏅'.
+  // Then ONE persistent card whose content slides between the 4 routes: route dots 1-2-3-4, her route picture (v3; v1/v2: a stadium
+  // track) where the runner does the real number of loops on her line (10.5 ends halfway round), a lap counter and a progress bar to the 🏅 medal, then 'HALF MARATHON! 🏅'.
   // Taman Merdeka 21x (pink), Dataran Mahkota 10.5x (purple, her real footage behind), Orang Lidi 4x (orange), Route Kucing 2x (lime).
   // Twist: 'But…' (record scratch, the song breaks down), Route Kucing 4x: the bar doubles (🏅 halfway, 🏆 at the end), drumroll,
   // 'ENTITLED AS A MARATHONER! 🏆' (shock stab + boom + airhorn + confetti). CTA: 'LSD TRAINING?' + the 4 routes + comment + name tag.
@@ -126,8 +126,8 @@
     ${center(`<span class="ke" style="font-size:80px" id="r_k${r.id}" data-rr="inline-block">kalau you run loop</span>`, 236, `r_k${r.id}w`)}
     ${center(`<span class="kb" style="font-size:${nameFs(r.name)}px;color:${r.col};-webkit-text-stroke:5px ${NAVY}" id="r_n${r.id}" data-rr="inline-block">${r.name}</span>`, 334, `r_n${r.id}w`)}
     ${center(`<span class="plc" id="r_s${r.id}" data-rr="inline-flex"><span class="emo">📍</span>${r.sub}</span>`, 478, `r_s${r.id}w`)}
-    ${center(`<span class="ke" style="font-size:70px" id="r_r${r.id}" data-rr="inline-block">${r.res}</span>`, 1306, `r_r${r.id}w`)}
-    ${center(`<span class="res15" id="r_h${r.id}" data-rr="inline-flex" style="background:${r.col}">HALF MARATHON! <span class="emo">🏅</span></span>`, 1396, `r_h${r.id}w`)}`).join('')}
+    ${center(`<span class="ke" style="font-size:70px" id="r_r${r.id}" data-rr="inline-block">${r.res}</span>`, 1360, `r_r${r.id}w`)}
+    ${center(`<span class="res15" id="r_h${r.id}" data-rr="inline-flex" style="background:${r.col}">HALF MARATHON! <span class="emo">🏅</span></span>`, 1442, `r_h${r.id}w`)}`).join('')}
   </div>`);
   function renderRt(t) {
     const on = t >= R[0].t0 - 0.01 && t < TW0;
@@ -146,27 +146,27 @@
   // =====================================================================
   // THE CARD — route dots, stadium lap track + counter, progress bar to the medal
   // =====================================================================
-  // stadium track (viewBox 820x330), anticlockwise from the middle of the bottom straight (as on a running track)
-  const TW = 820, TH = 330, LW = 38, RX = TH / 2 - LW / 2 - 6, X0 = RX + LW / 2 + 6, X1 = TW - X0, YT = LW / 2 + 6, YB = TH - LW / 2 - 6;
-  const STAD = `M ${TW / 2} ${YB} L ${X1} ${YB} A ${RX} ${RX} 0 0 0 ${X1} ${YT} L ${X0} ${YT} A ${RX} ${RX} 0 0 0 ${X0} ${YB} Z`;
+  // v3: her real route pictures ('Letak sekali gambar route utk gpx') replace the stadium track: one map tile per route (her
+  // screenshot cropped round the route, tools/trace15.py), the runner does the loops on her traced line, the trail draws in the route colour
+  const RT = window.ROUTES15, MK = ['tm', 'dm', 'ol', 'rk'], MW = RT.tw, MH = RT.th, MX = 66, MY = 124;
+  const mPath = k => RT.routes[k].pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ') + (k === 'ol' ? '' : ' Z');
   add(`<div id="cd" class="card15" data-rr="block">
     <div class="glow" id="cd_g"></div>
     <div class="rdots" id="cd_dots">${R.map((r, i) => `${i ? '<div class="rlink"></div>' : ''}<div class="rdot" id="cd_d${i}"><span class="emo">${r.emo}</span><div class="ok" id="cd_o${i}">✓</div></div>`).join('')}</div>
-    <svg id="trk" viewBox="0 0 ${TW} ${TH}" width="${TW}" height="${TH}">
-      <path d="${STAD}" fill="rgba(255,255,255,.035)" stroke="rgba(255,255,255,.14)" stroke-width="${LW}" stroke-linejoin="round"/>
-      <path d="${STAD}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="14 16"/>
-      <path id="trk_p" d="${STAD}" fill="none" stroke="#D17BFF" stroke-width="${LW - 12}" stroke-linecap="round"/>
-      <line x1="${TW / 2}" y1="${YB - LW / 2}" x2="${TW / 2}" y2="${YB + LW / 2}" stroke="#fff" stroke-width="5"/>
-    </svg>
+    <div id="mapt">${MK.map((k, i) => `<div class="mt" id="mt${i}"><img src="${RT.routes[k].img}">
+      <svg viewBox="0 0 ${MW} ${MH}" width="${MW}" height="${MH}">
+        <path id="mt_o${i}" d="${mPath(k)}" fill="none" stroke="${NAVY}" stroke-opacity=".75" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="mt_p${i}" d="${mPath(k)}" fill="none" stroke="${R[i].col}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg><div class="gps">📍 MY ROUTE</div></div>`).join('')}</div>
     <div id="trk_c"><div class="lk">LOOP</div><div class="cn"><b id="cd_n" data-rr="inline-block">0</b><i id="cd_k">kali</i></div></div>
     <div id="run" class="emo" data-rr="block">🏃‍♀️</div>
     <div id="pbar"><div class="f" id="pb_f"></div><div id="pb_tk"></div></div>
     <div class="mdl" id="pb_m1" data-rr="flex">🏅<span>HALF MARATHON</span></div>
     <div class="mdl" id="pb_m2" data-rr="flex">🏆<span>MARATHON</span></div>
   </div>`);
-  const trkP = $('trk_p'), TLEN = trkP.getTotalLength();
-  trkP.style.strokeDasharray = `${TLEN} ${TLEN}`;
-  const PB_X = 70, PB_W = 700, PB_Y = 532 + 12;
+  const MP = MK.map((k, i) => $('mt_p' + i)), MO = MK.map((k, i) => $('mt_o' + i)), ML = MP.map(p => p.getTotalLength());
+  MP.forEach((p, i) => { p.style.strokeDasharray = MO[i].style.strokeDasharray = `${ML[i]} ${ML[i]}`; });
+  const PB_X = 70, PB_W = 700, PB_Y = 616 + 12;
   let tkFor = null;
   function renderCard(t) {
     const r = routeAt(t);
@@ -196,9 +196,11 @@
     });
     // the content group (track, counter, bar) slides
     const sx = (1 - a) * 160 - b * 160, so = a * (1 - b);
-    ['trk', 'trk_c', 'run', 'pbar', 'pb_m1', 'pb_m2'].forEach(id => { $(id).style.opacity = so.toFixed(3); });
+    ['mapt', 'trk_c', 'run', 'pbar', 'pb_m1', 'pb_m2'].forEach(id => { $(id).style.opacity = so.toFixed(3); });
     const tf = `translateX(${sx.toFixed(1)}px)`;
-    $('trk').style.transform = tf; $('trk_c').style.transform = tf; $('pbar').style.transform = tf;
+    $('mapt').style.transform = tf; $('trk_c').style.transform = tf; $('pbar').style.transform = tf;
+    MK.forEach((k, i) => { $('mt' + i).style.display = i === ri ? 'block' : 'none'; });
+    const trkP = MP[ri], trkO = MO[ri], TLEN = ML[ri];
     // laps
     let c, N, nmax;
     if (twist) { c = 2 + 2 * easeCount(P(t, TC0, TC1 - TC0)); N = 4; nmax = 4; }
@@ -207,13 +209,13 @@
     const along = full && N % 1 !== 0 ? 0.5 : (full ? 0 : lapF);
     const sLen = along * TLEN;
     trkP.setAttribute('stroke', col);
-    const trail = full ? (N % 1 ? 0.5 : 1) * TLEN : sLen;               // a full ring once the loops are done (half on 10.5)
-    trkP.style.strokeDashoffset = (TLEN - trail).toFixed(2);
-    trkP.style.opacity = c > 0.001 ? '0.9' : '0';
+    const trail = full ? (N % 1 ? 0.5 : 1) * TLEN : sLen;               // her whole line lit once the loops are done (half on 10.5)
+    trkP.style.strokeDashoffset = trkO.style.strokeDashoffset = (TLEN - trail).toFixed(2);
+    trkP.style.opacity = trkO.style.opacity = c > 0.001 ? '1' : '0';
     const p0 = trkP.getPointAtLength(sLen % TLEN), p1 = trkP.getPointAtLength((sLen + 2) % TLEN);
     const right = p1.x - p0.x > 0.05;
-    const bob = Math.abs(Math.sin(t * 14)) * 6;
-    $('run').style.transform = `translate(${(70 + p0.x + sx).toFixed(1)}px, ${(146 + p0.y - bob).toFixed(1)}px) scaleX(${right ? -1 : 1})`;
+    const bob = Math.abs(Math.sin(t * 14)) * 4;
+    $('run').style.transform = `translate(${(MX + p0.x + sx).toFixed(1)}px, ${(MY + p0.y - bob).toFixed(1)}px) scaleX(${right ? -1 : 1})`;
     // counter: whole loops done (10.5 shows its half at the end)
     const shown = full ? N : Math.floor(c);
     const nEl = $('cd_n');
@@ -263,9 +265,9 @@
     ${center(`<span class="ke" style="font-size:80px" id="w_k" data-rr="inline-block">kalau run loop</span>`, 236, 'w_kw')}
     ${center(`<span class="kb" style="font-size:${nameFs('ROUTE KUCING')}px;color:#C8FF3D;-webkit-text-stroke:5px ${NAVY}" id="w_n" data-rr="inline-block">ROUTE KUCING</span>`, 334, 'w_nw')}
     <div class="stk white" id="w_4" data-rr="inline-flex" style="left:640px;top:478px;font-size:44px">4 kali?! <span class="emo">😳</span></div>
-    ${center(`<span class="ke" style="font-size:72px" id="w_r1" data-rr="inline-block">you sebenarnya dah</span>`, 1290, 'w_r1w')}
-    ${center(`<span class="kb" style="font-size:92px" id="w_r2" data-rr="inline-block">ENTITLED AS A</span>`, 1380, 'w_r2w')}
-    ${center(`<span class="kb gold" style="font-size:100px;-webkit-text-stroke:4px ${NAVY}" id="w_r3" data-rr="inline-block">MARATHONER! <span class="emo" style="-webkit-text-stroke:0">🏆</span></span>`, 1486, 'w_r3w')}
+    ${center(`<span class="ke" style="font-size:72px" id="w_r1" data-rr="inline-block">you sebenarnya dah</span>`, 1372, 'w_r1w')}
+    ${center(`<span class="kb" style="font-size:92px" id="w_r2" data-rr="inline-block">ENTITLED AS A</span>`, 1462, 'w_r2w')}
+    ${center(`<span class="kb gold" style="font-size:100px;-webkit-text-stroke:4px ${NAVY}" id="w_r3" data-rr="inline-block">MARATHONER! <span class="emo" style="-webkit-text-stroke:0">🏆</span></span>`, 1568, 'w_r3w')}
     <div class="flash" id="w_fl"></div>
   </div>`);
   function renderTw(t) {

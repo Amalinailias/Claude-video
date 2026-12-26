@@ -34,7 +34,24 @@ Two people in IMG_6563 (3-6 s) are seen only from behind, so no blur.
 Loop lengths implied by her numbers (from her earlier videos): Taman Merdeka ~1 km, Dataran Mahkota ~2 km, Orang Lidi ~5 km,
 Route Kucing ~11 km. No km totals are shown (4 × 5 = 20 km would look off next to "Half Marathon").
 v1 had Taman Merdeka, Orang Lidi and Route Kucing as graphics only (no clips in her Drive folder then); v2 uses the clips she sent.
-No maps: the lap track is a generic stadium icon, not a route.
+v1/v2 had no maps (the lap track was a generic stadium icon).
+
+**v3** ("Letak sekali gambar route utk gpx", with her 3 route pictures): the stadium track is replaced by **her route picture** in the
+card, one portrait tile per route (380x460): Taman Merdeka = her green lake loop, Dataran Mahkota = the Strava crop from Video 14,
+Orang Lidi = the red EduCity line (the stick figure), Route Kucing = the pace-coloured satellite loop. `tools/trace15.py` traces each
+line (least-cost path along the line mask through ordered waypoints, scipy Dijkstra), crops the tile round the route (padded with
+the card navy where the screenshot is too narrow, never with made-up map) and maps the path into tile px; the runner does the real
+number of loops on her line and the trail draws in the route colour. Loop order: Taman Merdeka clockwise from her black start dot,
+Route Kucing from the green start marker along the coast first (as in Video 7), Orang Lidi as a closed tour in her Video 9 order
+(kaki kanan, badan, tangan kanan, kepala, tangan kiri, badan, kaki kiri), Dataran Mahkota the Video 14 loop. The tiles and traces are
+in `gfx/assets/` (git-ignored: personal location data). The card grew to 730 px, so the result lines and the twist titles moved down.
+Run `python3 tools/trace15.py <pictures dir: ol.jpg tm.jpg rk.jpg> <strava_pg.jpg> <video 14 data.js> gfx/assets 380 460`, then
+write `gfx/assets/routes15.js` (`window.ROUTES15 = <routes15.json>`).
+
+**Style sample** (`poster_sample/`, after a reel she sent, "Nak claude cmni"): the same opening as halftone cut-out posters (cream
+paper / red / black, her selfie as a mono halftone cut-out over a red sun, the Taman Merdeka clip as a tilted halftone photo card,
+a giant lap counter, word-by-word type, whip-pan motion blur between posters). `poster15.py` composites behind pass → halftone layer →
+main pass, SDR output. A test only; the video stays in its own look unless she picks this one.
 
 Run: `python3 gen_data.py` → `cd gfx && cat _helpers.js _body.js _tail.js > motion.js` → `bash tools/render_all.sh` →
 `SHIFT=-1 HOOKSET=2 python3 music15.py <ovl>/meta.json music15.wav` → `python3 mix12.py <ovl>/meta.json music15.wav mix15.wav` →
