@@ -32,10 +32,11 @@
 
   // ---------------------------------------------------------------- B-roll plan (clip, in-point = raw time)
   const HC = CUT('h2');
-  const HK1 = Math.min(CUT('h3'), 3.0);                                // v2 'muka cerah': IMG_7438, her pick: arm out, she spins round, then smiles at the camera, bright
-  br(0, HK1, 'IMG_7438', 7.1);                                         // (7.1 -> 10.1: the spin on 'Korang runners baru dekat JB?', her smile on 'Kali ni…')
-  br(HK1, CUT('h4'), 'IMG_7408', 0.0);                                 // runners gathering
-  br(CUT('h4'), CUT('i1'), 'IMG_7410', 0.1);                           // the 'Dataran Mahkota @Pasir Gudang' sign
+  const HK1 = HC;                                                      // v2 'muka cerah': IMG_7438, her pick: arm out, she spins round, then smiles at the camera, bright
+  br(0, HC, 'IMG_7438', 7.1);                                          // the spin on 'Korang runners baru dekat JB?'
+  br(HC, CUT('h3'), 'IMG_7410', 2.2);                                  // v3 her pick for 'Kali ni lain sikit tau': IMG_7410 ~3 s, its own 'huiyooo!!!' heard (add_clip_audio.py)
+  br(CUT('h3'), CUT('h4'), 'IMG_7408', 0.3);                           // runners gathering
+  seq(CUT('h4'), CUT('i1'), [['IMG_7410', 0.1, 2.0], ['IMG_7403', 0.4]]);   // the 'Dataran Mahkota @Pasir Gudang' sign (0-2 s; h2 has 2.2+), then the arch
   br(CUT('i1'), CUT('i2'), 'IMG_7407', 0.0);                           // full moon over the park
   br(CUT('i2'), CUT('i3'), 'IMG_7407', 2.2);                           // her phone zooms into the moon
   br(CUT('i3'), CUT('r1'), 'IMG_7410', 7.6);                           // The Knight Runners jerseys

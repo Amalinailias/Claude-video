@@ -12,7 +12,7 @@
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g]);
   // ---- HOOK
   q(H1 - 0.12, 'whoosh', -15); q(H1 + 0.12, 'pop', -13); q(WF('h1', 'jb') - 0.1, 'bass_hit', -11); q(WF('h1', 'jb') - 0.08, 'pop', -13);
-  q(LS('h2') - 0.05, 'whoosh', -17); q(LN - 0.04, 'scratch', -12); q(LN, 'pop', -13);
+  q(LS('h2') - 0.05, 'whoosh', -17); q(LN, 'pop', -13);
   q(SP, 'pop', -13); q(SP + 0.02, 'swipe', -18);
   q(FAM - 0.15, 'whoosh', -16); q(PG, 'impact_soft', -12); q(PG + 0.02, 'twinkle', -18);
   const DR = WF('h3', 'gudang') + 0.1, DROPT = WF('h4', 'dataran');

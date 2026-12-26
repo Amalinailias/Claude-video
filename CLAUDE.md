@@ -173,7 +173,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   v2 feedback **"Buat cpt sikit"**: 1.15x after the hook with `atempo` in pieces cut in pauses (`PIECES` in `vo14.py`); "kejar PB tu"
   blurred at 1.15x ("kecapi B2"), so that sentence stays 1.0x. **"Intro hook muka gelap. Cari muka cerah"**: the IMG_7436 selfie was
   side-lit and dark. She then sent IMG_7438 and picked its last seconds (arm out, she spins round, then smiles at the camera under
-  the lamp), so the hook is IMG_7438 7.1-10.1 s. For her face, pick a shot where the light falls on it from the front.
+  the lamp), so the hook is IMG_7438 7.1-8.9 s (h1 only). v3: **"Kalini lain sikit tau" → IMG_7410 sec ~3 "with ada volume huiyooo!!!"**:
+  the clip's own crowd shout (2.3-4.4 s) is laid into the mix by `tools/add_clip_audio.py` (highpass + light denoise, its loud part
+  3 dB under her voice, 0.3 s fade-out into the next line); the record scratch on "lain" was dropped so it doesn't fight the shout.
+  When she asks for a clip "with volume", keep its camera sound there (check it has no music first).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
