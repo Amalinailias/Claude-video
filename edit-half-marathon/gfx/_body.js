@@ -7,7 +7,8 @@
   // Taman Merdeka 21x (pink), Dataran Mahkota 10.5x (purple, her real footage behind), Orang Lidi 4x (orange), Route Kucing 2x (lime).
   // Twist: 'But…' (record scratch, the song breaks down), Route Kucing 4x: the bar doubles (🏅 halfway, 🏆 at the end), drumroll,
   // 'ENTITLED AS A MARATHONER! 🏆' (shock stab + boom + airhorn + confetti). CTA: 'LSD TRAINING?' + the 4 routes + comment + name tag.
-  // No footage of Taman Merdeka / Orang Lidi / Route Kucing is here, so those parts are graphics only (no look-alike clips, no maps).
+  // v2: her clips for every route (6563 Taman Merdeka, 7403/7410 Dataran Mahkota, 6021 Orang Lidi, 5087 Route Kucing) under a scrim;
+  // the graphic background stays for 'but…', the MARATHONER punchline and the CTA.
   // =====================================================================
   const T = {};
   const BR = [];
@@ -58,8 +59,15 @@
 
   // ---------------------------------------------------------------- B-roll plan (clip, in-point = raw time)
   const HC = CUT('t1');
-  br(0, HC + 0.22, 'IMG_7438', 2.0);                                         // her smile at the camera, eyes open (2.0-3.2; she squints at 3.4)
+  br(0, HC, 'IMG_7438', 2.0);                                          // her smile at the camera, eyes open (2.0-3.2; she squints at 3.4)
+  // v2: her clip for each route ('Insert this video: 5087 route kucing, 6021 route org lidi, 6563 route taman merdeka')
+  br(R[0].t0, R[0].t1, 'IMG_6563', 0.0);                               // Taman Merdeka by day (the parked car's plate is blurred)
   seq(R[1].t0, R[1].t1, [['IMG_7403', 0.4, 2.7], ['IMG_7410', 5.2]]);  // Dataran Mahkota: the arch, then the run with the group
+  const OLE = Math.min(R[2].t1, R[2].t0 + 6.05);                       // Orang Lidi at night: from 1.0 s (the camera swings before),
+  br(R[2].t0, OLE, 'IMG_6021', 1.0); br(OLE, R[2].t1, 'IMG_6021', 7.05, 0);   // then its last frame held (no slow motion)
+  seq(R[3].t0, R[3].t1, [['IMG_5087', 0.0, 3.6], ['IMG_5087', 7.6]]);  // Route Kucing JB skyline (4-7 s points at her shoes: skipped)
+  br(TW1, CUT('b2'), 'IMG_5087', 11.0);                                // 'kalau run loop Route Kucing 4 kali' (the punchline is graphics)
+  const FOOT = [[HC, TW0], [TW1, CUT('b2')]];                          // footage windows; the graphic background is on elsewhere
 
   // =====================================================================
   // BACKGROUND (graphics sections) + scrim over her footage
@@ -76,11 +84,11 @@
     const on = t >= HC - 0.001;
     const bg = $('bg'), sc = $('scrim');
     if (!on) { bg.style.display = 'none'; sc.style.display = 'none'; return; }
-    const d = R[1];
-    const dm = E.outCubic(P(t, d.t0, 0.25)) * (1 - E.inCubic(P(t, d.t1 - 0.2, 0.2)));   // her footage shows through on Dataran Mahkota
-    const a = E.outCubic(P(t, HC, 0.2));
-    bg.style.display = ''; bg.style.opacity = (a * (1 - dm)).toFixed(3);
-    sc.style.display = dm > 0.001 ? '' : 'none'; sc.style.opacity = dm.toFixed(3);
+    let fo = 0;                                                        // her footage under a scrim; graphics on 'but…', the punchline, the CTA
+    FOOT.forEach(([a, b], i) => { fo = Math.max(fo, (i ? E.outCubic(P(t, a, 0.15)) : (t >= a ? 1 : 0)) * (1 - E.inCubic(P(t, b - 0.12, 0.12)))); });
+    const sca = fo * E.outCubic(P(t, HC, 0.25));
+    bg.style.display = fo < 0.999 ? '' : 'none'; bg.style.opacity = (1 - fo).toFixed(3);
+    sc.style.display = sca > 0.001 ? '' : 'none'; sc.style.opacity = sca.toFixed(3);
     const r = routeAt(t), col = t >= TW2 ? '#D17BFF' : (r ? r.col : '#D17BFF');
     const gold = t >= MAR - 0.1 && t < TW2 ? 1 : 0;
     bg.style.background = `radial-gradient(120% 80% at 50% 45%, ${hexA(gold ? GOLD : col, 0.26)} 0%, #0E1A3A 48%, #050916 100%)`;

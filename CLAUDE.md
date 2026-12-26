@@ -189,6 +189,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   cards only (no look-alike clips, no maps); Dataran Mahkota uses her real footage under a scrim. One persistent card slides between
   the routes (route dots, a stadium lap track where the runner does the real number of laps, a counter landing on the number word,
   a bar to the 🏅 medal), each route in the colour it had in its own video. Pre-voiceover word times come from `gen_data.py`.
+  Then she sent a clip per route ("Insert this video: 5087 route kucing, 6021 route org lidi, 6563 route taman merdeka"): her footage now
+  runs behind the card in every route part (under a scrim), and graphics stay only for the twist punchline and the CTA. When a part
+  is graphics only for lack of footage, she may supply clips later: say which parts have no clip so she can.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
