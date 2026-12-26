@@ -61,7 +61,8 @@
   const lab = (x, y, txt, right = false) => `<div class="lab" style="${right ? 'right' : 'left'}:${x}px;top:${y}px">${txt}</div>`;
   const rule = (x, y, w, id) => `<div class="rule" id="${id}" style="left:${x}px;top:${y}px;width:${w}px"></div>`;
   const pathD = (k, sc = 1) => RT.routes[k].pts.map((q, i) => (i ? 'L' : 'M') + (q[0] * sc).toFixed(1) + ' ' + (q[1] * sc).toFixed(1)).join(' ') + (k === 'ol' ? '' : ' Z');
-  const mapPrint = (k, id, x, y, rot, label) => `<div class="mapc" id="${id}" data-rr="block" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg)">
+  const MS = 0.72;                                                   // map prints scaled down ('besarkan video'): the clip is the big print
+  const mapPrint = (k, id, x, y, rot, label) => `<div class="mapc" id="${id}" data-rr="block" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg) scale(${MS})">
       <img src="${RT.routes[k].img}"><svg viewBox="0 0 ${RT.tw} ${RT.th}" width="${RT.tw}" height="${RT.th}">
       <path id="${id}_o" d="${pathD(k)}" fill="none" stroke="#11100E" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
       <path id="${id}_p" d="${pathD(k)}" fill="none" stroke="#C9A664" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -80,59 +81,61 @@
   // POSTERS
   // =====================================================================
   const HC = PST[1][0];
-  // P0 hook — ink, gold sun, giant 'know?' behind her halftone cut-out (IMG_7312)
+  // P0 hook — ink, gold sun, 'know?' behind her cut-out (IMG_7312, in colour)
   add(`<div class="pst dark" id="p0">
     <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
-      <div class="abs" id="h_sun" data-rr="block" style="left:150px;top:720px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)"></div>
-      ${words('h1', 2, 3, 'big', 'left:60px;top:470px;font-size:360px;font-style:italic', 'gold')}</div>
+      <div class="abs" id="h_sun" data-rr="block" style="left:130px;top:700px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)"></div>
+      <div class="ht dk" style="left:560px;top:1180px;width:560px;height:560px"></div>
+      ${words('h1', 2, 3, 'big', 'left:0;right:0;text-align:center;top:596px;font-size:176px;font-style:italic', 'gold')}</div>
     ${lab(80, 120, 'Amalina Ilias')}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'h_r')}
-    ${words('h1', 0, 2, 'it', 'left:84px;top:330px;font-size:104px')}
+    ${words('h1', 0, 2, 'it', 'left:0;right:0;text-align:center;top:524px;font-size:62px')}
   </div>`);
   // route posters (light) + their result posters (dark)
   R.forEach((r, i) => {
     const pi = PI(r.l1), pj = PI(r.l2), k = MK[i];
     const ws = WL[r.l1], iP = wIdx(r.l1, r.placeW), iN = wIdx(r.l1, r.numW);
     const nameEnd = r.name2 ? wIdx(r.l1, 'iskandar') : iN;
-    const fs = Math.min(132, 900 / (r.name.length * 0.42));
+    const fs = Math.min(86, 900 / (r.name.length * 0.42));
     add(`<div class="pst light" id="p${pi}">
       <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
-        <div class="abs" id="sun${pi}" data-rr="block" style="left:250px;top:760px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#EAD49C 0%,#C9A664 55%,#A07B3D 100%);opacity:.9"></div>
-        <div class="abs" style="left:96px;top:1418px;width:26px;height:26px;border-radius:50%;background:#11100E"></div></div>
+        <div class="abs" id="sun${pi}" data-rr="block" style="left:600px;top:250px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#EAD49C 0%,#C9A664 55%,#A07B3D 100%);opacity:.9"></div>
+        <div class="ht" style="left:-120px;top:1250px;width:620px;height:620px"></div></div>
       ${lab(80, 120, `N°0${i + 1} / 04`)}${lab(80, 120, r.sub, true)}${rule(80, 160, 920, 'rl' + pi)}
-      ${words(r.l1, 0, iP, 'it', 'left:84px;top:212px')}
-      ${words(r.l1, iP, nameEnd, 'sf', `left:76px;top:300px;font-size:${fs.toFixed(0)}px`)}
-      ${r.name2 ? words(r.l1, nameEnd, iN, 'it', 'left:84px;top:440px;font-size:70px') : ''}
-      ${mapPrint(k, 'mp' + pi, 566, 860, 3.5, 'MY ROUTE · GPS')}
-      <div class="cnt" id="cn${pi}" style="left:76px;top:1490px"><b class="gold" id="cn${pi}_n" data-rr="inline-block">0</b>${words(r.l1, iN + 1, ws.length, 'it', 'position:relative;font-size:84px').replace('position:absolute;', '')}</div>
+      ${words(r.l1, 0, iP, 'it', 'left:84px;top:196px')}
+      ${words(r.l1, iP, nameEnd, 'sf', `left:80px;top:252px;font-size:${fs.toFixed(0)}px`)}
+      ${r.name2 ? words(r.l1, nameEnd, iN, 'it', 'left:84px;top:346px;font-size:44px') : ''}
+      ${mapPrint(k, 'mp' + pi, 712, 1176, 4, 'MY ROUTE · GPS')}
+      <div class="cnt" id="cn${pi}" style="left:76px;top:1500px"><b class="gold" id="cn${pi}_n" data-rr="inline-block">0</b>${words(r.l1, iN + 1, ws.length, 'it', 'position:relative;font-size:56px').replace('position:absolute;', '')}</div>
       ${lab(80, 1840, 'Amalina Ilias')}${lab(80, 1840, `0${i + 1}`, true)}
     </div>`);
     const wr = WL[r.l2], iH = wIdx(r.l2, 'half');
     add(`<div class="pst dark" id="p${pj}">
       <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
-        <div class="abs" style="left:520px;top:880px;width:720px;height:720px;border-radius:50%;border:1.5px solid rgba(201,166,100,.35)"></div></div>
+        <div class="abs" style="left:-260px;top:1180px;width:720px;height:720px;border-radius:50%;border:1.5px solid rgba(201,166,100,.35)"></div>
+        <div class="ht dk" style="left:640px;top:300px;width:520px;height:520px"></div></div>
       ${lab(80, 120, `N°0${i + 1} — Half Marathon`)}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'rl' + pj)}
-      ${words(r.l2, 0, iH, 'it', 'left:84px;top:236px', w => (w.t === 'ALSO' ? 'caps' : ''))}
-      ${words(r.l2, iH, iH + 1, 'big', 'left:70px;top:350px', 'gold')}
-      ${words(r.l2, iH + 1, wr.length, 'big', 'left:70px;top:560px', 'gold')}
-      <div class="abs" style="left:88px;top:1150px">${ring('sl' + pj, 'HALF MARATHON · 21.1 KM · HALF MARATHON · 21.1 KM · ')}</div>
+      ${words(r.l2, 0, iH, 'it', 'left:84px;top:196px', w => (w.t === 'ALSO' ? 'caps' : ''))}
+      ${words(r.l2, iH, wr.length, 'big', 'left:76px;top:262px;font-size:120px', 'gold')}
+      <div class="abs" style="left:700px;top:1462px">${ring('sl' + pj, 'HALF MARATHON · 21.1 KM · HALF MARATHON · 21.1 KM · ')}</div>
       ${lab(80, 1840, 'Amalina Ilias')}${lab(80, 1840, `0${i + 1}`, true)}
     </div>`);
   });
   // P9 'But…' — black, one word
   add(`<div class="pst dark" id="p9"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
-    ${words('b0', 0, 1, 'big', 'left:0;right:0;top:760px;text-align:center;font-style:italic;font-size:260px')}
-    ${rule(390, 1090, 300, 'b_r')}</div>`);
+    ${words('b0', 0, 1, 'big', 'left:0;right:0;top:820px;text-align:center;font-style:italic;font-size:170px')}
+    ${rule(420, 1030, 240, 'b_r')}</div>`);
   // P10 'kalau run loop Route Kucing 4 kali' — light, the Route Kucing print again, counter 2 -> 4
   {
     const iP = wIdx('b1', 'route'), iN = wIdx('b1', '4'), n = WL['b1'].length;
     add(`<div class="pst light" id="p10">
       <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
-        <div class="abs" style="left:250px;top:760px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#EAD49C 0%,#C9A664 55%,#A07B3D 100%);opacity:.9"></div></div>
+        <div class="abs" style="left:600px;top:250px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle at 40% 34%,#EAD49C 0%,#C9A664 55%,#A07B3D 100%);opacity:.9"></div>
+        <div class="ht" style="left:-120px;top:1250px;width:620px;height:620px"></div></div>
       ${lab(80, 120, 'N°04 / 04')}${lab(80, 120, 'Full Marathon?', true)}${rule(80, 160, 920, 'rl10')}
-      ${words('b1', 0, iP, 'it', 'left:84px;top:212px')}
-      ${words('b1', iP, iN, 'sf', 'left:76px;top:300px')}
-      ${mapPrint('rk', 'mp10', 566, 860, 3.5, 'MY ROUTE · GPS')}
-      <div class="cnt" style="left:76px;top:1490px"><b class="gold" id="cn10_n" data-rr="inline-block">2</b>${words('b1', iN + 1, n, 'it', 'position:relative;font-size:84px').replace('position:absolute;', '')}</div>
+      ${words('b1', 0, iP, 'it', 'left:84px;top:196px')}
+      ${words('b1', iP, iN, 'sf', 'left:80px;top:252px;font-size:86px')}
+      ${mapPrint('rk', 'mp10', 712, 1176, 4, 'MY ROUTE · GPS')}
+      <div class="cnt" style="left:76px;top:1500px"><b class="gold" id="cn10_n" data-rr="inline-block">2</b>${words('b1', iN + 1, n, 'it', 'position:relative;font-size:56px').replace('position:absolute;', '')}</div>
       ${lab(80, 1840, 'Amalina Ilias')}${lab(80, 1840, '04', true)}</div>`);
   }
   // P11 'you sebenarnya dah ENTITLED AS A MARATHONER!' — ink + gold, the night run (IMG_5080) as a big print, seal on MARATHONER
@@ -140,10 +143,10 @@
     const iE = wIdx('b2', 'entitled'), iM = wIdx('b2', 'marathoner');
     add(`<div class="pst dark" id="p11"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
       ${lab(80, 120, 'The Twist')}${lab(80, 120, '42.2 KM', true)}${rule(80, 160, 920, 'rl11')}
-      ${words('b2', 0, iE, 'it', 'left:84px;top:1196px;font-size:72px')}
-      ${words('b2', iE, iM, 'caps', 'left:88px;top:1318px;font-size:40px')}
-      ${words('b2', iM, iM + 1, 'big', 'left:66px;top:1392px;font-size:196px', 'gold')}
-      <div class="abs" style="left:690px;top:176px">${ring('sl11', 'FULL MARATHON · 42.2 KM · FULL MARATHON · 42.2 KM · ')}</div>
+      ${words('b2', 0, iE, 'it', 'left:84px;top:1290px;font-size:50px')}
+      ${words('b2', iE, iM, 'caps', 'left:88px;top:1374px;font-size:28px')}
+      ${words('b2', iM, iM + 1, 'big', 'left:74px;top:1420px;font-size:136px', 'gold')}
+      <div class="abs" style="left:700px;top:150px">${ring('sl11', 'FULL MARATHON · 42.2 KM · FULL MARATHON · 42.2 KM · ')}</div>
       <div class="flash" id="flash"></div>
       <div class="abs" id="flk" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>
       ${lab(80, 1840, 'Amalina Ilias')}</div>`);
@@ -152,27 +155,27 @@
   {
     const ws = WL['c1'], iM = wIdx('c1', 'mana'), iU = wIdx('c1', 'untuk'), iL = wIdx('c1', 'lsd');
     const MINI = [['tm', 'Taman Merdeka', '21×'], ['dm', 'Dataran Mahkota', '10.5×'], ['ol', 'Orang Lidi', '4×'], ['rk', 'Route Kucing', '2×']];
-    const XY = [[118, 870], [652, 870], [118, 1350], [652, 1350]];
+    const XY = [[118, 596], [590, 596], [118, 1176], [590, 1176]];
     add(`<div class="pst light" id="p12"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
       ${lab(80, 120, 'LSD Training')}${lab(80, 120, '04 Routes', true)}${rule(80, 160, 920, 'rl12')}
-      ${words('c1', 0, iM, 'big', 'left:72px;top:196px;font-style:italic;font-size:150px')}
-      ${words('c1', iM, iU, 'it', 'left:84px;top:360px;font-size:66px')}
-      ${words('c1', iU, iL, 'it', 'left:84px;top:436px;font-size:66px')}
-      ${words('c1', iL, ws.length, 'big', 'left:72px;top:520px;font-size:168px', 'gold')}
+      ${words('c1', 0, iM, 'big', 'left:76px;top:192px;font-style:italic;font-size:100px')}
+      ${words('c1', iM, iU, 'it', 'left:84px;top:300px;font-size:44px')}
+      ${words('c1', iU, iL, 'it', 'left:84px;top:352px;font-size:44px')}
+      ${words('c1', iL, ws.length, 'big', 'left:76px;top:410px;font-size:104px', 'gold')}
       ${MINI.map(([k, nm, c], j) => `<div class="mini" id="mn${j}" data-rr="block" style="left:${XY[j][0]}px;top:${XY[j][1]}px">
-        <div class="p"><img src="${RT.routes[k].img}"><svg viewBox="0 0 ${RT.tw} ${RT.th}" width="292" height="${(292 * RT.th / RT.tw).toFixed(1)}" preserveAspectRatio="none">
+        <div class="p"><img src="${RT.routes[k].img}"><svg viewBox="0 0 ${RT.tw} ${RT.th}" width="354" height="${(354 * RT.th / RT.tw).toFixed(1)}" preserveAspectRatio="none">
         <path d="${pathD(k)}" fill="none" stroke="#C9A664" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="t"><span>N°0${j + 1}<br>${nm}</span><b class="gold">${c}</b></div></div>`).join('')}
       ${lab(80, 1840, 'Amalina Ilias')}</div>`);
   }
   // P13 'Comment kat bawah!' — ink, the signature
   add(`<div class="pst dark" id="p13"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
-    <svg class="abs" id="bub" style="left:470px;top:470px;overflow:visible" width="140" height="120" viewBox="0 0 140 120">
+    <svg class="abs" id="bub" style="left:487px;top:620px;overflow:visible" width="106" height="91" viewBox="0 0 140 120">
       <path id="bub_p" d="M 20 10 H 120 Q 130 10 130 20 V 74 Q 130 84 120 84 H 62 L 36 108 L 40 84 H 20 Q 10 84 10 74 V 20 Q 10 10 20 10 Z" fill="none" stroke="#C9A664" stroke-width="3" stroke-linejoin="round"/></svg>
-    ${words('c2', 0, 1, 'big', 'left:0;right:0;top:680px;text-align:center;font-size:230px')}
-    ${words('c2', 1, 3, 'big', 'left:0;right:0;top:900px;text-align:center;font-style:italic;font-size:170px', 'gold')}
-    ${rule(390, 1180, 300, 'e_r')}
-    <div class="it abs" id="sig" style="left:0;right:0;top:1230px;text-align:center;font-size:68px">Amalina Ilias</div></div>`);
+    ${words('c2', 0, 1, 'big', 'left:0;right:0;top:760px;text-align:center;font-size:150px')}
+    ${words('c2', 1, 3, 'big', 'left:0;right:0;top:906px;text-align:center;font-style:italic;font-size:112px', 'gold')}
+    ${rule(420, 1080, 240, 'e_r')}
+    <div class="it abs" id="sig" style="left:0;right:0;top:1112px;text-align:center;font-size:50px">Amalina Ilias</div></div>`);
 
   // flecks of gold leaf on MARATHONER (deterministic)
   const FL = Array.from({ length: 70 }, (_, k) => {
@@ -237,7 +240,7 @@
         n.style.transform = `scale(${(1 + 0.08 * bell(P(t, r.c1 - 0.02, 0.4))).toFixed(4)})`;
         n.style.opacity = E.outCubic(P(t, r.c0 - 0.15, 0.25)).toFixed(3);
         const mp = $('mp' + pi), a = E.outCubic(P(t, PST[pi][0] + 0.1, 0.6));
-        mp.style.transform = `translateY(${((1 - a) * 60).toFixed(1)}px) rotate(3.5deg)`; mp.style.opacity = a.toFixed(3);
+        mp.style.transform = `translateY(${((1 - a) * 60).toFixed(1)}px) rotate(4deg) scale(${MS})`; mp.style.opacity = a.toFixed(3);
         $('sun' + pi).style.transform = `scale(${(0.92 + 0.08 * E.outCubic(P(t, PST[pi][0], 0.8))).toFixed(4)})`;
       }
       if (onP(pj, t)) sealAt('sl' + pj, t, r.hm + 0.1, '<b class="gold">21.1</b><span>KM</span>');
@@ -250,7 +253,7 @@
       if (n.textContent !== txt) n.textContent = txt;
       n.style.transform = `scale(${(1 + 0.1 * bell(P(t, TC1 - 0.02, 0.4))).toFixed(4)})`;
       const mp = $('mp10'), a = E.outCubic(P(t, PST[10][0] + 0.1, 0.6));
-      mp.style.transform = `translateY(${((1 - a) * 60).toFixed(1)}px) rotate(3.5deg)`; mp.style.opacity = a.toFixed(3);
+      mp.style.transform = `translateY(${((1 - a) * 60).toFixed(1)}px) rotate(4deg) scale(${MS})`; mp.style.opacity = a.toFixed(3);
     }
     if (onP(11, t)) {
       sealAt('sl11', t, MAR + 0.05, '<b class="gold">42.2</b><span>KM</span>');
@@ -293,12 +296,14 @@
     CUTS.push(Object.assign({ t0: +a.toFixed(3), t1: +m.toFixed(3), clip, src: +Math.max(0, src - (i ? TD / 2 : 0)).toFixed(3), p: i }, o));
     if (split) CUTS.push(Object.assign({ t0: +m.toFixed(3), t1: +b.toFixed(3), clip: split[1], src: split[2], p: i }, o));
   };
-  const PRINT = { kind: 'card', crop: [540, 1000, 1080, 1368], w: 470, h: 596, cx: 322, cy: 1104, rot: -3.5 };
-  const SMALL = { kind: 'card', crop: [540, 1000, 1080, 1368], w: 430, h: 545, cx: 716, cy: 1300, rot: 3 };
-  card('h1', 'IMG_7312', 2.05, { kind: 'person', s: 0.95, cx: 560, bottom: 1990 });
+  // v2 ('Semua video berwarna. Besarkan video, kecikkan tulisan, kecuali nombor'): colour prints (HLG passthrough), much bigger
+  const PRINT = { kind: 'card', crop: [540, 1000, 1080, 1368], w: 760, h: 963, cx: 462, cy: 935, rot: -2.5 };
+  const SMALL = { kind: 'card', crop: [540, 1000, 1080, 1368], w: 800, h: 1013, cx: 540, cy: 1010, rot: 2 };
+  card('h1', 'IMG_7312', 2.05, { kind: 'person', s: 1.05, cx: 540, bottom: 1990 });
   const dur = id => PST[PI(id)][1] - PST[PI(id)][0];
   card('t1', 'IMG_6559', 0.0, Object.assign({}, PRINT, { crop: [540, 1060, 1080, 1368] }));
-  card('t2', 'IMG_6559', dur('t1'), Object.assign({}, SMALL, { crop: [540, 1060, 1080, 1368] }));   // runs out at 5.7 s: its last frame holds
+  card('t2', 'IMG_6559', 3.45 + TD / 2, Object.assign({}, SMALL, { crop: [540, 1060, 1080, 1368], still: true }));   // a still photo of the group
+                                                                     // (from 4.5 s the clip turns to a parked car)
   card('d1', 'IMG_7403', 0.4, Object.assign({}, PRINT, { crop: [540, 1080, 1080, 1368] }), [2.2, 'IMG_7410', 5.2]);   // the arch, then the run
   card('d2', 'IMG_7410', 5.2 + dur('d1') - 2.2 + TD / 2, SMALL);
   card('o1', 'IMG_6021', 1.0, PRINT);
@@ -306,6 +311,6 @@
   card('k1', 'IMG_5087', 0.0, PRINT);
   card('k2', 'IMG_5087', 7.8, SMALL);                                // (4-7.6 s points at her shoes)
   card('b1', 'IMG_5087', 11.0, PRINT);
-  card('b2', 'IMG_5080', 1.95, { kind: 'card', crop: [540, 960, 1080, 1100], w: 900, h: 916, cx: 540, cy: 690, rot: -1.5 });
+  card('b2', 'IMG_5080', 1.95, { kind: 'card', crop: [540, 960, 1080, 1100], w: 940, h: 958, cx: 540, cy: 730, rot: -1.5 });
   T.cuts = CUTS; T.posters = PST; T.td = TD; T.broll = [];
   T.routes = R.map(r => ({ id: r.id, n: r.n, c0: r.c0, c1: r.c1 }));

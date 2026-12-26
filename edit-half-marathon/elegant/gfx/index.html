@@ -29,27 +29,28 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 .dark .lab{color:rgba(238,230,214,.72)}.light .lab{color:rgba(17,16,14,.66)}
 .rule{position:absolute;height:1.5px;transform-origin:0 50%}
 .dark .rule{background:rgba(201,166,100,.55)}.light .rule{background:rgba(17,16,14,.35)}
-.it{font:italic 400 76px/1.02 'ISerif';letter-spacing:-.005em;white-space:nowrap}
-.sf{font:400 132px/0.96 'ISerif';letter-spacing:-.02em;white-space:nowrap}
-.big{font:400 230px/0.86 'ISerif';letter-spacing:-.03em;white-space:nowrap}
-.caps{font:600 34px/1 'PJS';letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.it{font:italic 400 50px/1.04 'ISerif';letter-spacing:-.005em;white-space:nowrap}
+.sf{font:400 86px/0.98 'ISerif';letter-spacing:-.02em;white-space:nowrap}
+.big{font:400 120px/0.9 'ISerif';letter-spacing:-.03em;white-space:nowrap}
+.caps{font:600 26px/1 'PJS';letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .dark .it,.dark .sf,.dark .big,.dark .caps{color:var(--ivory)}
 .light .it,.light .sf,.light .big,.light .caps{color:var(--ink)}
 .gold{background:linear-gradient(100deg,#8A672F 0%,#E8D197 22%,#B98F48 42%,#F4E3B4 62%,#A57E3C 82%,#E2C98D 100%);background-size:220% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent !important}
+.light .gold{background-image:linear-gradient(100deg,#6E5020 0%,#B8914A 24%,#7F5F2A 44%,#C9A35C 64%,#76572A 84%,#B08A45 100%)}
 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
 .wm>.w{display:inline-block}
 .sp{display:inline-block;width:.26em}
-.it .caps{font-size:50px;letter-spacing:.18em;vertical-align:.08em}
+.it .caps{font-size:34px;letter-spacing:.18em;vertical-align:.08em}
 /* map print (her route picture, toned to the poster) */
-.mapc{position:absolute;width:404px;height:484px;padding:12px;background:#F4EEE2;box-shadow:0 22px 46px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.2)}
+.mapc{position:absolute;width:404px;height:484px;padding:12px;transform-origin:0 0;background:#F4EEE2;box-shadow:0 22px 46px rgba(0,0,0,.34),0 2px 6px rgba(0,0,0,.2)}
 .mapc img{position:absolute;left:12px;top:12px;width:380px;height:460px;filter:grayscale(1) sepia(.22) contrast(1.06) brightness(1.03)}
 .mapc svg{position:absolute;left:12px;top:12px;overflow:visible}
-.mapc .ml{position:absolute;right:12px;bottom:-34px;font:600 15px/1 'PJS';letter-spacing:.3em;color:rgba(17,16,14,.6);white-space:nowrap}
+.mapc .ml{position:absolute;right:12px;bottom:-40px;font:600 21px/1 'PJS';letter-spacing:.3em;color:rgba(17,16,14,.6);white-space:nowrap}
 .dark .mapc .ml{color:rgba(238,230,214,.6)}
 .cnt{position:absolute;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
 .cnt b{font:400 300px/0.8 'ISerif';letter-spacing:-.04em;font-weight:400}
-.cnt i{font:italic 400 84px/1 'ISerif'}
+.cnt i{font:italic 400 56px/1 'ISerif'}
 .dark .cnt i{color:var(--ivory)}.light .cnt i{color:var(--ink)}
 .seal{position:absolute;width:340px;height:340px}
 .seal svg{position:absolute;left:0;top:0;overflow:visible}
@@ -57,13 +58,17 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 .seal .c b{font:400 120px/0.9 'ISerif';letter-spacing:-.03em}
 .seal .c span{font:600 17px/1 'PJS';letter-spacing:.3em;margin-top:8px}
 .dark .seal .c span{color:rgba(238,230,214,.75)}.light .seal .c span{color:rgba(17,16,14,.65)}
-.mini{position:absolute;width:310px}
-.mini .p{position:relative;width:310px;height:372px;padding:9px;background:#F4EEE2;box-shadow:0 16px 34px rgba(0,0,0,.25)}
-.mini .p img{width:292px;height:354px;display:block;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.06)}
+.mini{position:absolute;width:372px}
+.mini .p{position:relative;width:372px;height:447px;padding:9px;background:#F4EEE2;box-shadow:0 16px 34px rgba(0,0,0,.25)}
+.mini .p img{width:354px;height:429px;display:block;object-fit:cover;filter:grayscale(1) sepia(.22) contrast(1.06)}
 .mini .p svg{position:absolute;left:9px;top:9px;overflow:visible}
 .mini .t{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline}
-.mini .t span{font:600 15px/1.2 'PJS';letter-spacing:.24em;color:rgba(17,16,14,.7);text-transform:uppercase}
-.mini .t b{font:400 54px/1 'ISerif'}
+.mini .t span{font:600 16px/1.25 'PJS';letter-spacing:.24em;color:rgba(17,16,14,.7);text-transform:uppercase}
+.mini .t b{font:400 84px/1 'ISerif'}
+/* halftone dot field (the collage's halftone, now only in the paper; her clips stay in colour) */
+.ht{position:absolute;border-radius:50%;background-image:radial-gradient(circle,rgba(17,16,14,.2) 0 2px,transparent 2.6px);background-size:12px 12px;
+  -webkit-mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.6) 45%,transparent 100%)}
+.ht.dk{background-image:radial-gradient(circle,rgba(201,166,100,.3) 0 2px,transparent 2.6px)}
 .flk{position:absolute;left:0;top:0;width:10px;height:3px;border-radius:1px}
 .flash{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 55%,rgba(255,240,205,.95),rgba(255,240,205,0) 70%)}
 .behindonly{visibility:hidden}

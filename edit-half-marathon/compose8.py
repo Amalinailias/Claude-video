@@ -18,6 +18,7 @@ MASKDIR, BEHIND = arg('--mask'), arg('--behind')
 preview = '--preview' in sys.argv
 meta = json.load(open(os.path.join(ovl, 'meta.json')))
 T = meta['times']
+GRAY = T.get('gray', [])
 TOTAL = meta['total']
 FPS, W, H = int(os.environ.get('FPS', '30')), 1080, 1920      # video 12: her clips are 24 fps -> FPS=24
 N = int(math.ceil(TOTAL * FPS))
@@ -370,6 +371,8 @@ for n in range(N0, N):
         else:
             z = (1.04 + 0.03 * prog) if PUSHIN else 1.0                         # slow push-in on every shot (PUSHIN=0: wide)
             frame = place(base, z * bump(t), dx, dy).copy()
+        if any(g0 - 1e-6 <= t < g1 for g0, g1 in GRAY):                       # black & white footage (times.gray windows)
+            frame[:] = (frame @ np.array([0.0593, 0.6780, 0.2627], np.float32))[..., None]
     else:
         frame = black.copy()
     o, mk, beh = pending.pop(n).result()

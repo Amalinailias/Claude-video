@@ -81,3 +81,16 @@ I nak u buat 2 version… One is casual. One is elegance. Professional like maha
   <ovl>/meta.json music.wav`, `python3 mix12.py <ovl>/meta.json music.wav mix.wav`,
   `SEG_MODEL=<selfie_multiclass.tflite> python3 poster15e.py <prox> <ovl> <beh> mix.wav out.mp4 --w 720` (`RANGE=a,b` renders a part).
   `render.js` takes `FROM=<s>` (with `LIMIT`) to render a range of frames.
+
+**Elegant v2** (she picked the elegant design: "Semua video berwarna. Besarkan video, kecikkan tulisan. Kecuali nombor. Tak perlu ada
+bunyi."): her clips are colour photo prints (HLG/BT.2020 code values untouched, graphics converted to HLG, HEVC Main10 HLG output,
+as in the casual version); the prints are bigger (route posters 760x963, results 800x1013, the twist 940x958, her hook cut-out at
+1.05), the map prints scaled to 0.72 and tucked under the print's corner, the words smaller (serif 50-136 px, hook "know?" 176 px behind
+her head), the counters / seals / loop counts kept at their size (a darker gold on the ivory posters). No SFX (`window.SFX_ON` unset →
+no cues), the song only (`MIX_LUFS=-14`). Taman Merdeka result = a still photo of IMG_6559 at 3.45 s (from 4.5 s the clip turns to a
+parked car). The halftone is kept only as dot fields in the paper.
+
+**Casual v5** ("Utk 1st design. Ok je. Cuma buang bunyi. Dan background jadikan black white tone (same mcm design 2 punya style
+black white)"): no SFX (`window.SFX_ON` unset), song only (`MIX_LUFS=-14`); the graphic background is black with a warm-white glow
+(was navy + route colour), the scrim neutral black, and her footage behind the card black & white (`T.gray` = the footage windows;
+`compose8.py` sets R=G=B to the luma of the HLG signal there). The hook (her face) stays in colour, as in the elegant v2.

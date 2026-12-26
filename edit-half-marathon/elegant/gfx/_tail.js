@@ -36,7 +36,7 @@
   q(WF('c1', 'lsd') - 0.02, 'sparkle_up', -18);
   q(WF('c2', 'comment') - 0.02, 'notif', -15);
   q(LE('c2') + 0.3, 'jingle_end', -15);
-  window.CUES = C;
+  window.CUES = window.SFX_ON ? C : [];
   T.total = TOTAL;
   // song (music12_insp.py: piano ostinato, strings, glockenspiel, big drums, 120 BPM): piano + heartbeat under the hook, the drums
   // in on the first 'Half Marathon', a lift into each route, breakdown on 'But…', the biggest chorus from MARATHONER

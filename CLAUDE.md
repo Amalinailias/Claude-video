@@ -199,6 +199,13 @@ These are standing preferences from the owner of this repo. Follow them for ever
   the usual look, and `edit-half-marathon/elegant/` (ink black / ivory paper / champagne gold, Instrument Serif, one poster per line
   pushed sideways, her clips as mono halftone prints, her route prints with a gold trail, refined SFX only, `music12_insp.py`).
   When she asks for one edit "for both versions" ("Use video 7312 utk intro. For both version"), apply it to each.
+  **She picked the elegant one** ("I like 2nd design"), then: **"Semua video berwarna"** (her clips in full colour, not mono halftone:
+  HLG passthrough like the casual version, the halftone stays only as dot fields in the paper), **"Besarkan video, kecikkan tulisan.
+  Kecuali nombor"** (big photo prints ~760-940 px wide, smaller map prints, serif words ~50-136 px; counters, seals and loop counts
+  stay big) and **"Tak perlu ada bunyi"** (no sound effects; the song stays under it).
+  For the casual one: **"Ok je. Cuma buang bunyi. Dan background jadikan black white tone (same mcm design 2)"**: no SFX, the graphic
+  background black / warm white (no colour tint), a neutral black scrim, and her footage behind the card in black & white (`times.gray`
+  windows in `compose8.py`); her face in the intro stays in colour. The card itself is unchanged.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

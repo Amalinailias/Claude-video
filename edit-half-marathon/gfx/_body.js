@@ -72,6 +72,7 @@
   br(TW1, CUT('b2'), 'IMG_5087', 11.0);                                // 'kalau run loop Route Kucing 4 kali'
   br(CUT('b2'), TW2, 'IMG_5080', 1.75);                                // v4 'utk marathon pakai video 5080': the night run (after her watch)
   const FOOT = [[HC, TW0], [TW1, TW2]];                          // footage windows; the graphic background is on elsewhere
+  T.gray = FOOT.map(([a, b]) => [+a.toFixed(3), +b.toFixed(3)]);    // v5: her footage behind the card in black & white (compose8.py); the hook stays in colour
 
   // =====================================================================
   // BACKGROUND (graphics sections) + scrim over her footage
@@ -93,11 +94,11 @@
     const sca = fo * E.outCubic(P(t, HC, 0.25));
     bg.style.display = fo < 0.999 ? '' : 'none'; bg.style.opacity = (1 - fo).toFixed(3);
     sc.style.display = sca > 0.001 ? '' : 'none'; sc.style.opacity = sca.toFixed(3);
-    const r = routeAt(t), col = t >= TW2 ? '#D17BFF' : (r ? r.col : '#D17BFF');
+    // v5 ('background jadikan black white tone, same mcm design 2'): the graphic background is black / warm white, no colour tint
     const gold = t >= MAR - 0.1 && t < TW2 ? 1 : 0;
-    bg.style.background = `radial-gradient(120% 80% at 50% 45%, ${hexA(gold ? GOLD : col, 0.26)} 0%, #0E1A3A 48%, #050916 100%)`;
-    $('bg_b1').style.background = hexA(gold ? GOLD : col, 0.55);
-    $('bg_b2').style.background = hexA('#3FD0C9', 0.25);
+    bg.style.background = `radial-gradient(120% 80% at 50% 45%, rgba(238,230,214,${gold ? 0.24 : 0.14}) 0%, #171614 48%, #0A0A09 100%)`;
+    $('bg_b1').style.background = hexA('#EEE6D6', gold ? 0.34 : 0.22);
+    $('bg_b2').style.background = hexA('#FFFFFF', 0.1);
     $('bg_b1').style.transform = `translate(${(300 + 160 * Math.sin(t * 0.45)).toFixed(1)}px, ${(560 + 120 * Math.cos(t * 0.37)).toFixed(1)}px)`;
     $('bg_b2').style.transform = `translate(${(820 + 140 * Math.cos(t * 0.33)).toFixed(1)}px, ${(1500 + 160 * Math.sin(t * 0.41)).toFixed(1)}px)`;
     $('bg_ln').style.transform = `translate(${((t * 60) % 150).toFixed(1)}px, 0px)`;
@@ -107,7 +108,7 @@
   // HOOK — 'did you KNOW? 🤔' behind her
   // =====================================================================
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    <div id="topg" style="position:absolute;left:0;right:0;top:300px;height:500px;background:linear-gradient(180deg,rgba(6,10,28,0) 0%,rgba(6,10,28,.4) 30%,rgba(6,10,28,.4) 72%,rgba(6,10,28,0) 100%)"></div>
+    <div id="topg" style="position:absolute;left:0;right:0;top:300px;height:500px;background:linear-gradient(180deg,rgba(10,10,9,0) 0%,rgba(10,10,9,.4) 30%,rgba(10,10,9,.4) 72%,rgba(10,10,9,0) 100%)"></div>
     <div class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
       ${center(`<span class="ke" style="font-size:100px" id="h_a1" data-rr="inline-block">did you</span>`, 380, 'h_a1w')}
       ${center(`<span class="kb l" style="font-size:156px" id="h_a2" data-rr="inline-block">KNOW? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 484, 'h_a2w')}

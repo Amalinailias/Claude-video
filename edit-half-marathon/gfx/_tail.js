@@ -47,7 +47,7 @@
   q(WF('c1', 'lsd') - 0.03, 'pop', -13); q(WF('c1', 'lsd'), 'sparkle_up', -18);
   q(WF('c2', 'comment') - 0.02, 'notif', -13); q(WF('c2', 'comment') + 0.3, 'pop', -15);
   q(LE('c2') + 0.2, 'jingle_end', -12);
-  window.CUES = C;
+  window.CUES = window.SFX_ON ? C : [];                              // v5: 'buang bunyi' (no sound effects; the song stays)
   T.total = TOTAL;
   // song (music15.py = the Video 14 youthful track): filtered build under the hook, stop + swell, DROP on the first HALF MARATHON!,
   // crash + fill into each route, breakdown under 'But… kalau run loop Route Kucing 4 kali', back in on MARATHONER!
