@@ -106,3 +106,14 @@ runs >= 0.9 s (from 'loop' at the earliest). Clip timing on her pace: Taman Merd
 5087 0-3.6 + 7.6-10.9 (+ held) so the twist's 11.0 s is not shown twice. Songs re-made for the new times and mixed under her voice
 (8.5 dB under in the 300-5000 Hz band: casual `MUSIC_EQ='lowshelf=f=200:g=-10,…' MUSIC_UNDER=-9.6 MUSIC_DUCK_DB=3`, elegant
 `MUSIC_EQ='lowshelf=f=160:g=-4,…' MUSIC_UNDER=-2 MUSIC_DUCK_DB=3`). No SFX in either.
+
+**2 new design styles** ("Now cuba buat 2 versions" → she chose "2 new design styles"), same voiceover and clip plan, no SFX:
+- design 3 `sport-watch/gfx` (compose8.py, colour footage full frame): status bar, route title, a squircle watch face with her route
+  picture (runner dot on her traced line, a lap ring that fills each loop), LOOP counter on the number she says, DISTANCE odometer
+  (21.1 × loops / n), bar to 🏅 21.1 (the twist doubles it to 🏆 42.2), achievement toast on 'Half Marathon' / MARATHONER, a black
+  ⏸ PAUSED screen on 'But…', a 'workout history' list of the 4 routes for the CTA. Song: `BPM=128 ANTHEM=1 music12.py`.
+- design 4 `journal/` (`journal15.py`): top-bound dot-grid notebook, one page per route flipping up (vertical push); her words written
+  as she says them, a highlighter swipe on the place, her clip as a taped polaroid (drops on; a 2nd print on top where the clip
+  changes: 7410 on 'you ALSO', 5087 7.6 s on k2, 5080 on b2), her route as a die-cut sticker, the number + tally marks (one per loop,
+  a half stroke for .5; the twist adds 2 in red), a red '21.1 KM' stamp + 🏅, a yellow 'But…' sticky note, '42.2 KM' + gold
+  MARATHONER + paper confetti, a CTA page of route stickers and a drawn arrow. Song: `BPM=122 music12.py`.

@@ -170,6 +170,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   (`tools/vo14.py`). She speaks fast with few pauses: snap word starts on the **raw** recording's envelope (the compressor fills the pauses),
   only past real pauses (150 ms+), and put each line's first word after the dip between sentences; check the hook, FINISH and every cut by ear/envelope.
   She dropped "I pinned dekat comment", so that sticker went too.
+  Later: **"Utk route pasir gudang meh i spill 1:46 tu. Lagu blkg slow kan sikit"** (the 1:46 video): "slow kan" = turn the song down;
+  remixed 4 dB lower (`MUSIC_UNDER=-6`, 12.9 dB under her voice in the 300-5000 Hz band, was 8.9) and muxed onto the v6 picture (v7).
   v2 feedback **"Buat cpt sikit"**: 1.15x after the hook with `atempo` in pieces cut in pauses (`PIECES` in `vo14.py`); "kejar PB tu"
   blurred at 1.15x ("kecapi B2"), so that sentence stays 1.0x. **"Intro hook muka gelap. Cari muka cerah"**: the IMG_7436 selfie was
   side-lit and dark. She then sent IMG_7438 and picked its last seconds (arm out, she spins round, then smiles at the camera under
@@ -211,6 +213,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   and captions follow what she said. Whisper started each line's first word in the pause before it (up to 0.35 s early) and put
   "But…" 0.5 s early; the raw envelope + `edit-route-bando/tools/line_check.py` found the real onsets (short per-line Whisper passes
   were no better: they put the first word at the piece start and invented words).
+  Then **"Now cuba buat 2 versions"** = 2 NEW design styles (she picked that over finals / song vs no song / pace): design 3
+  `sport-watch/` (her clips full frame in colour + a running-watch display: lap ring round her route picture, LOOP counter, km odometer
+  to 21.10 / 42.20, achievement toast, ⏸ pause screen on "But…", a workout-history CTA; compose8.py, `BPM=128 ANTHEM=1 music12.py`) and
+  design 4 `journal/` (dot-grid notebook pages that flip up, her clips as taped polaroids that drop on, route stickers, tally marks per
+  loop, red rubber stamps, a "But…" sticky note; `journal15.py`, `BPM=122 music12.py`). Both without SFX, song ~8.5 dB under her voice.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

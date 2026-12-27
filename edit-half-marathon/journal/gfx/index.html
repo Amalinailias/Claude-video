@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Motion Layer — Video 15 design 4: running journal</title>
+<style>
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'PJS';src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'ISerif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
+@font-face{font-family:'ISerif';src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-style:normal}
+/* running journal: cream dot-grid notebook pages (top-bound), navy ink, taped photo prints, route stickers, tally marks, rubber stamps */
+:root{--ink:#1B2340;--paper:#F7F1E5;--red:#D8463C;--ac:#FF2DAA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'PJS';-webkit-font-smoothing:antialiased;color:var(--ink)}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+svg{display:block}
+.emo{font-family:'Noto Color Emoji';font-style:normal;font-weight:400}
+.pg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.paper{position:absolute;inset:0;background:radial-gradient(130% 90% at 50% 40%,#FBF7EE 0%,#F5EEDF 62%,#EDE3CF 100%)}
+.paper::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(27,35,64,.16) 0 1.7px,transparent 2.3px);background-size:40px 40px;background-position:20px 20px}
+.paper::after{content:'';position:absolute;inset:0;mix-blend-mode:multiply;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* spiral binding along the top edge */
+.spiral{position:absolute;left:0;top:0;width:1080px;height:120px}
+.spiral i{position:absolute;top:34px;width:26px;height:26px;border-radius:50%;background:#2A2A30;box-shadow:inset 0 3px 4px rgba(0,0,0,.6)}
+.spiral b{position:absolute;top:-6px;width:14px;height:58px;border-radius:7px;background:linear-gradient(90deg,#8F949C,#E9ECF0 45%,#9AA0A8);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+/* type */
+.hd{position:absolute;font:800 20px/1 'PJS';letter-spacing:.3em;color:rgba(27,35,64,.62);white-space:nowrap;text-transform:uppercase}
+.it{font:italic 400 54px/1.05 'ISerif';white-space:nowrap;color:var(--ink)}
+.nm{font:800 86px/1 'PJS';letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.bigs{font:400 230px/0.8 'ISerif';letter-spacing:-.04em;white-space:nowrap;color:var(--ink)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
+.wm>.w{display:inline-block}
+.sp{display:inline-block;width:.24em}
+/* highlighter swipe behind a word group */
+.hl{position:absolute;border-radius:10px 22px 14px 26px;mix-blend-mode:multiply;transform-origin:0 50%}
+/* washi tape */
+.tape{position:absolute;width:170px;height:48px;margin:-24px 0 0 -85px;opacity:.86;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 10px,rgba(255,255,255,0) 10px 22px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+/* route sticker (her route picture, die-cut white border) */
+.stkr{position:absolute;width:404px;height:484px;padding:12px;background:#fff;border-radius:26px;transform-origin:50% 50%;
+  box-shadow:0 16px 30px rgba(0,0,0,.24),0 2px 5px rgba(0,0,0,.18)}
+.stkr .in{position:absolute;left:12px;top:12px;width:380px;height:460px;border-radius:16px;overflow:hidden}
+.stkr img{position:absolute;left:0;top:0;width:380px;height:460px}
+.stkr svg{position:absolute;left:0;top:0;overflow:visible}
+.stkr .lb{position:absolute;left:24px;bottom:22px;font:800 20px/1 'PJS';letter-spacing:.16em;color:#fff;background:var(--ink);padding:9px 12px 8px;border-radius:10px}
+/* rubber stamp */
+.stamp{position:absolute;padding:16px 26px 14px;border:6px double var(--red);border-radius:18px;color:var(--red);text-align:center;white-space:nowrap;
+  mix-blend-mode:multiply;transform-origin:50% 50%;
+  -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.35' numOctaves='3' seed='9'/><feComponentTransfer><feFuncA type='discrete' tableValues='0 1 1 1 1 1 1'/></feComponentTransfer></filter><rect width='100%' height='100%' fill='black' filter='url(%23n)'/></svg>");
+  -webkit-mask-size:220px 220px}
+.stamp b{display:block;font:800 52px/1 'PJS';letter-spacing:.02em}
+.stamp span{display:block;font:800 22px/1 'PJS';letter-spacing:.28em;margin-top:8px}
+/* sticky note */
+.note{position:absolute;width:560px;height:520px;background:linear-gradient(180deg,#FFE97A 0%,#FFE15A 100%);box-shadow:0 26px 46px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.18);
+  transform-origin:50% 0;display:flex;align-items:center;justify-content:center}
+.note::before{content:'';position:absolute;left:0;right:0;top:0;height:70px;background:rgba(0,0,0,.05)}
+/* mini route stickers on the CTA page */
+.mini{position:absolute;width:420px;height:300px;background:#fff;border-radius:22px;padding:12px;box-shadow:0 14px 26px rgba(0,0,0,.2);transform-origin:50% 50%}
+.mini .in{position:absolute;left:12px;top:12px;width:200px;height:242px;border-radius:14px;overflow:hidden}
+.mini img{position:absolute;left:0;top:0;width:200px;height:242px}
+.mini svg{position:absolute;left:0;top:0}
+.mini .tx{position:absolute;left:228px;top:24px;right:14px}
+.mini .tx b{display:block;font:400 110px/0.85 'ISerif';letter-spacing:-.03em}
+.mini .tx span{display:block;font:800 26px/1.1 'PJS';letter-spacing:-.01em;margin-top:14px}
+.mini .tx small{display:block;font:italic 400 30px/1.1 'ISerif';color:rgba(27,35,64,.7);margin-top:4px}
+.cf{position:absolute;left:0;top:0;display:block}
+.behindonly{visibility:hidden}
+body.behind *{visibility:hidden !important}
+body.behind .behindonly, body.behind .behindonly *{visibility:visible !important}
+body.mask *{visibility:hidden !important}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="data_words.js"></script>
+<script src="data.js"></script>
+<script src="assets/routes15.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
