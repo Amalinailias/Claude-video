@@ -33,20 +33,21 @@
 
   // ---------------------------------------------------------------- routes
   const R = [
+    // v6 (her voiceover): the result lines and the 'kali …' word as she says them ('you are actually doing', 'Pasir Gudang', '2 kali sahaja')
     { id: 't', l1: 't1', l2: 't2', name: 'TAMAN MERDEKA', sub: 'JB', subW: 'taman', emo: '🌳', col: '#FF2DAA', n: 21, placeW: 'taman', numW: '21',
-      res: 'you actually doing', je: false },
-    { id: 'd', l1: 'd1', l2: 'd2', name: 'DATARAN MAHKOTA', sub: 'Pasir Gudang', subW: 'pg', emo: '👑', col: '#D17BFF', n: 10.5, placeW: 'dataran', numW: '10.5',
-      res: 'you <b style="font:800 64px/1 PJS;font-style:normal;letter-spacing:-.02em">ALSO</b> actually doing', je: false },
+      res: 'you are actually doing', suf: '' },
+    { id: 'd', l1: 'd1', l2: 'd2', name: 'DATARAN MAHKOTA', sub: 'Pasir Gudang', subW: 'pasir', emo: '👑', col: '#D17BFF', n: 10.5, placeW: 'dataran', numW: '10.5',
+      res: 'you <b style="font:800 64px/1 PJS;font-style:normal;letter-spacing:-.02em">ALSO</b> actually doing', suf: '' },
     { id: 'o', l1: 'o1', l2: 'o2', name: 'ORANG LIDI', sub: 'Iskandar Puteri', subW: 'iskandar', emo: '🧍', col: '#FF7A00', n: 4, placeW: 'orang', numW: '4',
-      res: 'you also actually doing', je: true },
+      res: 'you are also actually doing', suf: 'je' },
     { id: 'k', l1: 'k1', l2: 'k2', name: 'ROUTE KUCING', sub: 'JB', subW: 'jb', emo: '🐱', col: '#C8FF3D', n: 2, placeW: 'route', numW: '2',
-      res: 'you are actually doing', je: true },
+      res: 'you are actually doing', suf: 'sahaja' },
   ];
   const NEXT = ['d1', 'o1', 'k1', 'b0'];
   R.forEach((r, i) => {
     r.t0 = CUT(r.l1); r.t1 = CUT(NEXT[i]);
-    r.c0 = WF(r.l1, r.placeW) + 0.3;                                   // the runner starts once the place name is up
-    r.c1 = WF(r.l1, r.numW) + 0.12;                                    // ... and lands on the number she says
+    r.c1 = WF(r.l1, r.numW) + 0.12;                                    // the runner lands on the number she says
+    r.c0 = Math.max(WF(r.l1, 'loop'), Math.min(WF(r.l1, r.placeW) + 0.3, r.c1 - 0.9));   // and starts once the place name is up (>= 0.9 s of laps)
     r.hm = WF(r.l2, 'half');
   });
   const TW0 = CUT('b0'), TW1 = CUT('b1'), TW2 = CUT('c1');           // twist: 'But…' / Route Kucing 4x / (CTA)
@@ -63,12 +64,14 @@
   br(0, HC, 'IMG_7312', 2.05);
   // v2: her clip for each route ('Insert this video: 5087 route kucing, 6021 route org lidi, 6563 route taman merdeka')
   // v4: 'Utk video tmn merdeka: tukar ke 6559' (5.7 s long: its last frame is held to the cut, no slow motion; plates edge-on/far, backs only)
-  const TME = Math.min(R[0].t1, R[0].t0 + 5.68);
-  br(R[0].t0, TME, 'IMG_6559', 0.0); br(TME, R[0].t1, 'IMG_6559', 5.68, 0);
+  const TME = Math.min(R[0].t1, R[0].t0 + 4.2);                        // v6: held at 4.2 s (from 4.5 s the clip turns to a parked car)
+  br(R[0].t0, TME, 'IMG_6559', 0.0); br(TME, R[0].t1, 'IMG_6559', 4.2, 0);
   seq(R[1].t0, R[1].t1, [['IMG_7403', 0.4, 2.7], ['IMG_7410', 5.2]]);  // Dataran Mahkota: the arch, then the run with the group
   const OLE = Math.min(R[2].t1, R[2].t0 + 6.05);                       // Orang Lidi at night: from 1.0 s (the camera swings before),
   br(R[2].t0, OLE, 'IMG_6021', 1.0); br(OLE, R[2].t1, 'IMG_6021', 7.05, 0);   // then its last frame held (no slow motion)
-  seq(R[3].t0, R[3].t1, [['IMG_5087', 0.0, 3.6], ['IMG_5087', 7.6]]);  // Route Kucing JB skyline (4-7 s points at her shoes: skipped)
+  const RKE = Math.min(R[3].t1, R[3].t0 + 3.6 + 3.3);                  // Route Kucing JB skyline (4-7 s points at her shoes: skipped);
+  seq(R[3].t0, RKE, [['IMG_5087', 0.0, 3.6], ['IMG_5087', 7.6]]);      // v6: 7.6-10.9 then held, so the twist's 11.0 s is not shown twice
+  if (RKE < R[3].t1 - 0.01) br(RKE, R[3].t1, 'IMG_5087', 10.9, 0);
   br(TW1, CUT('b2'), 'IMG_5087', 11.0);                                // 'kalau run loop Route Kucing 4 kali'
   br(CUT('b2'), TW2, 'IMG_5080', 1.75);                                // v4 'utk marathon pakai video 5080': the night run (after her watch)
   const FOOT = [[HC, TW0], [TW1, TW2]];                          // footage windows; the graphic background is on elsewhere
@@ -227,7 +230,7 @@
     const nEl = $('cd_n');
     const txt = String(shown);
     if (nEl.textContent !== txt) nEl.textContent = txt;
-    $('cd_k').textContent = (twist ? false : r.je) ? 'kali je' : 'kali';
+    $('cd_k').textContent = !twist && r.suf ? 'kali ' + r.suf : 'kali';
     const landT = twist ? TC1 : r.c1;
     const pk = bell(P(t, landT - 0.02, 0.35));
     nEl.style.transform = `scale(${(1 + 0.16 * pk).toFixed(4)})`;
@@ -302,20 +305,18 @@
   const CH = [[R[0], 75, 720], [R[1], 555, 720], [R[2], 75, 920], [R[3], 555, 920]];
   const chipT = k => LS('c1') + 0.55 + 0.3 * k;
   add(`<div id="ct" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="stk white" id="c_ha" data-rr="inline-flex" style="left:90px;top:150px;font-size:54px">Ha! <span class="emo">😆</span></div>
     ${center(`<span class="ke" style="font-size:70px" id="c_k1" data-rr="inline-block">mana satu route yang korang suka</span>`, 290, 'c_k1w')}
     ${center(`<span class="ke" style="font-size:70px" id="c_k2" data-rr="inline-block">untuk complete your</span>`, 378, 'c_k2w')}
     ${center(`<span class="kb l" style="font-size:100px" id="c_t" data-rr="inline-block">LSD TRAINING? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 470, 'c_tw')}
     ${CH.map(([r, x, y], k) => `<div class="chip15" id="c_c${k}" data-rr="flex" style="left:${x}px;top:${y}px;border-color:${hexA(r.col, 0.75)}">
       <span class="e emo">${r.emo}</span><div class="nm">${r.name.replace(' ', '<br>')}</div><div class="x" style="color:${r.col}">${r.n}×</div></div>`).join('')}
-    <div class="abs" style="left:0;right:0;top:1170px;display:flex;justify-content:center"><div class="stk lime" id="c_cm" data-rr="inline-flex" style="position:relative;font-size:52px"><span class="emo">💬</span>comment kat bawah <span class="emo">👇</span></div></div>
+    <div class="abs" style="left:0;right:0;top:1170px;display:flex;justify-content:center"><div class="stk lime" id="c_cm" data-rr="inline-flex" style="position:relative;font-size:52px"><span class="emo">💬</span>comment dekat bawah <span class="emo">👇</span></div></div>
     <div class="abs" style="left:0;right:0;top:1770px;display:flex;justify-content:center"><div class="stk dark" id="c_nm" data-rr="inline-flex" style="position:relative;font-size:38px"><span class="emo">🏃‍♀️</span>Amalina Ilias</div></div>
   </div>`);
   function renderCt(t) {
     const on = t >= TW2;
     $('ct').style.display = on ? '' : 'none';
     if (!on) return;
-    pop($('c_ha'), t, WF('c1', 'ha') - 0.02, { from: 0.3, d: 0.4, rot: -14, base: 'rotate(-5deg)' });
     ee($('c_k1'), t, WF('c1', 'mana') - 0.05, 1e9, { dy: 24, din: 0.35 });
     ee($('c_k2'), t, WF('c1', 'untuk') - 0.05, 1e9, { dy: 24, din: 0.35 });
     pop($('c_t'), t, WF('c1', 'lsd') - 0.04, { from: 1.6, d: 0.42, rot: -4 });

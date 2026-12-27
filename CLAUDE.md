@@ -206,6 +206,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   For the casual one: **"Ok je. Cuma buang bunyi. Dan background jadikan black white tone (same mcm design 2)"**: no SFX, the graphic
   background black / warm white (no colour tint), a neutral black scrim, and her footage behind the card in black & white (`times.gray`
   windows in `compose8.py`); her face in the intro stays in colour. The card itself is unchanged.
+  Then she sent the voiceover ("Voice kalau43.mov", 44.5 s) without picking a design, so both were re-timed to it (`tools/vo15.py`).
+  She changed a few words ("Pasir Gudang" not "PG", "2 kali sahaja", "empat kali", no "Ha!", "Comment dekat bawah"): titles, card labels
+  and captions follow what she said. Whisper started each line's first word in the pause before it (up to 0.35 s early) and put
+  "But…" 0.5 s early; the raw envelope + `edit-route-bando/tools/line_check.py` found the real onsets (short per-line Whisper passes
+  were no better: they put the first word at the piece start and invented words).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

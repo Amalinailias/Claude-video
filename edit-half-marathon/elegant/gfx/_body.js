@@ -36,12 +36,13 @@
 
   const R = [
     { id: 't', l1: 't1', l2: 't2', name: 'Taman Merdeka,', sub: 'Johor Bahru', n: 21, placeW: 'taman', numW: '21', je: false },
-    { id: 'd', l1: 'd1', l2: 'd2', name: 'Dataran Mahkota PG,', sub: 'Pasir Gudang', n: 10.5, placeW: 'dataran', numW: '10.5', je: false },
-    { id: 'o', l1: 'o1', l2: 'o2', name: 'Orang Lidi,', name2: 'Iskandar Puteri,', sub: 'Iskandar Puteri', n: 4, placeW: 'orang', numW: '4', je: true },
+    { id: 'd', l1: 'd1', l2: 'd2', name: 'Dataran Mahkota', name2: 'pasir', sub: 'Pasir Gudang', n: 10.5, placeW: 'dataran', numW: '10.5', je: false },
+    { id: 'o', l1: 'o1', l2: 'o2', name: 'Orang Lidi,', name2: 'iskandar', sub: 'Iskandar Puteri', n: 4, placeW: 'orang', numW: '4', je: true },
     { id: 'k', l1: 'k1', l2: 'k2', name: 'Route Kucing JB,', sub: 'Johor Bahru', n: 2, placeW: 'route', numW: '2', je: true },
   ];
   R.forEach(r => {
-    r.c0 = WF(r.l1, r.placeW) + 0.3; r.c1 = WF(r.l1, r.numW) + 0.12; r.hm = WF(r.l2, 'half');
+    r.c1 = WF(r.l1, r.numW) + 0.12; r.hm = WF(r.l2, 'half');
+    r.c0 = Math.max(WF(r.l1, 'loop'), Math.min(WF(r.l1, r.placeW) + 0.3, r.c1 - 0.9));   // v3 (her voice): >= 0.9 s of laps
   });
   const TC0 = WF('b1', 'loop') - 0.05, TC1 = WF('b1', '4') + 0.12;     // 2 -> 4 on the twist
   const MAR = WF('b2', 'marathoner');
@@ -49,7 +50,7 @@
 
   // ---------------------------------------------------------------- building blocks
   // how a spoken word is printed on the poster (line:word, or *:word for every line)
-  const SHOW = { 'h1:know,': 'know?', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je',
+  const SHOW = { 'h1:know,': 'know?', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
     '*:Marathon!': 'Marathon.', 'b2:MARATHONER!': 'Marathoner.', 'b2:dah': 'dah…' };
   const shown = w => { const a = SHOW[w.l + ':' + w.t], b = SHOW['*:' + w.t]; return a !== undefined ? a : (b !== undefined ? b : w.t); };
   const wspan = (w, cls = '') => `<span class="wm"><span class="w ${cls}" data-s="${w.s}" data-rr="inline-block">${shown(w)}</span></span>`;
@@ -94,7 +95,7 @@
   R.forEach((r, i) => {
     const pi = PI(r.l1), pj = PI(r.l2), k = MK[i];
     const ws = WL[r.l1], iP = wIdx(r.l1, r.placeW), iN = wIdx(r.l1, r.numW);
-    const nameEnd = r.name2 ? wIdx(r.l1, 'iskandar') : iN;
+    const nameEnd = r.name2 ? wIdx(r.l1, r.name2) : iN;           // name2: the word the second (smaller) line starts on
     const fs = Math.min(86, 900 / (r.name.length * 0.42));
     add(`<div class="pst light" id="p${pi}">
       <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
@@ -155,13 +156,12 @@
   {
     const ws = WL['c1'], iM = wIdx('c1', 'mana'), iU = wIdx('c1', 'untuk'), iL = wIdx('c1', 'lsd');
     const MINI = [['tm', 'Taman Merdeka', '21×'], ['dm', 'Dataran Mahkota', '10.5×'], ['ol', 'Orang Lidi', '4×'], ['rk', 'Route Kucing', '2×']];
-    const XY = [[118, 596], [590, 596], [118, 1176], [590, 1176]];
+    const XY = [[118, 520], [590, 520], [118, 1110], [590, 1110]];
     add(`<div class="pst light" id="p12"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
       ${lab(80, 120, 'LSD Training')}${lab(80, 120, '04 Routes', true)}${rule(80, 160, 920, 'rl12')}
-      ${words('c1', 0, iM, 'big', 'left:76px;top:192px;font-style:italic;font-size:100px')}
-      ${words('c1', iM, iU, 'it', 'left:84px;top:300px;font-size:44px')}
-      ${words('c1', iU, iL, 'it', 'left:84px;top:352px;font-size:44px')}
-      ${words('c1', iL, ws.length, 'big', 'left:76px;top:410px;font-size:104px', 'gold')}
+      ${words('c1', iM, iU, 'it', 'left:84px;top:200px;font-size:50px')}
+      ${words('c1', iU, iL, 'it', 'left:84px;top:258px;font-size:50px')}
+      ${words('c1', iL, ws.length, 'big', 'left:76px;top:322px;font-size:104px', 'gold')}
       ${MINI.map(([k, nm, c], j) => `<div class="mini" id="mn${j}" data-rr="block" style="left:${XY[j][0]}px;top:${XY[j][1]}px">
         <div class="p"><img src="${RT.routes[k].img}"><svg viewBox="0 0 ${RT.tw} ${RT.th}" width="354" height="${(354 * RT.th / RT.tw).toFixed(1)}" preserveAspectRatio="none">
         <path d="${pathD(k)}" fill="none" stroke="#C9A664" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -294,7 +294,7 @@
     const i = PI(id), a = i ? PST[i][0] - TD / 2 : 0, b = i < PST.length - 1 ? PST[i][1] + TD / 2 : TOTAL;
     const m = split ? PST[i][0] + split[0] : b;
     CUTS.push(Object.assign({ t0: +a.toFixed(3), t1: +m.toFixed(3), clip, src: +Math.max(0, src - (i ? TD / 2 : 0)).toFixed(3), p: i }, o));
-    if (split) CUTS.push(Object.assign({ t0: +m.toFixed(3), t1: +b.toFixed(3), clip: split[1], src: split[2], p: i }, o));
+    if (split) CUTS.push(Object.assign({ t0: +m.toFixed(3), t1: +b.toFixed(3), clip: split[1], src: split[2], p: i }, o, split[3] || {}));
   };
   // v2 ('Semua video berwarna. Besarkan video, kecikkan tulisan, kecuali nombor'): colour prints (HLG passthrough), much bigger
   const PRINT = { kind: 'card', crop: [540, 1000, 1080, 1368], w: 760, h: 963, cx: 462, cy: 935, rot: -2.5 };
@@ -308,8 +308,10 @@
   card('d2', 'IMG_7410', 5.2 + dur('d1') - 2.2 + TD / 2, SMALL);
   card('o1', 'IMG_6021', 1.0, PRINT);
   card('o2', 'IMG_6021', 1.0 + dur('o1'), SMALL);                    // holds its last frame (7.05 s) like the casual version
-  card('k1', 'IMG_5087', 0.0, PRINT);
-  card('k2', 'IMG_5087', 7.8, SMALL);                                // (4-7.6 s points at her shoes)
+  // Route Kucing: 0-3.6 s skyline, 4-7.6 s points at her shoes (skipped), 7.6-10.9 skyline + road, 11-14.3 the twist's part
+  card('k1', 'IMG_5087', 0.0, PRINT, [3.4, 'IMG_5087', 7.6]);
+  const k2s = 7.6 + dur('k1') - 3.4 + TD / 2;
+  card('k2', 'IMG_5087', k2s + TD / 2, SMALL, [Math.max(0.5, 10.85 - k2s - TD / 2), 'IMG_5087', 10.85, { still: true }]);
   card('b1', 'IMG_5087', 11.0, PRINT);
   card('b2', 'IMG_5080', 1.95, { kind: 'card', crop: [540, 960, 1080, 1100], w: 940, h: 958, cx: 540, cy: 730, rot: -1.5 });
   T.cuts = CUTS; T.posters = PST; T.td = TD; T.broll = [];

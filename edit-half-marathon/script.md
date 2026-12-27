@@ -94,3 +94,15 @@ parked car). The halftone is kept only as dot fields in the paper.
 black white)"): no SFX (`window.SFX_ON` unset), song only (`MIX_LUFS=-14`); the graphic background is black with a warm-white glow
 (was navy + route colour), the scrim neutral black, and her footage behind the card black & white (`T.gray` = the footage windows;
 `compose8.py` sets R=G=B to the luma of the HLG signal there). The hook (her face) stays in colour, as in the elegant v2.
+
+**Her voiceover** ("Voice kalau43.mov", 44.5 s, sent after the two style previews): `tools/vo15.py` cleans it (light FFT denoise
+chain, -14 LUFS), keeps her pace (no holds) plus a 1.9 s tail, aligns the lines as she said them to Whisper's words and snaps each line's
+first word past the pause before it on the raw envelope; 'Did you know?' (0.65-1.24 s, the first 0.6 s is a breath) and 'But…'
+(29.94-30.47, 'kalau' from 30.56) are set by hand from the envelope. Every cut checked with `line_check.py` (each line transcribed
+on its own). Words she changed: 'Dataran Mahkota Pasir Gudang' (elegant: 'Pasir Gudang,' on the small second line), 'you are
+actually doing', 'you are also actually doing', '2 kali sahaja' (card label 'kali sahaja'), 'kalau you run loop Route Kucing, empat
+kali' (shown as 4), no 'Ha!' (the sticker / big word dropped), 'complete' ('komplitkan'), 'Comment dekat bawah!'. The lap counter now
+runs >= 0.9 s (from 'loop' at the earliest). Clip timing on her pace: Taman Merdeka 6559 held at 4.2 s (the casual card), Route Kucing
+5087 0-3.6 + 7.6-10.9 (+ held) so the twist's 11.0 s is not shown twice. Songs re-made for the new times and mixed under her voice
+(8.5 dB under in the 300-5000 Hz band: casual `MUSIC_EQ='lowshelf=f=200:g=-10,…' MUSIC_UNDER=-9.6 MUSIC_DUCK_DB=3`, elegant
+`MUSIC_EQ='lowshelf=f=160:g=-4,…' MUSIC_UNDER=-2 MUSIC_DUCK_DB=3`). No SFX in either.
