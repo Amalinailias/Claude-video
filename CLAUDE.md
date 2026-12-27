@@ -172,6 +172,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   She dropped "I pinned dekat comment", so that sticker went too.
   Later: **"Utk route pasir gudang meh i spill 1:46 tu. Lagu blkg slow kan sikit"** (the 1:46 video): "slow kan" = turn the song down;
   remixed 4 dB lower (`MUSIC_UNDER=-6`, 12.9 dB under her voice in the 300-5000 Hz band, was 8.9) and muxed onto the v6 picture (v7).
+  "Ok pg render 1080p": the 1080p CRF-17 final (106 s) came to 106.6 MB, so the share copy is a 2-pass 6.9 Mbps HEVC Main10 HLG
+  (94.6 MB): for a ~1:46 video, 9 Mbps would be ~120 MB, so pick the bitrate from the length (~95 MB / duration).
   v2 feedback **"Buat cpt sikit"**: 1.15x after the hook with `atempo` in pieces cut in pauses (`PIECES` in `vo14.py`); "kejar PB tu"
   blurred at 1.15x ("kecapi B2"), so that sentence stays 1.0x. **"Intro hook muka gelap. Cari muka cerah"**: the IMG_7436 selfie was
   side-lit and dark. She then sent IMG_7438 and picked its last seconds (arm out, she spins round, then smiles at the camera under
