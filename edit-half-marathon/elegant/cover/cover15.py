@@ -89,7 +89,7 @@ def crop_to_frame(x):
 
 IM, AM, ED = crop_to_frame(im), crop_to_frame(am), crop_to_frame(edge)
 IM = IM * (1 - ED[..., None]) + EDGE * ED[..., None]
-for v in ('v1', 'v2'):
+for v in ('v1', 'v2', 'v3'):
     bg = cv2.imread(os.path.join(lay, f'{v}_bg.png'))[..., :3].astype(np.float32) / 255
     sh0 = np.zeros_like(AM); sh0[18:, 8:] = AM[:-18, :-8]             # shadow offset (no wrap-round)
     shd = cv2.GaussianBlur(sh0, (0, 0), 20) * 0.34
@@ -98,6 +98,6 @@ for v in ('v1', 'v2'):
     fg = cv2.imread(os.path.join(lay, f'{v}_fg.png'), cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
     f = fg[..., :3] * fg[..., 3:] + f * (1 - fg[..., 3:])
     o = (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8)
-    name = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg'}[v]
+    name = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg', 'v3': 'video15_cover_black_v2.jpg'}[v]
     cv2.imwrite(os.path.join(out, name), o, [cv2.IMWRITE_JPEG_QUALITY, 95])
     print('wrote', name)

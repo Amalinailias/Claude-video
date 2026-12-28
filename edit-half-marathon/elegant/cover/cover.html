@@ -28,6 +28,15 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
   font:600 30px/1 'PJS';letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;color:#D9BC7C}
 .v2 .box{background:#11100E;border-color:#11100E;color:#E3C98E;box-shadow:0 6px 18px rgba(17,16,14,.25)}
 .v2 .box::after{content:'';position:absolute;inset:5px;border:1.2px solid rgba(201,166,100,.75);border-radius:2px}
+/* v3 (her pick: "Guna black", the box "here: Did you know?"): the black cover with the box where 'Did you know?' sits in the
+   video's hook (centred on that title, just above the ball and her head), solid gold so it reads at a glance */
+.v3 .bgp{background:radial-gradient(120% 75% at 50% 42%,#1E1C18 0%,#121110 55%,#0B0A09 100%)}
+.v3 .grain{mix-blend-mode:screen;opacity:.22}
+.v3 .ht{background-image:radial-gradient(circle,rgba(201,166,100,.3) 0 2px,transparent 2.6px)}
+.v3 .sun{background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)}
+.v3 .box{top:604px;padding:19px 32px 18px 42px;font-size:32px;font-weight:700;color:#11100E;border:0;border-radius:5px;
+  background:linear-gradient(180deg,#EFDCAA 0%,#D2B172 55%,#B8944F 100%);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,250,232,.6)}
+.v3 .box::after{content:'';position:absolute;inset:5px;border:1.2px solid rgba(17,16,14,.55);border-radius:3px}
 .fg .bgp,.fg .grain,.fg .ht,.fg .sun{display:none}
 .bg .box{display:none}
 </style></head>
