@@ -239,6 +239,12 @@ These are standing preferences from the owner of this repo. Follow them for ever
   compressor (voice -12 LUFS, was -14) and a light gate for the room hiss; mix at `MIX_LUFS=-10` (was -12) with the song 10 dB under her
   voice in the band (was 8.5). New song in the same theme: `elegant/music15e2.py` (F major vi-IV-I-V, plucked-harp hook, 3-3-2 piano,
   pop-anthem groove, snare-roll builds, 124 BPM). "Tema bunyi sama" = same mood and genre, new melody/key/groove.
+  **Covers** ("Utk ni buat 2 version warna cover. Box kecil 'running' in gold. No text at the middle… Just picture of me, with gold
+  ball circle and black background. And another one; blue circle, background gold"): `elegant/cover/` (cover.html layers + cover15.py):
+  her cut-out from the 4K original of the hook clip (IMG_7312 2.37 s: smiling at the camera, sharpest frame), the hook's ball and
+  placement, a small 'RUNNING' box (gold line + gold letters on black; on the gold version an ink box with gold letters), no other text.
+  Cover images are SDR: tone-map her HLG frame with mobius at 140 nits (bright clean skin; hable at 203 read dull), soften a lamp glint,
+  and keep grass out of the matte (cut along the head, darkened low in the frame where cutting leaves specks).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
