@@ -230,6 +230,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   value makes the song LOUDER (casual: -9.6 → -11 for 8.5 dB under in the band).
   After the 4-design comparison: "Voiceover dia x best" + "I nk yg background hitam" = **the elegant design** (black & gold), and
   she will send a new voiceover: time only the elegant design to it.
+  Voiceover 3 ("Diduknow….mov", elegant only) went back to her first script: "Did you know,", "you actually doing", "you also actually
+  doing" (Dataran Mahkota and Orang Lidi), "2 kali je", "…too", "Tahniah!" after MARATHONER, "Ha! Mana satu route… untuk buat LSD training?".
+  Whisper ran ~0.45 s early again (the quiet "Ha!" only showed in short passes): line spans from the raw envelope, `tools/vo15c.py`.
+  When a longer voiceover makes a part outlast its clip, make that print a still photo (`still: true`) instead of letting it freeze mid-play.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

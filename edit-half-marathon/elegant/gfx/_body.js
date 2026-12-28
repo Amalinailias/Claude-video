@@ -50,7 +50,7 @@
 
   // ---------------------------------------------------------------- building blocks
   // how a spoken word is printed on the poster (line:word, or *:word for every line)
-  const SHOW = { 'k2:Marathon': 'Marathon', 'k2:too!': '<i>too.</i>', 'cg:Congratulations!': 'Congratulations.', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
+  const SHOW = { 'h1:know,': 'know?', 'k2:Marathon': 'Marathon', 'k2:too!': '<i>too.</i>', 'cg:Tahniah!': 'Tahniah.', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
     '*:Marathon!': 'Marathon.', 'b2:MARATHONER!': 'Marathoner.', 'b2:dah': 'dah…' };
   const shown = w => { const a = SHOW[w.l + ':' + w.t], b = SHOW['*:' + w.t]; return a !== undefined ? a : (b !== undefined ? b : w.t); };
   const wspan = (w, cls = '') => `<span class="wm"><span class="w ${cls}" data-s="${w.s}" data-rr="inline-block">${shown(w)}</span></span>`;
@@ -82,12 +82,12 @@
   // POSTERS
   // =====================================================================
   const HC = PST[1][0];
-  // P0 hook — ink, gold sun, voiceover 2: 'Tak rasa' + 'pelik ke?' behind her cut-out (IMG_7312, in colour; was 'Did you know?')
+  // P0 hook — ink, gold sun, voiceover 3: 'Did you' + 'know?' behind her cut-out (IMG_7312, in colour)
   add(`<div class="pst dark" id="p0">
     <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
       <div class="abs" id="h_sun" data-rr="block" style="left:130px;top:700px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)"></div>
       <div class="ht dk" style="left:560px;top:1180px;width:560px;height:560px"></div>
-      ${words('h1', 2, 4, 'big', 'left:0;right:0;text-align:center;top:596px;font-size:176px;font-style:italic', 'gold')}</div>
+      ${words('h1', 2, 3, 'big', 'left:0;right:0;text-align:center;top:596px;font-size:176px;font-style:italic', 'gold')}</div>
     ${lab(80, 120, 'Amalina Ilias')}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'h_r')}
     ${words('h1', 0, 2, 'it', 'left:0;right:0;text-align:center;top:524px;font-size:62px')}
   </div>`);
@@ -153,7 +153,7 @@
       <div class="abs" id="flk" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>
       ${lab(80, 1840, 'Amalina Ilias')}</div>`);
   }
-  // P12 CTA — 'Ha! Mana satu route yang korang suka untuk complete korang punya LSD training?' ('Ha!' is back in voiceover 2) + her 4 route prints
+  // P12 CTA — 'Ha! Mana satu route yang korang suka untuk buat LSD training?' (voiceover 3) + her 4 route prints
   {
     const ws = WL['c1'], iM = wIdx('c1', 'mana'), iU = wIdx('c1', 'untuk'), iL = wIdx('c1', 'lsd');
     const MINI = [['tm', 'Taman Merdeka', '21×'], ['dm', 'Dataran Mahkota', '10.5×'], ['ol', 'Orang Lidi', '4×'], ['rk', 'Route Kucing', '2×']];
@@ -309,12 +309,13 @@
   card('d1', 'IMG_7403', 0.4, Object.assign({}, PRINT, { crop: [540, 1080, 1080, 1368] }), [2.2, 'IMG_7410', 5.2]);   // the arch, then the run
   card('d2', 'IMG_7410', 5.2 + dur('d1') - 2.2 + TD / 2, SMALL);
   card('o1', 'IMG_6021', 1.0, PRINT);
-  card('o2', 'IMG_6021', 1.0 + dur('o1'), SMALL);                    // holds its last frame (7.05 s) like the casual version
+  // voiceover 3: Orang Lidi runs 8.2 s and the clip only 7.05 s, so the second print is a still photo (no frozen frame mid-play)
+  card('o2', 'IMG_6021', 1.0 + dur('o1'), Object.assign({}, SMALL, { still: true }));
   // Route Kucing: 0-3.6 s skyline, 4-7.6 s points at her shoes (skipped), 7.6-10.9 skyline + road, 11-14.3 the twist's part
   card('k1', 'IMG_5087', 0.0, PRINT, [3.4, 'IMG_5087', 7.6]);
   const k2s = 7.6 + dur('k1') - 3.4 + TD / 2;
   card('k2', 'IMG_5087', k2s + TD / 2, SMALL, [Math.max(0.5, 10.85 - k2s - TD / 2), 'IMG_5087', 10.85, { still: true }]);
-  card('b1', 'IMG_5087', 11.0, PRINT);
+  card('b1', 'IMG_5087', 10.6, PRINT);                               // ends by 14.27 s (the clip's end) as the poster pushes out
   card('b2', 'IMG_5080', 1.95, { kind: 'card', crop: [540, 960, 1080, 1100], w: 940, h: 958, cx: 540, cy: 730, rot: -1.5 });
   T.cuts = CUTS; T.posters = PST; T.td = TD; T.broll = [];
   T.routes = R.map(r => ({ id: r.id, n: r.n, c0: r.c0, c1: r.c1 }));
