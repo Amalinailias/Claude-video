@@ -261,6 +261,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   This one is for TikTok"**: two finals, the 9:16 one for TikTok (`video15_cover_tiktok_1080x1920.jpg`) and an **IG feed cover at 3:4,
   1080x1440** (the IG profile grid's shape; `video15_cover_ig_feed_1080x1440.jpg`): the same design re-laid out, not a crop (the scene
   moved up 290 px, the label kept top-left), so nothing is cut. Make covers in both sizes from now on.
+  "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
+  26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
