@@ -228,6 +228,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   the raw envelope (checked by transcribing the pieces), Whisper's words mapped linearly into it. Her room was noisier (pauses at
   -40 dB): `afftdn=nr=12:nf=-28` + a soft gate. In `mix12.py`, MUSIC_UNDER is subtracted from the voice level, so a more negative
   value makes the song LOUDER (casual: -9.6 → -11 for 8.5 dB under in the band).
+  After the 4-design comparison: "Voiceover dia x best" + "I nk yg background hitam" = **the elegant design** (black & gold), and
+  she will send a new voiceover: time only the elegant design to it.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
