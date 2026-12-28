@@ -253,7 +253,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   copy its placement and style first.
   Then **"But. Letak did you know text dkt blkg circle"**: the hook's 'Did you' (ivory) + 'know?' (gold italic) back on the cover, centred
   above the ball and drawn **behind the circle** (bg → text → ball → her), set 18 px higher than in the video so 'know?' still reads
-  with its bottom tucked behind the ball (`v5`, the final cover: `video15_cover_black_v5.jpg`).
+  with its bottom tucked behind the ball (`v5`). She answered with a screenshot of the video's hook (no words): she meant the text
+  layered **as in the video**: in front of the ball and behind her (her head over the bottom of 'know?'), at the video's place
+  (tops 524 / 596), the 'Running' label kept top-left (`v6`: `video15_cover_black_v6.jpg`). "Dkt blkg" can mean "behind her, by the
+  circle"; when a layering word is unclear, copy the layering of the frame of her video it comes from.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
