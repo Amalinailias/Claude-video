@@ -245,9 +245,12 @@ These are standing preferences from the owner of this repo. Follow them for ever
   placement, a small 'RUNNING' box (gold line + gold letters on black; on the gold version an ink box with gold letters), no other text.
   Cover images are SDR: tone-map her HLG frame with mobius at 140 nits (bright clean skin; hable at 203 read dull), soften a lamp glint,
   and keep grass out of the matte (cut along the head, darkened low in the frame where cutting leaves specks).
-  Then **"Guna black. The box not there. Here. Did you know?"**: she chose the black cover, and the box belongs where the hook's
-  'Did you know?' title sits (centred on it, just above the ball and her head; `v3` in cover.html), as a solid gold box with ink letters,
-  written as she typed it: **"Running"** (title case, not all caps).
+  Then **"Guna black. The box not there"** with a frame from Video 5 (its "Medical card Company" label). I first read "Here. Did you
+  know?" as "put the box where the hook's 'Did you know?' title sits" and made it a solid gold box there (`v3`), and wrote it "Running"
+  as she typed it. That was wrong: she said **"Not there"**, sent the Video 5 frame again, and wrote **"Here. Buat mcm ni"**. The "box" is a
+  **small rounded label in the top-left corner like "Medical card Company"** (left 58, top 57, 62 px tall, `v4` in cover.html): gold
+  with ink letters, "Running" in title case, on the black cover. When she sends a picture with a short note, the picture is the reference:
+  copy its placement and style first.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

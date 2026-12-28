@@ -39,6 +39,14 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 /* she wrote it "Running": title case, with letter-spacing for lowercase */
 .v3 .box{text-transform:none;letter-spacing:.06em;font-size:36px;padding:16px 38px 18px 40px}
 .v3 .box::after{content:'';position:absolute;inset:5px;border:1.2px solid rgba(17,16,14,.55);border-radius:3px}
+/* v4 — "Not there. Here. Buat mcm ni" (with her Video 5 frame, its "Medical card Company" label): the box is a small rounded
+   label in the TOP-LEFT corner, placed and sized like that one (left 58, top 57, 62 px tall), in gold with ink letters */
+.v4 .bgp{background:radial-gradient(120% 75% at 50% 42%,#1E1C18 0%,#121110 55%,#0B0A09 100%)}
+.v4 .grain{mix-blend-mode:screen;opacity:.22}
+.v4 .ht{background-image:radial-gradient(circle,rgba(201,166,100,.3) 0 2px,transparent 2.6px)}
+.v4 .sun{background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)}
+.v4 .box{left:58px;top:57px;transform:none;height:62px;display:flex;align-items:center;padding:0 31px 2px;border:0;border-radius:999px;
+  font:600 32px/1 'PJS';letter-spacing:.01em;text-transform:none;color:#11100E;background:linear-gradient(180deg,#E6CC8E 0%,#C9A664 100%)}
 .fg .bgp,.fg .grain,.fg .ht,.fg .sun{display:none}
 .bg .box{display:none}
 </style></head>
