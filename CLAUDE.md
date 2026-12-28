@@ -246,7 +246,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Cover images are SDR: tone-map her HLG frame with mobius at 140 nits (bright clean skin; hable at 203 read dull), soften a lamp glint,
   and keep grass out of the matte (cut along the head, darkened low in the frame where cutting leaves specks).
   Then **"Guna black. The box not there. Here. Did you know?"**: she chose the black cover, and the box belongs where the hook's
-  'Did you know?' title sits (centred on it, just above the ball and her head; `v3` in cover.html), as a solid gold box with ink letters.
+  'Did you know?' title sits (centred on it, just above the ball and her head; `v3` in cover.html), as a solid gold box with ink letters,
+  written as she typed it: **"Running"** (title case, not all caps).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
