@@ -74,6 +74,10 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 .v6 .dyk{display:block;position:absolute;inset:0;z-index:1}
 .v6 .dyk .a{top:524px}
 .v6 .dyk .b{top:596px}
+/* 'ig' = the IG feed cover (3:4, 1080x1440, the IG profile grid's shape): the same design, the scene (title, ball, dots, her) moved
+   up 290 px so it fits the shorter frame; the 'Running' label stays at the same top-left corner */
+body.ig{height:1440px}
+.ig .sun,.ig .ht,.ig .dyk{transform:translateY(-290px)}
 .fg .bgp,.fg .grain,.fg .ht,.fg .sun,.fg .dyk{display:none}
 .bg .box{display:none}
 </style></head>
@@ -81,5 +85,5 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 <div class="dyk"><div class="l a">Did you</div><div class="l b">know?</div></div><div class="sun"></div><div class="ht" style="left:560px;top:1180px;width:560px;height:560px"></div><div class="box">Running</div>
 <script>
 const q = new URLSearchParams(location.search);
-document.body.className = (q.get('v') || 'v1') + ' ' + (q.get('layer') || 'bg');
+document.body.className = (q.get('v') || 'v1') + ' ' + (q.get('layer') || 'bg') + (q.get('ig') ? ' ig' : '');
 </script></body></html>

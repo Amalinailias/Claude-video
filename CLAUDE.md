@@ -256,7 +256,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   with its bottom tucked behind the ball (`v5`). She answered with a screenshot of the video's hook (no words): she meant the text
   layered **as in the video**: in front of the ball and behind her (her head over the bottom of 'know?'), at the video's place
   (tops 524 / 596), the 'Running' label kept top-left (`v6`: `video15_cover_black_v6.jpg`). "Dkt blkg" can mean "behind her, by the
-  circle"; when a layering word is unclear, copy the layering of the frame of her video it comes from.
+  circle"; when a layering word is unclear, copy the layering of the frame of her video it comes from. But she then wrote **"Did you
+  know blkg gold circle"**: the `v5` layering (text behind the ball) was right after all. **"Can u kecikkan ratio to fit IG feed cover.
+  This one is for TikTok"**: two finals, the 9:16 one for TikTok (`video15_cover_tiktok_1080x1920.jpg`) and an **IG feed cover at 3:4,
+  1080x1440** (the IG profile grid's shape; `video15_cover_ig_feed_1080x1440.jpg`): the same design re-laid out, not a crop (the scene
+  moved up 290 px, the label kept top-left), so nothing is cut. Make covers in both sizes from now on.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

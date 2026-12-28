@@ -89,15 +89,20 @@ def crop_to_frame(x):
 
 IM, AM, ED = crop_to_frame(im), crop_to_frame(am), crop_to_frame(edge)
 IM = IM * (1 - ED[..., None]) + EDGE * ED[..., None]
-for v in ('v1', 'v2', 'v3', 'v4', 'v5', 'v6'):
+NAMES = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg', 'v3': 'video15_cover_black_v2.jpg',
+         'v4': 'video15_cover_black_v4.jpg', 'v5': 'video15_cover_tiktok_1080x1920.jpg', 'v6': 'video15_cover_black_v6.jpg',
+         'v5ig': 'video15_cover_ig_feed_1080x1440.jpg'}
+for v in NAMES:
     bg = cv2.imread(os.path.join(lay, f'{v}_bg.png'))[..., :3].astype(np.float32) / 255
-    sh0 = np.zeros_like(AM); sh0[18:, 8:] = AM[:-18, :-8]             # shadow offset (no wrap-round)
+    dy = 290 if v.endswith('ig') else 0                     # IG feed (3:4): the scene moved up 290 px, as in cover.html
+    am, imv = AM[dy:dy + bg.shape[0]], IM[dy:dy + bg.shape[0]]
+    sh0 = np.zeros_like(am); sh0[18:, 8:] = am[:-18, :-8]             # shadow offset (no wrap-round)
     shd = cv2.GaussianBlur(sh0, (0, 0), 20) * 0.34
     f = bg * (1 - shd[..., None])
-    f = f * (1 - AM[..., None]) + IM * AM[..., None]
+    f = f * (1 - am[..., None]) + imv * am[..., None]
     fg = cv2.imread(os.path.join(lay, f'{v}_fg.png'), cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
     f = fg[..., :3] * fg[..., 3:] + f * (1 - fg[..., 3:])
     o = (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8)
-    name = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg', 'v3': 'video15_cover_black_v2.jpg', 'v4': 'video15_cover_black_v4.jpg', 'v5': 'video15_cover_black_v5.jpg', 'v6': 'video15_cover_black_v6.jpg'}[v]
+    name = NAMES[v]
     cv2.imwrite(os.path.join(out, name), o, [cv2.IMWRITE_JPEG_QUALITY, 95])
     print('wrote', name)
