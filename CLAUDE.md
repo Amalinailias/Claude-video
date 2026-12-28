@@ -251,6 +251,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   **small rounded label in the top-left corner like "Medical card Company"** (left 58, top 57, 62 px tall, `v4` in cover.html): gold
   with ink letters, "Running" in title case, on the black cover. When she sends a picture with a short note, the picture is the reference:
   copy its placement and style first.
+  Then **"But. Letak did you know text dkt blkg circle"**: the hook's 'Did you' (ivory) + 'know?' (gold italic) back on the cover, centred
+  above the ball and drawn **behind the circle** (bg → text → ball → her), set 18 px higher than in the video so 'know?' still reads
+  with its bottom tucked behind the ball (`v5`, the final cover: `video15_cover_black_v5.jpg`).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

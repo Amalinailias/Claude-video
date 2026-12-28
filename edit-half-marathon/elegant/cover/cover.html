@@ -3,6 +3,7 @@
 <style>
 @font-face{font-family:'PJS';src:url(../gfx/fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
 @font-face{font-family:'PJS';src:url(../gfx/fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'ISerif';src:url(../gfx/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-style:italic}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:transparent}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'PJS';-webkit-font-smoothing:antialiased}
@@ -47,11 +48,26 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
 .v4 .sun{background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)}
 .v4 .box{left:58px;top:57px;transform:none;height:62px;display:flex;align-items:center;padding:0 31px 2px;border:0;border-radius:999px;
   font:600 32px/1 'PJS';letter-spacing:.01em;text-transform:none;color:#11100E;background:linear-gradient(180deg,#E6CC8E 0%,#C9A664 100%)}
-.fg .bgp,.fg .grain,.fg .ht,.fg .sun{display:none}
+/* v5 — "But. Letak did you know text dkt blkg circle": v4 + the hook's 'Did you know?' (same fonts and place as the video's hook),
+   drawn BEHIND the ball, so the ball (and her, in front of it) overlap the bottom of 'know?' */
+.v5 .bgp{background:radial-gradient(120% 75% at 50% 42%,#1E1C18 0%,#121110 55%,#0B0A09 100%)}
+.v5 .grain{mix-blend-mode:screen;opacity:.22}
+.v5 .ht{background-image:radial-gradient(circle,rgba(201,166,100,.3) 0 2px,transparent 2.6px)}
+.v5 .sun{background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)}
+.v5 .box{left:58px;top:57px;transform:none;height:62px;display:flex;align-items:center;padding:0 31px 2px;border:0;border-radius:999px;
+  font:600 32px/1 'PJS';letter-spacing:.01em;text-transform:none;color:#11100E;background:linear-gradient(180deg,#E6CC8E 0%,#C9A664 100%)}
+.dyk{display:none}
+.v5 .dyk{display:block}
+.dyk .l{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-family:'ISerif';font-style:italic;font-weight:400}
+.dyk .a{top:506px;font-size:62px;line-height:1.04;letter-spacing:-.005em;color:#EEE6D6}
+.dyk .b{top:578px;font-size:176px;line-height:.9;letter-spacing:-.03em;
+  background:linear-gradient(100deg,#8A672F 0%,#E8D197 22%,#B98F48 42%,#F4E3B4 62%,#A57E3C 82%,#E2C98D 100%);background-size:220% 100%;background-position:28% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.fg .bgp,.fg .grain,.fg .ht,.fg .sun,.fg .dyk{display:none}
 .bg .box{display:none}
 </style></head>
 <body><div class="bgp"></div><div class="grain"></div>
-<div class="sun"></div><div class="ht" style="left:560px;top:1180px;width:560px;height:560px"></div><div class="box">Running</div>
+<div class="dyk"><div class="l a">Did you</div><div class="l b">know?</div></div><div class="sun"></div><div class="ht" style="left:560px;top:1180px;width:560px;height:560px"></div><div class="box">Running</div>
 <script>
 const q = new URLSearchParams(location.search);
 document.body.className = (q.get('v') || 'v1') + ' ' + (q.get('layer') || 'bg');
