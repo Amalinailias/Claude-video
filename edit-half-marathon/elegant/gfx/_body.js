@@ -50,7 +50,7 @@
 
   // ---------------------------------------------------------------- building blocks
   // how a spoken word is printed on the poster (line:word, or *:word for every line)
-  const SHOW = { 'k2:Marathon': 'Marathon', 'k2:too!': 'too.', 'cg:Congratulations!': 'Congratulations.', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
+  const SHOW = { 'k2:Marathon': 'Marathon', 'k2:too!': '<i>too.</i>', 'cg:Congratulations!': 'Congratulations.', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
     '*:Marathon!': 'Marathon.', 'b2:MARATHONER!': 'Marathoner.', 'b2:dah': 'dah…' };
   const shown = w => { const a = SHOW[w.l + ':' + w.t], b = SHOW['*:' + w.t]; return a !== undefined ? a : (b !== undefined ? b : w.t); };
   const wspan = (w, cls = '') => `<span class="wm"><span class="w ${cls}" data-s="${w.s}" data-rr="inline-block">${shown(w)}</span></span>`;
@@ -116,8 +116,7 @@
         <div class="ht dk" style="left:640px;top:300px;width:520px;height:520px"></div></div>
       ${lab(80, 120, `N°0${i + 1} — Half Marathon`)}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'rl' + pj)}
       ${words(r.l2, 0, iH, 'it', 'left:84px;top:196px', w => (w.t === 'ALSO' ? 'caps' : ''))}
-      ${words(r.l2, iH, iH + 2, 'big', 'left:76px;top:262px;font-size:120px', 'gold')}
-      ${wr.length > iH + 2 ? words(r.l2, iH + 2, wr.length, 'big', 'left:80px;top:396px;font-size:96px;font-style:italic', 'gold') : ''}
+      ${words(r.l2, iH, wr.length, 'big', 'left:76px;top:262px;font-size:120px', 'gold')}
       <div class="abs" style="left:700px;top:1462px">${ring('sl' + pj, 'HALF MARATHON · 21.1 KM · HALF MARATHON · 21.1 KM · ')}</div>
       ${lab(80, 1840, 'Amalina Ilias')}${lab(80, 1840, `0${i + 1}`, true)}
     </div>`);

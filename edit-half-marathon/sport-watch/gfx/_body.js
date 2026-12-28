@@ -164,6 +164,7 @@
       const out1 = q.resT - 0.12, out = q.t1 - 0.18;
       if (t < q.t0 - 0.05 || t >= q.t1 + 0.05) {
         ['k', 'n', 'c', 'r', 'h', 'm'].forEach(s => { const e = $('q_' + s + q.id); if (e) e.style.display = 'none'; });
+        if (q.id === 'k') $('q_too').style.display = 'none';            // set on every frame (out-of-order workers)
         return;
       }
       ee($('q_k' + q.id), t, q.t0 + 0.04, out1, { dy: 24, din: 0.35, dout: 0.14 });
