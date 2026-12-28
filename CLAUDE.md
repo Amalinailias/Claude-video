@@ -260,7 +260,12 @@ These are standing preferences from the owner of this repo. Follow them for ever
   know blkg gold circle"**: the `v5` layering (text behind the ball) was right after all. **"Can u kecikkan ratio to fit IG feed cover.
   This one is for TikTok"**: two finals, the 9:16 one for TikTok (`video15_cover_tiktok_1080x1920.jpg`) and an **IG feed cover at 3:4,
   1080x1440** (the IG profile grid's shape; `video15_cover_ig_feed_1080x1440.jpg`): the same design re-laid out, not a crop (the scene
-  moved up 290 px, the label kept top-left), so nothing is cut. Make covers in both sizes from now on.
+  moved up 290 px, the label kept top-left), so nothing is cut. But then **"maintain ig guna 9:16 jugak"**: one 9:16 cover for both IG and
+  TikTok, and **"Dekatkan jarak antara did u know, my face, circle semua tu, dgn running box. Dont change the running position"**:
+  `v7` (`video15_cover_9x16_tiktok_ig.jpg`): the label unmoved; the ball, dot field and her scaled 1.153x about the title's top centre
+  and moved up (title top 524 -> 243, ~120 px under the label), the title at its own size, 'know?' still tucked behind the ball. Scaling
+  (not only moving) keeps her body reaching the bottom edge; moving alone would leave her cut off in a straight line above it. In the
+  bigger picture, grass between her arm and body shows: fill such a patch from her dark top round it, and only grey lone green specks.
   "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
   26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 

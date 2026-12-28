@@ -78,6 +78,18 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:'P
    up 290 px so it fits the shorter frame; the 'Running' label stays at the same top-left corner */
 body.ig{height:1440px}
 .ig .sun,.ig .ht,.ig .dyk{transform:translateY(-290px)}
+/* v7 — "Dekatkan jarak antara Did you know, my face, circle semua tu, dengan running box. Dont change the running position. 9:16":
+   v5 with the scene closer to the label: ball, dot field and her scaled 1.153 about (540, 524) and moved up (title top 524 -> 234);
+   the title keeps its size, 122 / 194 px above the ball's top as in v5, so 'know?' is still tucked behind the circle */
+.v7 .bgp{background:radial-gradient(120% 75% at 50% 42%,#1E1C18 0%,#121110 55%,#0B0A09 100%)}
+.v7 .grain{mix-blend-mode:screen;opacity:.22}
+.v7 .ht{background-image:radial-gradient(circle,rgba(201,166,100,.3) 0 2px,transparent 2.6px);left:563px !important;top:990px !important;width:646px !important;height:646px !important}
+.v7 .sun{left:67px;top:437px;width:946px;height:946px;background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)}
+.v7 .box{left:58px;top:57px;transform:none;height:62px;display:flex;align-items:center;padding:0 31px 2px;border:0;border-radius:999px;
+  font:600 32px/1 'PJS';letter-spacing:.01em;text-transform:none;color:#11100E;background:linear-gradient(180deg,#E6CC8E 0%,#C9A664 100%)}
+.v7 .dyk{display:block}
+.v7 .dyk .a{top:243px}
+.v7 .dyk .b{top:315px}
 .fg .bgp,.fg .grain,.fg .ht,.fg .sun,.fg .dyk{display:none}
 .bg .box{display:none}
 </style></head>

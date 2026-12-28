@@ -65,37 +65,55 @@ lime = ((hv[..., 0] >= 26) & (hv[..., 0] < 36)).astype(np.float32) * np.clip((hv
 GREEN_LOW = np.clip(green + cv2.GaussianBlur(cv2.dilate(lime, np.ones((3, 3), np.uint8)), (0, 0), 1.0), 0, 1) * (1 - TOPZ)
 m = cv2.GaussianBlur(np.clip(m, 0, 1), (0, 0), 1.0)
 
-s, cx, bottom = 1.05, 540, 1990
-sw, sh = int(W * s), int(H * s)
 if GREEN_LOW.max() > 0:
+    # where grass shows as a patch (between her arm and body), fill it with her dark top from round it (a normalised blur that
+    # leaves the green pixels out); lone green specks elsewhere are only made grey (darkening them left black dots)
+    dens = cv2.GaussianBlur(GREEN_LOW, (0, 0), 5)
+    patch = cv2.GaussianBlur(cv2.dilate(np.clip((dens - 0.12) / 0.12, 0, 1), np.ones((9, 9), np.uint8)), (0, 0), 3)
     gl = cv2.resize(GREEN_LOW, (W * K4, H * K4), interpolation=cv2.INTER_LINEAR)[..., None]
-    dark = np.repeat(sdr.mean(2, keepdims=True), 3, 2) * 0.35
-    sdr = sdr * (1 - gl) + dark * gl
-im = cv2.resize(sdr, (sw, sh), interpolation=cv2.INTER_AREA)
-a = cv2.resize(m, (sw, sh), interpolation=cv2.INTER_AREA)
-a2 = np.clip(cv2.GaussianBlur(cv2.dilate((a > 0.5).astype(np.uint8), np.ones((13, 13), np.uint8)).astype(np.float32), (0, 0), 1.5), 0, 1)
-am = np.maximum(a, a2)
-edge = np.clip(a2 - a, 0, 1) / np.maximum(am, 1e-4)
-x0, y0 = int(round(cx - sw / 2)), int(round(bottom - sh))
+    pt = cv2.resize(patch, (W * K4, H * K4), interpolation=cv2.INTER_LINEAR)[..., None]
+    keep = 1 - np.clip(gl + pt, 0, 1)
+    fill = cv2.GaussianBlur(sdr * keep, (0, 0), 18 * K4) / np.maximum(cv2.GaussianBlur(keep, (0, 0), 18 * K4)[..., None], 1e-3)
+    grey = np.repeat(sdr.mean(2, keepdims=True), 3, 2)
+    sdr = sdr * (1 - gl) + grey * gl
+    sdr = sdr * (1 - pt) + fill * pt
 EDGE = np.array([226, 238, 244], np.float32) / 255           # warm white rim (BGR), as the video
 
 
-def crop_to_frame(x):
-    full = np.zeros((H, W) + x.shape[2:], np.float32)
-    fx0, fy0, fx1, fy1 = max(0, x0), max(0, y0), min(W, x0 + sw), min(H, y0 + sh)
-    full[fy0:fy1, fx0:fx1] = x[fy0 - y0:fy1 - y0, fx0 - x0:fx1 - x0]
-    return full
+def place(s, cx, bottom):
+    """her cut-out at scale s (of the 1080x1920 frame), centred on cx, bottom edge at y = bottom: (picture, alpha) in the frame"""
+    sw, sh = int(W * s), int(H * s)
+    im = cv2.resize(sdr, (sw, sh), interpolation=cv2.INTER_AREA if sw <= sdr.shape[1] else cv2.INTER_CUBIC)
+    a = cv2.resize(m, (sw, sh), interpolation=cv2.INTER_LINEAR)
+    k = max(3, int(round(13 * s / 1.05)) | 1)
+    a2 = np.clip(cv2.GaussianBlur(cv2.dilate((a > 0.5).astype(np.uint8), np.ones((k, k), np.uint8)).astype(np.float32), (0, 0), 1.5 * s / 1.05), 0, 1)
+    am = np.maximum(a, a2)
+    edge = np.clip(a2 - a, 0, 1) / np.maximum(am, 1e-4)
+    x0, y0 = int(round(cx - sw / 2)), int(round(bottom - sh))
+
+    def crop_to_frame(x):
+        full = np.zeros((H, W) + x.shape[2:], np.float32)
+        fx0, fy0, fx1, fy1 = max(0, x0), max(0, y0), min(W, x0 + sw), min(H, y0 + sh)
+        full[fy0:fy1, fx0:fx1] = x[fy0 - y0:fy1 - y0, fx0 - x0:fx1 - x0]
+        return full
+
+    IM, AM, ED = crop_to_frame(im), crop_to_frame(am), crop_to_frame(edge)
+    return IM * (1 - ED[..., None]) + EDGE * ED[..., None], AM
 
 
-IM, AM, ED = crop_to_frame(im), crop_to_frame(am), crop_to_frame(edge)
-IM = IM * (1 - ED[..., None]) + EDGE * ED[..., None]
+# v7 ("dekatkan jarak … dengan running box", 9:16, label unmoved): the scene scaled K7 about the title's top centre (540, 524) and
+# moved up so 'Did you' sits ~120 px under the label; her bottom edge still reaches past the frame (no cut-off body)
+K7, T7 = 1.153, 234
+PLACE = {'v7': (1.05 * K7, 540, T7 + K7 * (1990 - 524))}
+IM, AM = place(1.05, 540, 1990)
 NAMES = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg', 'v3': 'video15_cover_black_v2.jpg',
          'v4': 'video15_cover_black_v4.jpg', 'v5': 'video15_cover_tiktok_1080x1920.jpg', 'v6': 'video15_cover_black_v6.jpg',
-         'v5ig': 'video15_cover_ig_feed_1080x1440.jpg'}
+         'v5ig': 'video15_cover_ig_feed_1080x1440.jpg', 'v7': 'video15_cover_9x16_v7.jpg'}
 for v in NAMES:
     bg = cv2.imread(os.path.join(lay, f'{v}_bg.png'))[..., :3].astype(np.float32) / 255
     dy = 290 if v.endswith('ig') else 0                     # IG feed (3:4): the scene moved up 290 px, as in cover.html
-    am, imv = AM[dy:dy + bg.shape[0]], IM[dy:dy + bg.shape[0]]
+    IMv, AMv = place(*PLACE[v]) if v in PLACE else (IM, AM)
+    am, imv = AMv[dy:dy + bg.shape[0]], IMv[dy:dy + bg.shape[0]]
     sh0 = np.zeros_like(am); sh0[18:, 8:] = am[:-18, :-8]             # shadow offset (no wrap-round)
     shd = cv2.GaussianBlur(sh0, (0, 0), 20) * 0.34
     f = bg * (1 - shd[..., None])
