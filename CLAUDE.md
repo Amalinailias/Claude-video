@@ -234,6 +234,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   doing" (Dataran Mahkota and Orang Lidi), "2 kali je", "…too", "Tahniah!" after MARATHONER, "Ha! Mana satu route… untuk buat LSD training?".
   Whisper ran ~0.45 s early again (the quiet "Ha!" only showed in short passes): line spans from the raw envelope, `tools/vo15c.py`.
   When a longer voiceover makes a part outlast its clip, make that print a still photo (`still: true`) instead of letting it freeze mid-play.
+  v6 **"Besarkan suara. Tukar background sounds. Tema bunyi sama. Ceptkn sikit."**: `tools/vo15d.py` plays her voice 1.15x after the hook
+  (atempo pieces cut in pauses; the punchline "ENTITLED AS A MARATHONER" stays 1.0x, at 1.15x Whisper heard "hentai jelazah"), adds a second
+  compressor (voice -12 LUFS, was -14) and a light gate for the room hiss; mix at `MIX_LUFS=-10` (was -12) with the song 10 dB under her
+  voice in the band (was 8.5). New song in the same theme: `elegant/music15e2.py` (F major vi-IV-I-V, plucked-harp hook, 3-3-2 piano,
+  pop-anthem groove, snare-roll builds, 124 BPM). "Tema bunyi sama" = same mood and genre, new melody/key/groove.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

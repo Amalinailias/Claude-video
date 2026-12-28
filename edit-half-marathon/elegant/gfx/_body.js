@@ -312,7 +312,8 @@
   // voiceover 3: Orang Lidi runs 8.2 s and the clip only 7.05 s, so the second print is a still photo (no frozen frame mid-play)
   card('o2', 'IMG_6021', 1.0 + dur('o1'), Object.assign({}, SMALL, { still: true }));
   // Route Kucing: 0-3.6 s skyline, 4-7.6 s points at her shoes (skipped), 7.6-10.9 skyline + road, 11-14.3 the twist's part
-  card('k1', 'IMG_5087', 0.0, PRINT, [3.4, 'IMG_5087', 7.6]);
+  // v6 (1.15x): the line is only 3.24 s, so no cut inside the print when it would land in the push-out (a 1-frame flash)
+  card('k1', 'IMG_5087', 0.0, PRINT, dur('k1') > 3.5 ? [3.4, 'IMG_5087', 7.6] : undefined);
   const k2s = 7.6 + dur('k1') - 3.4 + TD / 2;
   card('k2', 'IMG_5087', k2s + TD / 2, SMALL, [Math.max(0.5, 10.85 - k2s - TD / 2), 'IMG_5087', 10.85, { still: true }]);
   card('b1', 'IMG_5087', 10.6, PRINT);                               // ends by 14.27 s (the clip's end) as the poster pushes out
