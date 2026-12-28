@@ -56,7 +56,7 @@
   const easeCount = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
   // ---------------------------------------------------------------- word blocks (each word appears as she says it)
-  const SHOW = { 'h1:know,': 'know?', 't1:Merdeka,': 'Merdeka', 'd1:Mahkota': 'Mahkota', 'd1:Gudang,': 'Gudang', 'o1:Lidi,': 'Lidi', 'o1:Puteri,': 'Puteri',
+  const SHOW = { 't1:Merdeka,': 'Merdeka', 'd1:Mahkota': 'Mahkota', 'd1:Gudang,': 'Gudang', 'o1:Lidi,': 'Lidi', 'o1:Puteri,': 'Puteri',
     'k1:JB,': 'JB', 'b1:Kucing,': 'Kucing', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja', 'b2:dah': 'dah…' };
   const shown = w => { const a = SHOW[w.l + ':' + w.t], b = SHOW['*:' + w.t]; return a !== undefined ? a : (b !== undefined ? b : w.t); };
   const wspan = (w, cls = '') => `<span class="wm"><span class="w ${cls}" data-s="${w.s}" data-rr="inline-block">${shown(w)}</span></span>`;
@@ -134,10 +134,10 @@
   const TAPES = ['#F7A8C8', '#BFD7FF', '#FFE07A', '#B9EBC8', '#FFC69A', '#D9C6FF'];
   const tapeEl = (id, col) => `<div class="tape" id="${id}" data-rr="block" style="background-color:${col}"></div>`;
   const tapesFor = (p, i) => CUTS.map((c, j) => (c.p === p && c.kind === 'card' ? tapeEl(`tp${j}a`, TAPES[(i + j) % 6]) + tapeEl(`tp${j}b`, TAPES[(i + j + 2) % 6]) : '')).join('');
-  // P0 hook — 'Did you know?' + her cut-out sticker; 'know?' sits behind her
+  // P0 hook — voiceover 2: 'Tak rasa' + 'pelik ke?' (behind her cut-out sticker); was 'Did you know?'
   add(`<div class="pg" id="g0">
     <div class="behindonly"><div class="paper"></div>${spiral()}
-      ${words('h1', 2, 3, 'bigs', 'left:0;right:0;text-align:center;top:520px;font-size:250px;font-style:italic')}</div>
+      ${words('h1', 2, 4, 'bigs', 'left:0;right:0;text-align:center;top:540px;font-size:220px;font-style:italic')}</div>
     ${hd(80, 140, 'Running journal')}${hd(80, 140, 'Amalina Ilias', true)}
     ${words('h1', 0, 2, 'it', 'left:0;right:0;text-align:center;top:420px;font-size:78px')}
     ${star(150, 520, 70, '#FF2DAA', 'h_s1')}${star(880, 470, 54, '#7BC800', 'h_s2')}${star(905, 780, 40, '#B86BFF', 'h_s3')}
@@ -161,7 +161,8 @@
       ${tally('ty' + r.p, r.n, 92, 1530)}
       ${words(r.l2, 0, iH, 'it', 'left:80px;top:1650px;font-size:52px')}
       <div class="hl" id="hh${r.p}" style="left:70px;top:1742px;height:64px;background:${hexA(r.col, 0.42)}"></div>
-      ${words(r.l2, iH, wr.length, 'nm', 'left:80px;top:1716px;font-size:92px', 'hm' + r.p)}
+      ${words(r.l2, iH, iH + 2, 'nm', 'left:80px;top:1716px;font-size:92px', 'hm' + r.p)}
+      ${wr.length > iH + 2 ? words(r.l2, iH + 2, wr.length, 'bigs', `left:600px;top:1572px;font-size:104px;font-style:italic;color:${RED};transform:rotate(-8deg);transform-origin:0 100%`) : ''}
       <div class="abs emo" id="md${r.p}" data-rr="block" style="left:880px;top:1640px;font-size:140px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))">🏅</div>
       <div class="stamp" id="st${r.p}" data-rr="block" style="left:600px;top:420px"><b>21.1 KM</b><span>HALF MARATHON ✓</span></div>
       ${i === 3 ? `<div class="note" id="note" data-rr="flex" style="left:260px;top:620px">${words('b0', 0, 1, 'bigs', 'position:relative;font-style:italic;font-size:180px').replace('position:absolute;', '')}</div>` : ''}
@@ -188,10 +189,11 @@
       ${words('b2', iM, iM + 1, 'nm', 'left:80px;top:1736px;font-size:100px', 'hm5')}
       <div class="abs emo" id="md5" data-rr="block" style="left:880px;top:1630px;font-size:140px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))">🏆</div>
       <div class="stamp" id="st5" data-rr="block" style="left:560px;top:420px"><b>42.2 KM</b><span>FULL MARATHON ✓</span></div>
+      <div class="note" id="note2" data-rr="flex" style="left:220px;top:1000px;width:680px;height:250px">${words('cg', 0, 1, 'bigs', 'position:relative;font-style:italic;font-size:80px').replace('position:absolute;', '')}<span class="emo" style="font-size:70px;margin-left:14px">🎉</span></div>
       <div class="abs" id="cfw" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>
     </div>`);
   }
-  // P6 CTA — 'Mana satu route yang korang suka untuk complete your LSD training?' + her 4 route stickers / 'Comment dekat bawah!'
+  // P6 CTA — 'Ha! Mana satu route yang korang suka untuk complete korang punya LSD training?' + her 4 route stickers / 'Comment dekat bawah!'
   const MXY = [[90, 560, -2], [570, 560, 2], [90, 900, 1.5], [570, 900, -2]];
   const NMS = ['Taman Merdeka', 'Dataran Mahkota', 'Orang Lidi', 'Route Kucing'];
   {
@@ -299,7 +301,7 @@
     });
     if (onP(0, t)) {
       [['h_s1', 0.2], ['h_s2', 0.35], ['h_s3', 0.5]].forEach(([id, d], k) => {
-        const e = $(id), a = E.outBack(P(t, WF('h1', 'know') + d - 0.3, 0.4));
+        const e = $(id), a = E.outBack(P(t, WF('h1', 'pelik') + d - 0.3, 0.4));
         e.style.transform = `scale(${Math.max(0, a).toFixed(4)}) rotate(${(t * 40 * (k % 2 ? -1 : 1)).toFixed(1)}deg)`;
       });
     }
@@ -336,6 +338,10 @@
       swipe('hh5', t, MAR + 0.1);
       stampAt('st5', t, MAR + 0.1, -12);
       stick($('md5'), t, MAR + 0.3, 'rotate(-8deg)');
+      {                                                                  // voiceover 2: 'Congratulations!' sticky note
+        const el = $('note2'), a = P(t, LS('cg') - 0.06, 0.3);
+        if (show(el, a > 0 ? 1 : 0)) el.style.transform = `rotate(${(4 - 4 * (1 - E.outCubic(a))).toFixed(2)}deg) scale(${(1 + 0.3 * (1 - E.outBack(a))).toFixed(4)})`;
+      }
       const ft = t - MAR;
       CF.forEach((f, k) => {
         const e = $('cf' + k);

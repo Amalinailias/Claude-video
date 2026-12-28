@@ -117,3 +117,14 @@ runs >= 0.9 s (from 'loop' at the earliest). Clip timing on her pace: Taman Merd
   changes: 7410 on 'you ALSO', 5087 7.6 s on k2, 5080 on b2), her route as a die-cut sticker, the number + tally marks (one per loop,
   a half stroke for .5; the twist adds 2 in red), a red '21.1 KM' stamp + 🏅, a yellow 'But…' sticky note, '42.2 KM' + gold
   MARATHONER + paper confetti, a CTA page of route stickers and a drawn arrow. Song: `BPM=122 music12.py`.
+
+**Voiceover 2** ("Tak pelik ke.mov", 44.6 s; "Change text accordingly"), as she says it:
+Tak rasa pelik ke? / Kalau you run loop Taman Merdeka 21 kali, you are actually doing Half Marathon. / Kalau you run loop Dataran
+Mahkota Pasir Gudang 10.5 kali, you ALSO are actually doing Half Marathon. / Kalau you run loop Orang Lidi, Iskandar Puteri 4 kali je,
+you are actually doing Half Marathon. / Kalau you run loop Route Kucing JB 2 kali sahaja, you are actually doing Half Marathon too! /
+But… kalau you run loop Route Kucing 4 kali, you sebenarnya dah ENTITLED AS A MARATHONER! Congratulations! / Ha! Mana satu route yang
+korang suka untuk complete korang punya LSD training? Comment dekat bawah!
+Text changes in all 4 designs: hook 'tak rasa PELIK KE? 🤔' (elegant / journal: 'Tak rasa' + 'pelik ke?' behind her), 'you ALSO are
+actually doing', Orang Lidi without 'also', 'too!' on Route Kucing JB (casual / watch: a sticker; elegant: 'too.' under the title;
+journal: a red handwritten 'too!'), 'Congratulations!' (casual: a sticker; watch: a second toast 'CONGRATULATIONS! · NEW BADGE';
+elegant: a serif line under Marathoner; journal: a yellow sticky note), 'Ha!' back on the CTA, 'untuk complete korang punya'.

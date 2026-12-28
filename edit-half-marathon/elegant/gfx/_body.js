@@ -50,7 +50,7 @@
 
   // ---------------------------------------------------------------- building blocks
   // how a spoken word is printed on the poster (line:word, or *:word for every line)
-  const SHOW = { 'h1:know,': 'know?', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
+  const SHOW = { 'k2:Marathon': 'Marathon', 'k2:too!': 'too.', 'cg:Congratulations!': 'Congratulations.', 't1:Merdeka': 'Merdeka,', 'd1:PG': 'PG,', 'b1:Kucing': 'Kucing,', '*:kali,': 'kali', '*:je,': 'je', '*:sahaja,': 'sahaja',
     '*:Marathon!': 'Marathon.', 'b2:MARATHONER!': 'Marathoner.', 'b2:dah': 'dah…' };
   const shown = w => { const a = SHOW[w.l + ':' + w.t], b = SHOW['*:' + w.t]; return a !== undefined ? a : (b !== undefined ? b : w.t); };
   const wspan = (w, cls = '') => `<span class="wm"><span class="w ${cls}" data-s="${w.s}" data-rr="inline-block">${shown(w)}</span></span>`;
@@ -82,12 +82,12 @@
   // POSTERS
   // =====================================================================
   const HC = PST[1][0];
-  // P0 hook — ink, gold sun, 'know?' behind her cut-out (IMG_7312, in colour)
+  // P0 hook — ink, gold sun, voiceover 2: 'Tak rasa' + 'pelik ke?' behind her cut-out (IMG_7312, in colour; was 'Did you know?')
   add(`<div class="pst dark" id="p0">
     <div class="behindonly"><div class="bgp"></div><div class="grain"></div>
       <div class="abs" id="h_sun" data-rr="block" style="left:130px;top:700px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F1DEAA 0%,#C9A664 46%,#8E6B34 100%)"></div>
       <div class="ht dk" style="left:560px;top:1180px;width:560px;height:560px"></div>
-      ${words('h1', 2, 3, 'big', 'left:0;right:0;text-align:center;top:596px;font-size:176px;font-style:italic', 'gold')}</div>
+      ${words('h1', 2, 4, 'big', 'left:0;right:0;text-align:center;top:596px;font-size:176px;font-style:italic', 'gold')}</div>
     ${lab(80, 120, 'Amalina Ilias')}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'h_r')}
     ${words('h1', 0, 2, 'it', 'left:0;right:0;text-align:center;top:524px;font-size:62px')}
   </div>`);
@@ -116,7 +116,8 @@
         <div class="ht dk" style="left:640px;top:300px;width:520px;height:520px"></div></div>
       ${lab(80, 120, `N°0${i + 1} — Half Marathon`)}${lab(80, 120, '21.1 KM', true)}${rule(80, 160, 920, 'rl' + pj)}
       ${words(r.l2, 0, iH, 'it', 'left:84px;top:196px', w => (w.t === 'ALSO' ? 'caps' : ''))}
-      ${words(r.l2, iH, wr.length, 'big', 'left:76px;top:262px;font-size:120px', 'gold')}
+      ${words(r.l2, iH, iH + 2, 'big', 'left:76px;top:262px;font-size:120px', 'gold')}
+      ${wr.length > iH + 2 ? words(r.l2, iH + 2, wr.length, 'big', 'left:80px;top:396px;font-size:96px;font-style:italic', 'gold') : ''}
       <div class="abs" style="left:700px;top:1462px">${ring('sl' + pj, 'HALF MARATHON · 21.1 KM · HALF MARATHON · 21.1 KM · ')}</div>
       ${lab(80, 1840, 'Amalina Ilias')}${lab(80, 1840, `0${i + 1}`, true)}
     </div>`);
@@ -147,21 +148,23 @@
       ${words('b2', 0, iE, 'it', 'left:84px;top:1290px;font-size:50px')}
       ${words('b2', iE, iM, 'caps', 'left:88px;top:1374px;font-size:28px')}
       ${words('b2', iM, iM + 1, 'big', 'left:74px;top:1420px;font-size:136px', 'gold')}
+      ${words('cg', 0, 1, 'it', 'left:84px;top:1600px;font-size:66px')}
       <div class="abs" style="left:700px;top:150px">${ring('sl11', 'FULL MARATHON · 42.2 KM · FULL MARATHON · 42.2 KM · ')}</div>
       <div class="flash" id="flash"></div>
       <div class="abs" id="flk" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden"></div>
       ${lab(80, 1840, 'Amalina Ilias')}</div>`);
   }
-  // P12 CTA — 'Ha! Mana satu route yang korang suka untuk complete your LSD training?' + her 4 route prints
+  // P12 CTA — 'Ha! Mana satu route yang korang suka untuk complete korang punya LSD training?' ('Ha!' is back in voiceover 2) + her 4 route prints
   {
     const ws = WL['c1'], iM = wIdx('c1', 'mana'), iU = wIdx('c1', 'untuk'), iL = wIdx('c1', 'lsd');
     const MINI = [['tm', 'Taman Merdeka', '21×'], ['dm', 'Dataran Mahkota', '10.5×'], ['ol', 'Orang Lidi', '4×'], ['rk', 'Route Kucing', '2×']];
-    const XY = [[118, 520], [590, 520], [118, 1110], [590, 1110]];
+    const XY = [[118, 596], [590, 596], [118, 1176], [590, 1176]];
     add(`<div class="pst light" id="p12"><div class="behindonly"><div class="bgp"></div><div class="grain"></div></div>
       ${lab(80, 120, 'LSD Training')}${lab(80, 120, '04 Routes', true)}${rule(80, 160, 920, 'rl12')}
-      ${words('c1', iM, iU, 'it', 'left:84px;top:200px;font-size:50px')}
-      ${words('c1', iU, iL, 'it', 'left:84px;top:258px;font-size:50px')}
-      ${words('c1', iL, ws.length, 'big', 'left:76px;top:322px;font-size:104px', 'gold')}
+      ${words('c1', 0, iM, 'big', 'left:76px;top:192px;font-style:italic;font-size:100px')}
+      ${words('c1', iM, iU, 'it', 'left:84px;top:300px;font-size:44px')}
+      ${words('c1', iU, iL, 'it', 'left:84px;top:352px;font-size:44px')}
+      ${words('c1', iL, ws.length, 'big', 'left:76px;top:410px;font-size:104px', 'gold')}
       ${MINI.map(([k, nm, c], j) => `<div class="mini" id="mn${j}" data-rr="block" style="left:${XY[j][0]}px;top:${XY[j][1]}px">
         <div class="p"><img src="${RT.routes[k].img}"><svg viewBox="0 0 ${RT.tw} ${RT.th}" width="354" height="${(354 * RT.th / RT.tw).toFixed(1)}" preserveAspectRatio="none">
         <path d="${pathD(k)}" fill="none" stroke="#C9A664" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>

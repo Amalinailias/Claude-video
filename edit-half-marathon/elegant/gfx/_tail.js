@@ -7,8 +7,8 @@
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g]);
   const invEase = y => (y < 0.5 ? Math.cbrt(y / 4) : 1 - Math.cbrt(2 - 2 * y) / 2);
   // HOOK
-  q(0.0, 'shimmer', -19); q(WF('h1', 'did') - 0.04, 'swipe', -20);
-  q(WF('h1', 'know') - 0.42, 'shock_big', -9); q(WF('h1', 'know') - 0.02, 'boom', -11); q(WF('h1', 'know') + 0.03, 'sparkle_up', -18);
+  q(0.0, 'shimmer', -19); q(WF('h1', 'tak') - 0.04, 'swipe', -20);
+  q(WF('h1', 'pelik') - 0.42, 'shock_big', -9); q(WF('h1', 'pelik') - 0.02, 'boom', -11); q(WF('h1', 'pelik') + 0.03, 'sparkle_up', -18);
   // pushes between posters
   PST.forEach(([a], i) => { if (i) q(a - TD / 2 + 0.02, 'swipe', -17); });
   // ROUTES

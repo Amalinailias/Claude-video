@@ -220,6 +220,14 @@ These are standing preferences from the owner of this repo. Follow them for ever
   to 21.10 / 42.20, achievement toast, ⏸ pause screen on "But…", a workout-history CTA; compose8.py, `BPM=128 ANTHEM=1 music12.py`) and
   design 4 `journal/` (dot-grid notebook pages that flip up, her clips as taped polaroids that drop on, route stickers, tally marks per
   loop, red rubber stamps, a "But…" sticky note; `journal15.py`, `BPM=122 music12.py`). Both without SFX, song ~8.5 dB under her voice.
+  Then a **second voiceover** ("Tak pelik ke.mov", a CapCut export: check such a file has only her voice, no CapCut music/SFX)
+  with changed words: hook "Tak rasa pelik ke?", "you also are actually doing", "…Half Marathon too!", a new "Congratulations!", "Ha!"
+  back, "untuk complete korang punya" ("Change text accordingly"): all 4 designs re-timed (`tools/vo15b.py`), text changed to her words
+  ("tak rasa PELIK KE? 🤔", a "too! 🙌" sticker, a Congratulations sticker / toast / line / sticky note per design). Whisper ran
+  0.4-0.5 s early on this recording, even per line (its first word starts in the padding): each line's span comes from the pauses on
+  the raw envelope (checked by transcribing the pieces), Whisper's words mapped linearly into it. Her room was noisier (pauses at
+  -40 dB): `afftdn=nr=12:nf=-28` + a soft gate. In `mix12.py`, MUSIC_UNDER is subtracted from the voice level, so a more negative
+  value makes the song LOUDER (casual: -9.6 → -11 for 8.5 dB under in the band).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

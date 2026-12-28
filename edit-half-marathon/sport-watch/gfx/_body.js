@@ -44,7 +44,7 @@
     r.c1 = WF(r.l1, r.numW) + 0.12;
     r.c0 = Math.max(WF(r.l1, 'loop'), Math.min(WF(r.l1, r.placeW) + 0.3, r.c1 - 0.9));
     r.hm = WF(r.l2, 'half');
-    r.res = WL[r.l2].slice(0, WL[r.l2].findIndex(w => norm(w.t).startsWith('half'))).map(w => w.t).join(' ');   // 'you are also actually doing'
+    r.res = WL[r.l2].slice(0, WL[r.l2].findIndex(w => norm(w.t).startsWith('half'))).map(w => w.t).join(' ');   // as she says it: 'you ALSO are actually doing'
   });
   const TW0 = CUT('b0'), TW1 = CUT('b1'), TW2 = CUT('c1');
   const TC0 = WF('b1', 'loop') - 0.05, TC1 = WF('b1', '4') + 0.12;
@@ -104,7 +104,8 @@
   </div>`);
   add(`<div id="toast" data-rr="flex"><div class="ic"><span class="emo" id="to_e">🏅</span></div><div class="tx"><b id="to_b">HALF MARATHON</b><span id="to_s">21.1 KM · DONE ✓</span></div></div>`);
   const TOASTS = R.map(r => [r.hm - 0.05, r.t1 - 0.2, '🏅', 'HALF MARATHON', '21.1 KM · DONE ✓'])
-    .concat([[MAR - 0.05, TW2 - 0.2, '🏆', 'FULL MARATHON', '42.2 KM · MARATHONER ✓']]);
+    .concat([[MAR - 0.05, LS('cg') - 0.08, '🏆', 'FULL MARATHON', '42.2 KM · MARATHONER ✓'],
+      [LS('cg') - 0.06, TW2 - 0.2, '🎉', 'CONGRATULATIONS!', 'NEW BADGE · MARATHONER 🏆']]);       // voiceover 2: 'Congratulations!'
   function renderTop(t) {
     let tst = null; TOASTS.forEach(x => { if (t >= x[0] && t < x[1]) tst = x; });
     const fo = onFoot(t);
@@ -121,20 +122,20 @@
   }
 
   // =====================================================================
-  // HOOK — 'did you KNOW? 🤔' behind her
+  // HOOK — voiceover 2: 'tak rasa PELIK KE? 🤔' behind her (was 'did you KNOW?')
   // =====================================================================
   add(`<div id="hk" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <div class="behindonly abs" style="left:0;top:0;width:1080px;height:1920px">
-      ${center(`<span class="ke" style="font-size:100px" id="h_a1" data-rr="inline-block">did you</span>`, 380, 'h_a1w')}
-      ${center(`<span class="kb" style="font-size:156px;color:${R[0].col};-webkit-text-stroke:5px ${NAVY}" id="h_a2" data-rr="inline-block">KNOW? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 484, 'h_a2w')}
+      ${center(`<span class="ke" style="font-size:100px" id="h_a1" data-rr="inline-block">tak rasa</span>`, 380, 'h_a1w')}
+      ${center(`<span class="kb" style="font-size:132px;color:${R[0].col};-webkit-text-stroke:5px ${NAVY}" id="h_a2" data-rr="inline-block">PELIK KE? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 490, 'h_a2w')}
     </div>
   </div>`);
   function renderHook(t) {
     const on = t < HC + 0.05;
     $('hk').style.display = on ? '' : 'none';
     if (!on) return;
-    ee($('h_a1'), t, WF('h1', 'did') - 0.05, HC - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
-    pop($('h_a2'), t, WF('h1', 'know') - 0.04, { from: 1.55, d: 0.42, rot: -5, tout: HC - 0.16, dout: 0.16 });
+    ee($('h_a1'), t, WF('h1', 'tak') - 0.05, HC - 0.16, { dy: 26, din: 0.35, dout: 0.16 });
+    pop($('h_a2'), t, WF('h1', 'pelik') - 0.04, { from: 1.55, d: 0.42, rot: -5, tout: HC - 0.16, dout: 0.16 });
   }
 
   // =====================================================================
@@ -152,6 +153,7 @@
     ${center(`<span class="chip" id="q_c${q.id}" data-rr="inline-flex">${q.chip}</span>`, 422, `q_c${q.id}w`)}
     ${center(`<span class="ke" id="q_r${q.id}" data-rr="inline-block">${q.res}</span>`, 236, `q_r${q.id}w`)}
     ${q.mid ? center(`<span class="kb" style="font-size:74px" id="q_m${q.id}" data-rr="inline-block">${q.mid}</span>`, 302, `q_m${q.id}w`) : ''}
+    ${q.id === 'k' ? center(`<span class="stk ac" id="q_too" data-rr="inline-flex" style="--ac:${q.col};font-size:52px"><i style="font:italic 400 60px/1 'ISerif'">too!</i> <span class="emo">🙌</span></span>`, 420, 'tooWrap') : ''}
     ${center(`<span class="kb" style="font-size:${q.mid ? 104 : 100}px;color:${q.mid ? GOLD : q.col};-webkit-text-stroke:5px ${NAVY}" id="q_h${q.id}" data-rr="inline-block">${q.big}${q.mid ? ' <span class="emo" style="-webkit-text-stroke:0">🏆</span>' : ''}</span>`, q.mid ? 392 : 300, `q_h${q.id}w`)}`).join('')}
   </div>`);
   function renderRt(t) {
@@ -170,6 +172,7 @@
       ee($('q_r' + q.id), t, q.resT - 0.02, out, { dy: 24, din: 0.35, dout: 0.16 });
       if (q.mid) pop($('q_m' + q.id), t, q.midT - 0.04, { from: 1.4, d: 0.4, rot: -2, tout: out, dout: 0.16 });
       const h = pop($('q_h' + q.id), t, q.bigT - 0.04, { from: q.mid ? 2.0 : 1.6, d: 0.45, rot: -4, tout: out, dout: 0.16 });
+      if (q.id === 'k') pop($('q_too'), t, WF('k2', 'too') - 0.03, { from: 0.3, d: 0.38, rot: 12, tout: out, dout: 0.16, base: 'rotate(-3deg)' });
       if (h && q.mid && t > MAR + 0.5) $('q_h' + q.id).style.transform = `scale(${(1 + 0.05 * Math.pow(Math.max(0, Math.sin((t - MAR) * 7)), 8)).toFixed(4)})`;
     });
   }
@@ -298,14 +301,15 @@
   }
 
   // =====================================================================
-  // CTA — 'mana satu route yang korang suka untuk complete your LSD training?' + her 4 routes as a workout history
+  // CTA — 'Ha! mana satu route yang korang suka untuk complete korang punya LSD training?' + her 4 routes as a workout history
   // =====================================================================
   const rowT = k => LS('c1') + 0.55 + 0.3 * k;
   const KM = ['1.0 km / loop', '2.0 km / loop', '5.3 km / loop', '10.5 km / loop'];
   add(`<div id="ct" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     ${center(`<span class="lbl" id="c_l" style="font-size:24px;letter-spacing:.34em">WORKOUT HISTORY</span>`, 150, 'c_lw')}
+    <div class="abs" style="left:70px;top:118px"><div class="stk ac" id="c_ha" data-rr="inline-flex" style="--ac:#FFFFFF;font-size:46px">Ha! <span class="emo">😆</span></div></div>
     ${center(`<span class="ke" style="font-size:60px" id="c_k1" data-rr="inline-block">mana satu route yang korang suka</span>`, 220, 'c_k1w')}
-    ${center(`<span class="ke" style="font-size:60px" id="c_k2" data-rr="inline-block">untuk complete your</span>`, 292, 'c_k2w')}
+    ${center(`<span class="ke" style="font-size:60px" id="c_k2" data-rr="inline-block">untuk complete korang punya</span>`, 292, 'c_k2w')}
     ${center(`<span class="kb" style="font-size:96px;color:${R[3].col};-webkit-text-stroke:5px ${NAVY}" id="c_t" data-rr="inline-block">LSD TRAINING? <span class="emo" style="-webkit-text-stroke:0">🤔</span></span>`, 374, 'c_tw')}
     ${R.map((r, k) => `<div class="row" id="c_r${k}" data-rr="flex" style="top:${560 + k * 190}px">
       <div class="mm"><img src="${RT.routes[r.k].img}"><svg width="110" height="133" viewBox="0 0 ${RT.tw} ${RT.th}" preserveAspectRatio="none">
@@ -320,6 +324,7 @@
     $('ct').style.display = on ? '' : 'none';
     if (!on) return;
     ee($('c_l'), t, TW2 + 0.05, 1e9, { dy: 14, din: 0.35 });
+    pop($('c_ha'), t, WF('c1', 'ha') - 0.02, { from: 0.3, d: 0.4, rot: -14, base: 'rotate(-5deg)' });
     ee($('c_k1'), t, WF('c1', 'mana') - 0.05, 1e9, { dy: 24, din: 0.35 });
     ee($('c_k2'), t, WF('c1', 'untuk') - 0.05, 1e9, { dy: 24, din: 0.35 });
     pop($('c_t'), t, WF('c1', 'lsd') - 0.04, { from: 1.6, d: 0.42, rot: -4 });
@@ -396,6 +401,6 @@
   function renderBody(t) {
     renderBg(t); renderTop(t); renderRt(t); renderHud(t); renderPz(t); renderCt(t); renderFx(t); renderCaps(t);
   }
-  T.fe = { t0: 0, t1: HC, frame: false, from: 1, zoom: 1, d: 0.01, anchor: [540, 1920] };   // 'did you KNOW?' behind her
+  T.fe = { t0: 0, t1: HC, frame: false, from: 1, zoom: 1, d: 0.01, anchor: [540, 1920] };   // 'tak rasa PELIK KE?' behind her
   T.bumps = []; T.shakes = []; T.gray = [];                           // her footage as filmed, in colour
   T.broll = BR; T.lines = L;

@@ -11,8 +11,8 @@
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g]);
   const invEase = y => (y < 0.5 ? Math.cbrt(y / 4) : 1 - Math.cbrt(2 - 2 * y) / 2);
   // ---- HOOK
-  q(0.0, 'whoosh', -16); q(WF('h1', 'did') - 0.02, 'pop', -15);
-  q(WF('h1', 'know') - 0.06, 'bass_hit', -11); q(WF('h1', 'know') - 0.04, 'pop', -12); q(WF('h1', 'know') + 0.05, 'twinkle', -19);
+  q(0.0, 'whoosh', -16); q(WF('h1', 'tak') - 0.02, 'pop', -15);
+  q(WF('h1', 'pelik') - 0.06, 'bass_hit', -11); q(WF('h1', 'pelik') - 0.04, 'pop', -12); q(WF('h1', 'pelik') + 0.05, 'twinkle', -19);
   // ---- ROUTES
   const STEP = ['step1', 'step2', 'step3', 'step3'];
   const GAG = [['coo', 'taman', 0.35, -17], ['fanfare', 'mahkota', 0.0, -17], ['boing', 'lidi', 0.0, -15], ['meow', 'kucing', 0.0, -13]];
