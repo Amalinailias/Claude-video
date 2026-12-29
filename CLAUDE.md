@@ -273,6 +273,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   Then **"Buang box tulis running"**: `v10` (`video15_cover_9x16_darkblue_gold_nolabel.jpg`) = v9 without the 'Running' label, nothing else moved.
   **"And buang text did you know"**: `v11` (`video15_cover_9x16_darkblue_gold_notext.jpg`) = v10 without the title: only her, the gold
   ball and the dot field on dark blue, layout unchanged.
+  She then sent a screenshot of her editing app typing her own title over v11 ("Did you know? / Tempat-tempat yang boleh buat /
+  training Half-Marathon in Johor Bahru..."), no words. I also set those words in the video's type as `v12`
+  (`video15_cover_9x16_darkblue_gold_title.jpg`): "Did you" ivory + "know?" gold (Instrument Serif italic 96 px), the middle line in
+  ivory Plus Jakarta Sans 600 40 px, "Half-Marathon" gold serif italic 86 px + "in Johor Bahru..." in PJS, centred in the blue above
+  the ball (y 118-375), her words and order unchanged. (A `class="ttl p"` on one element missed the `.ttl .p` rule: wrap the text in a span.)
   "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
   26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 
