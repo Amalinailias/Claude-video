@@ -6,7 +6,7 @@ const path = require('path');
   const out = process.argv[2];
   const b = await chromium.launch();
   const jobs = [];
-  for (const v of ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']) jobs.push([v, v, 1920, '']);
+  for (const v of ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9']) jobs.push([v, v, 1920, '']);
   jobs.push(['v5ig', 'v5', 1440, '&ig=1']);
   for (const [name, v, h, extra] of jobs) {
     const p = await b.newPage({ viewport: { width: 1080, height: h } });

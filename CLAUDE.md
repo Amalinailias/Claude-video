@@ -268,6 +268,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   bigger picture, grass between her arm and body shows: fill such a patch from her dark top round it, and only grey lone green specks.
   After the blue + gold "Waiting period" recolour she wrote **"Utk did u know. Only color"**: `v8` (`video15_cover_9x16_blue_gold.jpg`)
   is v7 with only the colours changed, the black background made sapphire blue as in that frame; ball, title, label and dots stay gold.
+  **"Make the blue darker. Dont recolor"**: `v9` (`video15_cover_9x16_darkblue_gold.jpg`), only the blue darker (radial #1A3274 →
+  #12265E → #0A1740, was #2A4CA2 → #10235A); every other colour and the layout untouched.
   "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
   26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 
