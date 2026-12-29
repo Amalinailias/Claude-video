@@ -105,11 +105,11 @@ def place(s, cx, bottom):
 # moved up so 'Did you' sits ~120 px under the label; her bottom edge still reaches past the frame (no cut-off body)
 K7, T7 = 1.153, 234
 PLACE = {'v7': (1.05 * K7, 540, T7 + K7 * (1990 - 524))}
-PLACE['v8'] = PLACE['v9'] = PLACE['v7']
+PLACE['v8'] = PLACE['v9'] = PLACE['v10'] = PLACE['v7']
 IM, AM = place(1.05, 540, 1990)
 NAMES = {'v1': 'video15_cover_gold_ball_black.jpg', 'v2': 'video15_cover_blue_ball_gold.jpg', 'v3': 'video15_cover_black_v2.jpg',
          'v4': 'video15_cover_black_v4.jpg', 'v5': 'video15_cover_tiktok_1080x1920.jpg', 'v6': 'video15_cover_black_v6.jpg',
-         'v5ig': 'video15_cover_ig_feed_1080x1440.jpg', 'v7': 'video15_cover_9x16_v7.jpg', 'v8': 'video15_cover_9x16_blue_gold.jpg', 'v9': 'video15_cover_9x16_darkblue_gold.jpg'}
+         'v5ig': 'video15_cover_ig_feed_1080x1440.jpg', 'v7': 'video15_cover_9x16_v7.jpg', 'v8': 'video15_cover_9x16_blue_gold.jpg', 'v9': 'video15_cover_9x16_darkblue_gold.jpg', 'v10': 'video15_cover_9x16_darkblue_gold_nolabel.jpg'}
 for v in NAMES:
     bg = cv2.imread(os.path.join(lay, f'{v}_bg.png'))[..., :3].astype(np.float32) / 255
     dy = 290 if v.endswith('ig') else 0                     # IG feed (3:4): the scene moved up 290 px, as in cover.html
