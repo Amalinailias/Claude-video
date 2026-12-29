@@ -269,6 +269,12 @@ These are standing preferences from the owner of this repo. Follow them for ever
   "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
   26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 
+- **Recolouring her flat graphics** ("Tukar warna. Blue, gold" on a 1080x1920 frame of hers: navy background, teal "Waiting period"
+  pill, white calendar, yellow rings and "2"; it is not from one of my edits): `tools/recolor_flat.py` keeps every shape and letter and
+  swaps only the colours, unmixing each pixel into the two flat colours it blends between (so anti-aliased edges stay clean) and
+  re-mixing with the targets. Blue + gold = the cover v2 palette: sapphire background (soft radial), gold pill with deep-blue letters,
+  pale champagne-gold lines, richer gold rings and number.
+
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
 - No "dijamin"/guaranteed claims; mark example RM figures with * and a "tertakluk pada terma & syarat" note.
