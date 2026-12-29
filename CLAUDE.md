@@ -266,6 +266,8 @@ These are standing preferences from the owner of this repo. Follow them for ever
   and moved up (title top 524 -> 243, ~120 px under the label), the title at its own size, 'know?' still tucked behind the ball. Scaling
   (not only moving) keeps her body reaching the bottom edge; moving alone would leave her cut off in a straight line above it. In the
   bigger picture, grass between her arm and body shows: fill such a patch from her dark top round it, and only grey lone green specks.
+  After the blue + gold "Waiting period" recolour she wrote **"Utk did u know. Only color"**: `v8` (`video15_cover_9x16_blue_gold.jpg`)
+  is v7 with only the colours changed, the black background made sapphire blue as in that frame; ball, title, label and dots stay gold.
   "Ok render": the 1080p CRF-17 final of the elegant v6 (`poster15e.py` without `--w`, from the v6 overlay passes and mix) came to
   26.6 MB for 43.2 s (-10.1 LUFS), so it was sent as is, without a share copy.
 
