@@ -1,0 +1,17 @@
+# client chat screenshots stay out of the repo, even redacted
+edit-*/gfx/proof/
+# video 7: route map screenshot / COROS share image / traced route stay out of the repo (personal location data)
+edit-route-kucing/gfx/assets/
+# personal location assets (satellite crop, traced route, footage thumbnails) stay out of the repo
+edit-bukit-tiz/gfx/assets/
+# video 9: GPX map picture, traced route and photo tiles stay out of the repo (personal location data)
+edit-orang-lidi/gfx/assets/
+# video 10: COROS route map, traced route, elevation and plate keyframes stay out of the repo (personal location data)
+edit-route-crown/gfx/assets/
+# video 11: COROS route map, traced route and number-plate tracks stay out of the repo (personal location data)
+edit-taman-merdeka/gfx/assets/
+# video 14: Strava screenshot crop and the traced loop stay out of the repo (personal location data)
+edit-dataran-mahkota/gfx/assets/
+edit-dataran-mahkota/gfx/data.js
+# video 15: her route pictures (map tiles) and traced paths stay out of the repo (personal location data)
+edit-half-marathon/gfx/assets/
