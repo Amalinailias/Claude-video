@@ -287,6 +287,10 @@ These are standing preferences from the owner of this repo. Follow them for ever
   re-mixing with the targets. Blue + gold = the cover v2 palette: sapphire background (soft radial), gold pill with deep-blue letters,
   pale champagne-gold lines, richer gold rings and number.
 
+- **Video 16 Route Kapak** (`edit-route-kapak/script.md`): she sent her own template (Hook / Curious / Problem / Rehook / Solution /
+  CTA) and asked "Buatkan script total utk i". Route facts I don't have stay as [ ] in the script (never invent start, parking, km).
+  A "1 benda orang tak bagitahu" tease must be paid off later in the script, or it stays "tergantung".
+
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
 - No "dijamin"/guaranteed claims; mark example RM figures with * and a "tertakluk pada terma & syarat" note.
