@@ -290,6 +290,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
 - **Video 16 Route Kapak** (`edit-route-kapak/script.md`): she sent her own template (Hook / Curious / Problem / Rehook / Solution /
   CTA) and asked "Buatkan script total utk i". Route facts I don't have stay as [ ] in the script (never invent start, parking, km).
   A "1 benda orang tak bagitahu" tease must be paid off later in the script, or it stays "tergantung".
+  She then sent **her own script** (Dataran Laksamana start, free parking, 7 km, dark at night, girl bikers = the secret, susur kiri
+  before the Highway, the same road twice (right, then left), rain, "HAPPY NEW YEAR 2027"): it replaces my draft; the plan per line is in
+  the script file. A New Year video needs to be ready to post by 31 Dec / 1 Jan.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
