@@ -318,6 +318,9 @@ These are standing preferences from the owner of this repo. Follow them for ever
   **"Guna kan intro muka dkt img 7335"**: the hook face is the 4.4 s IMG_7335 file (smiling selfie, then laughing under the lamp; the
   phone drops at 3.5 s), held still from 3.4 s while the fireworks go off; the finish shot ("Dah cukup pun 7km") that used the same
   IMG_7335 moved to IMG_7312 1.2 s (her smile at the monument), so no shot repeats.
+  **"I think okay. Cuma last sekali tu, letak clap sound fx. Render."**: applause (two `applause` takes layered + `clap2`) from her
+  last word "everyone!" to the end, then the 1080p CRF-17 final (SFX-only change: re-render one `times` frame for the new cues, re-mix;
+  the overlay PNGs and the song stay as they were).
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

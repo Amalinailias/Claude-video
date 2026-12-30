@@ -76,6 +76,10 @@
   FWB.forEach(FWS);
   q(WF('o3', '2027') - 0.05, 'boom', -11); q(WF('o3', '2027'), 'cheer', -16);
   q(LE('o3') + 0.05, 'jingle_end', -11);
+  // v3 final (her ask: 'last sekali tu, letak clap sound fx'): applause from her last word to the end (two takes layered = a bigger crowd)
+  const AP0 = WF('o3', 'everyone') - 0.05;
+  q(AP0, 'applause:' + Math.max(1.5, TOTAL - AP0 - 0.05).toFixed(2), -12); q(AP0 + 0.25, 'applause:' + Math.max(1.5, TOTAL - AP0 - 0.35).toFixed(2), -14);
+  q(AP0 + 0.05, 'clap2', -16);
   window.CUES = C;
   T.total = TOTAL;
   // song arrangement (music16_party.py): filtered build under the hook, stop + swell, DROP on KAPAK!, crash + fill per section,
