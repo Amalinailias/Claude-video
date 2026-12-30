@@ -302,6 +302,11 @@ These are standing preferences from the owner of this repo. Follow them for ever
   motorbikes (don't use them for cyclists); the only cyclists are IMG_7320 0-0.6 s (held still, gold ring round them); IMG_7310 (the
   fountain) has a family → faces blurred (2-3 rule). New SFX in `sfx.py`: `firework`, `bike_bell`, `unlock`; song `music16_party.py`
   (128 BPM, A minor, new hook + glockenspiel). Mix at `MIX_LUFS=-10` (her "Besarkan suara" from Video 15) + a true-peak limiter.
+  v2 **"Masukkan ni utk last"** (the "New Year Run 2027" event poster, a jpg in her Drive folder): the closing card after "Happy New Year
+  2027, everyone!" (lands 1 s after her last word, ~5.9 s on screen, video 73.7 → 78.2 s): the poster 900 px wide with a gold edge,
+  date / time / place ringed in gold one after another (`ding`), a "jom join! 🏃‍♀️🎆" sticker, fireworks round the card, the name tag
+  kept. Behind it the Dataran Laksamana fountains (IMG_7310, still), not IMG_7309: that clip is her finger pointing at things all the way
+  through. When she sends a picture "utk last" with no words, add it as the last scene; don't cut any of her voiceover.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

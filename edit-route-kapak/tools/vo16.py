@@ -206,7 +206,7 @@ for lid, _ in LINES:
 ids = [l for l, _ in LINES]
 for a, b in zip(ids, ids[1:]):
     lines[a][1] = round(min(lines[a][1], lines[b][0] - 0.01), 3)
-TOTAL = round(lines['o3'][1] + 2.4, 2)
+TOTAL = round(lines['o3'][1] + 6.9, 2)                # v2: + the New Year Run poster as the closing card (~5.9 s)
 chunks, cur = [], []
 for i, v in enumerate(words):
     cur.append(i)

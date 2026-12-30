@@ -69,6 +69,8 @@
   FWB.slice(1).forEach(FWS);
   q(WF('o3', '2027') - 0.05, 'boom', -11); q(WF('o3', '2027'), 'cheer', -16);
   q(LE('o3') + 0.05, 'jingle_end', -11);
+  q(PST0 - 0.12, 'whoosh', -15); q(PST0 + 0.05, 'pop', -12); q(PST0 + 0.5, 'pop', -14);   // the poster card + 'jom join!'
+  PHL.forEach(h => q(h[0], 'ding', -17));                              // date, time, place ringed
   window.CUES = C;
   T.total = TOTAL;
   // song arrangement (music16_party.py): filtered build under the hook, stop + swell, DROP on KAPAK!, crash + fill per section,
