@@ -293,6 +293,15 @@ These are standing preferences from the owner of this repo. Follow them for ever
   She then sent **her own script** (Dataran Laksamana start, free parking, 7 km, dark at night, girl bikers = the secret, susur kiri
   before the Highway, the same road twice (right, then left), rain, "HAPPY NEW YEAR 2027"): it replaces my draft; the plan per line is in
   the script file. A New Year video needs to be ready to post by 31 Dec / 1 Jan.
+  Her voiceover (81 s, recorded before any preview) differs from her script: a new opening line ("Sedar tak sedar, this is going to be
+  the last route for this year"), "girl bikers", no "Sharing is caring", and **"instead of going LEFT, now you go RIGHT"** (her script said
+  right → left). Follow the recording; the clips' GPS + times confirm it (1st time at the junction she turned north = left, 2nd time south =
+  right). `tools/vo16.py`: hook 1.0x to "Route Kapak!", then 1.15x; Whisper ran ~0.4 s early (`WSHIFT`), a 1 s hold for the map.
+  The route line itself is an axe: the hook draws it in gold on "Route… KAPAK!" (`tools/trace16.py` traces her plotaroute screenshot in
+  the order she ran it). Accent neon gold `#FFC531` (her gold-and-black scarf, New Year). Footage notes: IMG_7327's "bikers" are
+  motorbikes (don't use them for cyclists); the only cyclists are IMG_7320 0-0.6 s (held still, gold ring round them); IMG_7310 (the
+  fountain) has a family → faces blurred (2-3 rule). New SFX in `sfx.py`: `firework`, `bike_bell`, `unlock`; song `music16_party.py`
+  (128 BPM, A minor, new hook + glockenspiel). Mix at `MIX_LUFS=-10` (her "Besarkan suara" from Video 15) + a true-peak limiter.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".
