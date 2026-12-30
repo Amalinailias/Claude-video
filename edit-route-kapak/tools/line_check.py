@@ -6,9 +6,12 @@ from faster_whisper import WhisperModel
 voice, data_js = sys.argv[1:3]
 D = json.loads(open(data_js).read().split('=', 1)[1].rstrip().rstrip(';'))
 L = D['lines']; ids = [k for k in L]; ids.sort(key=lambda k: L[k][0])
+import os
+ONLY = os.environ.get('ONLY', '').split(',') if os.environ.get('ONLY') else None   # check only these lines (their cuts)
 w = wave.open(voice); sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
 m = WhisperModel('large-v3', device='cpu', compute_type='int8', cpu_threads=4)
 for i, k in enumerate(ids):
+    if ONLY and k not in ONLY: continue
     a = max(0, L[k][0] - 0.07); b = (L[ids[i + 1]][0] - 0.07) if i + 1 < len(ids) else len(x) / sr
     seg = x[int(a * sr):int(b * sr)]
     seg16 = np.interp(np.arange(0, len(seg), sr / 16000), np.arange(len(seg)), seg).astype(np.float32)

@@ -1311,3 +1311,17 @@ def unlock(d=0.5):
 
 
 LIB.update({'firework': firework, 'bike_bell': bike_bell, 'unlock': unlock})
+
+
+def party_horn(d=0.75):
+    """New Year party blower: a buzzy paper reed that swells and bends up, with a little wobble, then cuts off"""
+    tt = t_axis(d)
+    f = 430 + 70 * np.minimum(1, tt / 0.18) + 18 * np.sin(2 * np.pi * 7.5 * tt)          # quick bend up + wobble
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sign(np.sin(ph)) * 0.6 + 0.4 * signal.sawtooth(ph)                            # reedy square/saw mix
+    x = _bp(x, 380, 4200) + 0.06 * _bp(_SEED.standard_normal(len(tt)), 900, 5000)          # paper buzz
+    a = np.minimum(1, tt / 0.035) * (1 - np.clip((tt - (d - 0.12)) / 0.1, 0, 1)) * (0.85 + 0.15 * np.minimum(1, tt / 0.3))
+    return reverb(stereo(norm(np.tanh(1.6 * x) * a) * 0.55), decay=0.5, mix=0.14)
+
+
+LIB.update({'party_horn': party_horn})

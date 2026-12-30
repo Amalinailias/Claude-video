@@ -9,11 +9,18 @@
   // =====================================================================
   const C = [];
   const q = (tm, name, g) => C.push([+Math.max(0, tm).toFixed(3), name, g]);
-  const FWS = (b, j) => q(b.t - RISE, 'firework:' + (2.0 + 0.1 * (j % 5)).toFixed(1), -14);   // a different crackle per burst                     // launch whistle, the bang lands on the burst
+  const FWS = (b, j) => q(b.t - RISE, 'firework:' + (2.0 + 0.1 * (j % 5)).toFixed(1), b.hook ? -12 : -14);   // a different crackle per burst                     // launch whistle, the bang lands on the burst
   // ---- HOOK
   q(LS('h0') - 0.12, 'whoosh', -16); q(LS('h0'), 'pop_lo', -15);
   q(WF('h0', 'last') - 0.06, 'bass_hit', -11); q(WF('h0', 'last') - 0.04, 'pop', -13);
-  q(WF('h0', 'year') - 0.12, 'pop', -13); q(FWB[0].t - RISE, 'firework', -18);
+  q(WF('h0', 'year') - 0.12, 'pop', -13); q(WF('h0', 'year'), 'sparkle_up', -17);
+  // v3 (her ask: 'lepas for this year, letak sound effects'): fireworks + party horn + cheer in the pause after 'for this year'
+  q(LE('h0') + 0.02, 'party_horn', -13); q(LE('h0') + 0.12, 'cheer', -15); q(LE('h0') + 0.3, 'tada', -17);
+  // ---- POSTER (p1-p3): the card whooshes in, a ding per ring, boing on 'makan free?', airhorn + cheer + confetti on 'jom join semua!'
+  q(PST0 - 0.14, 'whoosh', -15); q(PST0 + 0.04, 'pop', -12);
+  PHL.forEach(h => q(h[0], 'ding', -17));
+  q(WF('p2', 'makan') + 0.05, 'boing', -16); q(WF('p3', 'haha') - 0.03, 'pop', -15);
+  q(JOM - 0.05, 'airhorn', -15); q(JOM, 'cheer', -16); q(JOM + 0.02, 'party_horn', -15); q(JOM - 0.03, 'pop', -12);
   q(CUT('h1') - 0.05, 'whoosh', -16); q(WF('h1', 'runners') - 0.04, 'pop', -13);
   q(WF('h1', 'jb') - 0.12, 'bass_hit', -12); q(WF('h1', 'jb') - 0.1, 'pop', -13);
   q(LS('h2'), 'pop', -13); q(LS('h2') + 0.02, 'swipe', -18);
@@ -66,11 +73,9 @@
   q(LS('o2') - 0.05, 'whoosh', -17); q(WF('o2', 'explore') - 0.05, 'pop', -13); q(WF('o2', 'pula') - 0.03, 'tick_tock', -19);
   q(WF('o2', 'pula') + 0.1, 'pop', -15);
   q(LS('o3') - 0.4, 'riser_short', -17);
-  FWB.slice(1).forEach(FWS);
+  FWB.forEach(FWS);
   q(WF('o3', '2027') - 0.05, 'boom', -11); q(WF('o3', '2027'), 'cheer', -16);
   q(LE('o3') + 0.05, 'jingle_end', -11);
-  q(PST0 - 0.12, 'whoosh', -15); q(PST0 + 0.05, 'pop', -12); q(PST0 + 0.5, 'pop', -14);   // the poster card + 'jom join!'
-  PHL.forEach(h => q(h[0], 'ding', -17));                              // date, time, place ringed
   window.CUES = C;
   T.total = TOTAL;
   // song arrangement (music16_party.py): filtered build under the hook, stop + swell, DROP on KAPAK!, crash + fill per section,

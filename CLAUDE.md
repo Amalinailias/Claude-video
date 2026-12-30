@@ -307,6 +307,17 @@ These are standing preferences from the owner of this repo. Follow them for ever
   date / time / place ringed in gold one after another (`ding`), a "jom join! 🏃‍♀️🎆" sticker, fireworks round the card, the name tag
   kept. Behind it the Dataran Laksamana fountains (IMG_7310, still), not IMG_7309: that clip is her finger pointing at things all the way
   through. When she sends a picture "utk last" with no words, add it as the last scene; don't cut any of her voiceover.
+  v3: she then sent **a voiceover for the poster** (a CapCut export: the poster + CapCut end card; voice only, checked) and said
+  **"Letak tgh2 antara this is the last route for this year … dan so meh i spill"**: `tools/vo16b.py` cuts the main voice in the pause after
+  h0, adds 0.55 s (room for the SFX she asked for: **"Lepas for this year. Letak sound effects"** = 3 fireworks, a new `party_horn`,
+  cheer, tada) and inserts her lines p1-p3 ("And don't forget to join this celebration of 2027 New Year Run di Pasir Gudang. Dengar
+  cerita ada makan free, betul ke? Haha! Jom join semua!"); everything after moves +9.89 s (video 83.6 s). The poster card moved there
+  (over frosted IMG_7320 lights), rings synced to her words (date + time on "2027", the place on "Pasir Gudang", the potluck line on
+  "makan free?" + a "makan FREE? 🍗🤔" sticker + 😂 on "Haha!"), "jom join semua! 🏃‍♀️🎆" + airhorn + confetti on "Jom", captions on
+  under the card; the ending is back to HAPPY NEW YEAR. So "utk last" was a placeholder until her voiceover told me where it goes.
+  **"Guna kan intro muka dkt img 7335"**: the hook face is the 4.4 s IMG_7335 file (smiling selfie, then laughing under the lamp; the
+  phone drops at 3.5 s), held still from 3.4 s while the fireworks go off; the finish shot ("Dah cukup pun 7km") that used the same
+  IMG_7335 moved to IMG_7312 1.2 s (her smile at the monument), so no shot repeats.
 
 ## Platform safety (IG/TikTok)
 - Avoid violent words/icons (e.g. "tikam"), references to real people's cases, and labels like "narsistik".

@@ -9,8 +9,10 @@
   //       the secret = RAMAI BIKERS (a bike rides by) + girl bikers (ringed on the still), her map (the dot runs the loop in the
   //       order she ran it), then a PiP mini-map follows the dot: highway corner (SUSUR KIRI road sign, a car skids on TERBABAS),
   //       the cross road twice (2 KALI), the 2nd time LEFT ✕ / RIGHT ✓, back to the monument.
-  // End: 7 KM done + confetti, rain, bye, comment CTA (next year), HAPPY NEW YEAR 2027 with fireworks + name tag, then the
-  //      New Year Run 2027 poster she sent ("Masukkan ni utk last") as the closing card: date, time and place ringed in gold.
+  // End: 7 KM done + confetti, rain, bye, comment CTA (next year), HAPPY NEW YEAR 2027 with fireworks + name tag.
+  // v3: her New Year Run 2027 poster + its own voiceover (p1-p3) right after 'the last route for this year' ("letak tgh2 antara…"):
+  //     the poster card over frosted footage, rings on the date / time / place / potluck synced to her words, 'jom join semua!'.
+  //     Hook face = IMG_7335 (her pick), fireworks + cheer + party horn after 'for this year'.
   // =====================================================================
   const T = {};
   const BR = [];
@@ -33,7 +35,10 @@
   const CUT_R4 = WF('r4', 'route') - 0.05;                             // the parking shot runs on past 'free!' into 'This route…'
   const NOW = WF('t3', 'now') - 0.06;                                  // the right-turn arrow signal on 'now you go right'
   const STILL = 0.6;                                                   // IMG_7320: the two girl bikers, then the phone swings away (0.8)
-  br(0, CUT('h1'), 'IMG_7312', 1.15);                                  // her smile at the monument (sharp from 1.2, still facing the camera at 5.6)
+  const FRZ = 3.4;                                                     // IMG_7335 (4.4 s file): her face until 3.4 s, then the phone drops
+  br(0, Math.min(FRZ, CUT('p1')), 'IMG_7335b', 0.0);                   // v3 (her pick): smiling selfie, then laughing under the lamp
+  if (CUT('p1') > FRZ) br(FRZ, CUT('p1'), 'IMG_7335b', FRZ, 0);        // held on her laugh while the fireworks go off (never slow motion)
+  br(CUT('p1'), CUT('h1'), 'IMG_7320', 2.0);                           // frosted behind the poster (lights at the crossing)
   br(CUT('h1'), CUT('h2'), 'IMG_7327', 7.4);                           // tree-lined road, street lights (motorbikes only from ~12)
   br(CUT('h2'), CUT('h3'), 'IMG_7310', 0.2);                           // the monument base: crescent arch + colour fountains
   br(CUT('h3'), CUT('c1'), 'IMG_7332', 4.45);                          // frosted under the axe line
@@ -55,22 +60,20 @@
   br(CUT('t3'), NOW, 'IMG_7321', 0.2);                                 // the junction at J
   br(NOW, CUT('t4'), 'IMG_7330', 0.9);                                 // J again: the right-turn arrow (1.4)
   br(CUT('t4'), CUT('f1'), 'IMG_7335a', 1.9);                          // the road back, the monument's lights ahead
-  br(CUT('f1'), CUT('f3'), 'IMG_7335b', 0.15);                         // her finish smile (bike lane behind her)
+  br(CUT('f1'), CUT('f3'), 'IMG_7312', 1.2);                           // her smile at the monument (IMG_7335 now opens the video)
   br(CUT('f3'), CUT('o1'), 'IMG_7318', 4.0);                           // wet road (rain)
   br(CUT('o1'), CUT('o2'), 'IMG_7310', 3.4);                           // the fountains
   br(CUT('o2'), CUT('o3'), 'IMG_7318', 5.1);
-  const PST0 = LE('o3') + 1.0;                                         // the poster card lands (after HAPPY NEW YEAR has its moment)
-  const OEND = Math.min(PST0, CUT('o3') + 3.3);
-  br(CUT('o3'), OEND, 'IMG_7309', 3.8);                                // the monument under the fireworks (her finger points at it)
-  if (OEND < PST0) br(OEND, PST0, 'IMG_7309', 7.1, 0);                // held still if needed
-  br(PST0, TOTAL, 'IMG_7310', 0.6, 0);                                 // behind the poster: the Dataran Laksamana fountains, still
-  T.fe = { t0: 0, t1: CUT('h1'), frame: false, from: 1, zoom: 1, d: 0.01, anchor: [540, 1920] };   // titles behind her (no zoom)
+  const OEND = Math.min(TOTAL, CUT('o3') + 3.1);
+  br(CUT('o3'), OEND, 'IMG_7309', 3.8);                                // the monument under the fireworks
+  if (OEND < TOTAL) br(OEND, TOTAL, 'IMG_7309', 6.9, 0);              // then held still
+  T.fe = { t0: 0, t1: CUT('p1'), frame: false, from: 1, zoom: 1, d: 0.01, anchor: [540, 1920] };   // titles behind her (no zoom)
   T.bumps = []; T.shakes = [];                                         // phone's view: no zoom pulses, no shakes
   T.broll = BR; T.lines = L;
 
   // ---------------------------------------------------------------- frosted panels (mask pass blurs the footage under .gl)
   add(`<div class="gl" id="fz" style="left:0;top:0;width:1080px;height:1920px;border-radius:0;border:0;padding:0;box-shadow:none;background:rgba(6,10,28,.42)"></div>`);
-  const FZ = [[CUT('h3'), CUT('c1')], [CUT('m1'), CUT('m3')]];
+  const FZ = [[CUT('p1'), CUT('h1')], [CUT('h3'), CUT('c1')], [CUT('m1'), CUT('m3')]];
   function renderFrost(t) {
     let o = 0;
     FZ.forEach(([a, b]) => { if (t >= a - 0.01 && t < b) o = Math.max(o, E.outCubic(P(t, a, 0.2)) * (1 - P(t, b - 0.12, 0.12))); });
@@ -147,7 +150,7 @@
     const on = t < CUT('c1') + 0.05;
     $('hk').style.display = on ? '' : 'none';
     if (!on) return;
-    const A_OUT = CUT('h1') - 0.2;
+    const A_OUT = CUT('p1') - 0.2;
     ee($('h_a1'), t, LS('h0') - 0.05, A_OUT, { dy: 26, din: 0.4, dout: 0.2 });
     pop($('h_a2'), t, WF('h0', 'last') - 0.04, { from: 1.5, d: 0.42, rot: -4, tout: A_OUT, dout: 0.2 });
     pop($('h_a3'), t, WF('h0', 'year') - 0.12, { from: 1.4, d: 0.42, rot: 3, tout: A_OUT, dout: 0.2 });
@@ -471,16 +474,14 @@
   let sd = 20261230; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const NY0 = CUT('o3');
   const FWC = ['#FFC531', '#FFFFFF', '#FF4FA3', '#5BD6FF', '#FFC531', '#FF8A3D'];
-  const FWT = [WF('h0', 'year') - 0.05, LS('o3') - 0.05, WF('o3', 'new'), WF('o3', '2027') - 0.05, WF('o3', '2027') + 0.35, WF('o3', 'everyone') - 0.1,
+  const FWT = [LS('o3') - 0.05, WF('o3', 'new'), WF('o3', '2027') - 0.05, WF('o3', '2027') + 0.35, WF('o3', 'everyone') - 0.1,
                WF('o3', 'everyone') + 0.45, LE('o3') + 0.1, LE('o3') + 0.65, LE('o3') + 1.2, LE('o3') + 1.7].filter(x => x < TOTAL - 0.3);
-  const FWB = FWT.map((tb, j) => {                                     // [burst time, x, y, colour, size] (the first is the hook teaser, small, top corner)
-    const hook = j === 0;
-    return { t: tb, x: hook ? 860 : 150 + 780 * rnd(), y: hook ? 210 : 230 + 520 * rnd(), c: FWC[j % FWC.length], c2: FWC[(j + 2) % FWC.length], r: hook ? 170 : 230 + 150 * rnd() };
-  });
-  [[0.35, 170, 210, 190], [0.9, 910, 180, 200], [1.7, 250, 1580, 180], [2.4, 830, 1600, 190], [3.1, 150, 190, 170],
-   [3.8, 940, 1560, 180], [4.5, 540, 1600, 200], [5.2, 900, 200, 170]].forEach(([dt, x, y, r], k) => {   // round the card: top + bottom bands
-    if (PST0 + dt < TOTAL - 0.3) FWB.push({ t: PST0 + dt, x, y, c: FWC[(k + 1) % FWC.length], c2: FWC[(k + 3) % FWC.length], r });
-  });
+  const FWB = [];                                                      // { t: burst time, x, y, c, c2, r, hook }
+  [[WF('h0', 'year') - 0.05, 840, 200, 210], [LE('h0') + 0.1, 220, 170, 240], [LE('h0') + 0.42, 640, 120, 220]]
+    .forEach(([tb, x, y, r], k) => FWB.push({ t: tb, x, y, c: FWC[k % FWC.length], c2: FWC[(k + 2) % FWC.length], r, hook: true }));   // after 'for this year'
+  FWT.forEach((tb, j) => FWB.push({ t: tb, x: 150 + 780 * rnd(), y: 230 + 520 * rnd(), c: FWC[(j + 1) % FWC.length], c2: FWC[(j + 3) % FWC.length], r: 230 + 150 * rnd() }));
+  [[WF('p1', 'new') - 0.1, 150, 200, 180], [WF('p1', 'year') + 0.15, 930, 180, 190], [WF('p3', 'jom'), 170, 1760, 190], [WF('p3', 'join') + 0.05, 910, 1770, 190],
+   [WF('p3', 'semua') + 0.25, 540, 150, 200]].forEach(([tb, x, y, r], k) => FWB.push({ t: tb, x, y, c: FWC[(k + 3) % FWC.length], c2: FWC[(k + 1) % FWC.length], r }));   // round the poster card
   add(`<div id="ny_g" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(4,6,20,.25) 0%,rgba(4,6,20,.55) 30%,rgba(4,6,20,.55) 62%,rgba(4,6,20,.2) 100%)"></div>`);   // under the fireworks
   const NP = 30;
   add(`<div id="fw" class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden">${FWB.map((b, j) =>
@@ -522,33 +523,43 @@
     show($('ny_g'), on ? E.outCubic(P(t, NY0, 0.35)) : 0);
     $('ny').style.display = on ? '' : 'none';
     if (!on) return;
-    ee($('ny_a'), t, WF('o3', 'happy') - 0.05, PST0 - 0.15, { dy: 30, din: 0.45 });
-    pop($('ny_b'), t, WF('o3', '2027') - 0.05, { from: 2.2, d: 0.45, rot: -6, tout: PST0 - 0.15 });
-    if (t >= WF('o3', '2027') + 0.45 && t < PST0 - 0.15) $('ny_b').style.transform = `scale(${(1 + 0.04 * Math.pow(Math.max(0, Math.sin((t - WF('o3', '2027')) * 4.5)), 4)).toFixed(4)})`;
-    ee($('ny_c'), t, WF('o3', 'everyone') - 0.05, PST0 - 0.15, { dy: 24, din: 0.4 });
+    ee($('ny_a'), t, WF('o3', 'happy') - 0.05, 1e9, { dy: 30, din: 0.45 });
+    pop($('ny_b'), t, WF('o3', '2027') - 0.05, { from: 2.2, d: 0.45, rot: -6 });
+    if (t >= WF('o3', '2027') + 0.45) $('ny_b').style.transform = `scale(${(1 + 0.04 * Math.pow(Math.max(0, Math.sin((t - WF('o3', '2027')) * 4.5)), 4)).toFixed(4)})`;
+    ee($('ny_c'), t, WF('o3', 'everyone') - 0.05, 1e9, { dy: 24, din: 0.4 });
     ee($('ny_nm'), t, LE('o3') - 0.1, 1e9, { dy: 24, din: 0.4 });
   }
 
-  // ---- the closing card: her New Year Run 2027 poster, date / time / place ringed in gold one after another
+  // ---- v3: her New Year Run 2027 poster with its own voiceover (p1-p3), right after 'the last route for this year'
+  const PST0 = LS('p1') - 0.12, PST1 = CUT('h1');                      // the card lands as she starts, leaves on the cut back to the hook
   const PK = 900 / 864;                                                // poster 864x1050 -> card 900 wide
-  const PHL = [[PST0 + 0.95, 117, 839, 359, 868], [PST0 + 1.35, 614, 839, 782, 868], [PST0 + 1.95, 155, 896, 715, 919]];   // [t, x0, y0, x1, y1] in poster px
-  add(`<div id="pst_g" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:rgba(4,6,20,.42)"></div>`);   // the poster's own dim
+  const PHL = [[WF('p1', '2027') - 0.05, 117, 839, 359, 868], [WF('p1', '2027') + 0.3, 614, 839, 782, 868],   // 'celebration of 2027…': date, time
+               [WF('p1', 'pasir') - 0.05, 155, 896, 715, 919],                                                 // 'di Pasir Gudang': the place
+               [WF('p2', 'makan') - 0.05, 486, 795, 838, 811]];                                                // 'makan free?': the potluck line
   add(`<div id="pst" class="abs" style="left:90px;top:330px;width:900px;height:1094px">
     <div id="pst_c" data-rr="block" style="position:absolute;left:0;top:0;width:900px;height:1094px;border-radius:26px;overflow:hidden;box-shadow:0 0 0 4px #FFC531,0 0 46px rgba(255,197,49,.45),0 30px 80px rgba(0,0,0,.6)">
       <img src="assets/poster16.jpg" style="display:block;width:900px;height:1094px">
-      ${PHL.map((h, j) => `<div id="pst_h${j}" data-rr="block" style="position:absolute;left:${((h[1] - 14) * PK).toFixed(0)}px;top:${((h[2] - 10) * PK).toFixed(0)}px;width:${((h[3] - h[1] + 28) * PK).toFixed(0)}px;height:${((h[4] - h[2] + 20) * PK).toFixed(0)}px;border:4px solid #FFC531;border-radius:14px;box-shadow:0 0 18px rgba(255,197,49,.85),inset 0 0 12px rgba(255,197,49,.35)"></div>`).join('')}
+      ${PHL.map((h, j) => `<div id="pst_h${j}" data-rr="block" style="position:absolute;left:${((h[1] - 12) * PK).toFixed(0)}px;top:${((h[2] - 9) * PK).toFixed(0)}px;width:${((h[3] - h[1] + 24) * PK).toFixed(0)}px;height:${((h[4] - h[2] + 18) * PK).toFixed(0)}px;border:4px solid #FFC531;border-radius:14px;box-shadow:0 0 18px rgba(255,197,49,.85),inset 0 0 12px rgba(255,197,49,.35)"></div>`).join('')}
     </div>
+    <div class="stk white" id="pst_f" data-rr="inline-flex" style="left:500px;top:690px;font-size:40px">makan FREE? <span class="emo">🍗</span><span class="emo">🤔</span></div>
+    <div class="abs emo" id="pst_l" data-rr="block" style="left:742px;top:592px;font-size:92px;-webkit-text-stroke:0">😂</div>
   </div>`);
-  add(`<div id="pst_sw" class="abs" style="left:0;right:0;top:215px;display:flex;justify-content:center"><div class="stk lime" id="pst_s" data-rr="inline-flex" style="position:relative;font-size:46px">jom join! <span class="emo">🏃‍♀️</span><span class="emo">🎆</span></div></div>`);
+  add(`<div id="pst_tw" class="abs" style="left:0;right:0;top:196px;display:flex;justify-content:center"><span class="ke" style="position:relative;font-size:76px" id="pst_t" data-rr="inline-block">don't forget to join! ${EM('🎉')}</span></div>`);
+  add(`<div id="pst_sw" class="abs" style="left:0;right:0;top:206px;display:flex;justify-content:center"><div class="stk lime" id="pst_s" data-rr="inline-flex" style="position:relative;font-size:50px">jom join semua! <span class="emo">🏃‍♀️</span><span class="emo">🎆</span></div></div>`);
+  const JOM = WF('p3', 'jom');
   function renderPoster(t) {
-    const on = t >= PST0;
+    const on = t >= PST0 && t < PST1;
     $('pst').style.display = on ? '' : 'none';
+    $('pst_tw').style.display = on ? 'flex' : 'none';
     $('pst_sw').style.display = on ? 'flex' : 'none';
-    show($('pst_g'), on ? E.outCubic(P(t, PST0, 0.3)) : 0);
     if (!on) return;
-    pop($('pst_c'), t, PST0, { from: 0.62, d: 0.55, rot: -5 });
-    PHL.forEach((h, j) => pop($('pst_h' + j), t, h[0], { from: 1.35, d: 0.35 }));
-    pop($('pst_s'), t, PST0 + 0.5, { from: 0.4, d: 0.45, rot: 8 });
+    const OUT = PST1 - 0.24;
+    pop($('pst_c'), t, PST0, { from: 0.62, d: 0.55, rot: -5, tout: OUT, dout: 0.22 });
+    PHL.forEach((h, j) => pop($('pst_h' + j), t, h[0], { from: 1.35, d: 0.35, tout: OUT, dout: 0.18 }));
+    pop($('pst_f'), t, WF('p2', 'makan') + 0.05, { from: 0.4, d: 0.4, rot: 10, tout: OUT, dout: 0.18, base: 'rotate(-6deg)' });
+    pop($('pst_l'), t, WF('p3', 'haha') - 0.03, { from: 0.3, d: 0.4, rot: -14, tout: OUT, dout: 0.18 });
+    ee($('pst_t'), t, LS('p1') + 0.05, JOM - 0.12, { dy: 24, din: 0.4, dout: 0.14 });
+    pop($('pst_s'), t, JOM - 0.04, { from: 0.4, d: 0.42, rot: 8, tout: OUT, dout: 0.2 });
   }
 
   // floating emojis: sparkles round the monument, 💪 for the girl bikers (seeded, drawn from t only)
@@ -596,7 +607,7 @@
     ph: rnd() * 6.28, del: rnd() * 0.14, w: 12 + rnd() * 8, h: 20 + rnd() * 12, col: CFC[k % CFC.length] }));
   add(`<div id="cf" class="abs" style="left:0;top:0;width:1080px;height:1920px;overflow:hidden;z-index:5">${CFP.map((p, k) =>
     `<i class="cf" id="cf${k}" data-rr="block" style="width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;margin:${(-p.h / 2).toFixed(1)}px 0 0 ${(-p.w / 2).toFixed(1)}px;background:${p.col}"></i>`).join('')}</div>`);
-  const CFB = [[WF('f1', '7km'), 'cannon', 1400]];
+  const CFB = [[WF('p3', 'jom'), 'cannon', 1500], [WF('f1', '7km'), 'cannon', 1400]];
   const CFD = 2.0, KD = 2.4, GT = 260;
   function renderConfetti(t) {
     let b = null; CFB.forEach(x => { if (t >= x[0] && t < x[0] + CFD) b = x; });
@@ -626,8 +637,8 @@
 
   // ---------------------------------------------------------------- captions (word by word; position per section)
   const cap = add(`<div id="cap"></div>`);
-  const CAPOFF = [[0, CUT('c1')], [CUT('o3'), TOTAL + 1]];             // hook + New Year card: kinetic text instead
-  const capTop = l => (['m1', 'm2'].includes(l) ? 1640 : 1400);
+  const CAPOFF = [[0, CUT('p1')], [CUT('h1'), CUT('c1')], [CUT('o3'), TOTAL + 1]];   // hook + New Year card: kinetic text instead (captions on under the poster)
+  const capTop = l => (['m1', 'm2'].includes(l) ? 1640 : ['p1', 'p2', 'p3'].includes(l) ? 1478 : 1400);
   let curChunk = -1, spans = [];
   function renderCaps(t) {
     const off = CAPOFF.some(([a, b]) => t >= a && t < b);
